@@ -17,6 +17,7 @@ These rules are decided with the product owner. Follow them exactly; don't redes
 | Any button: height, icon buttons, variants | `references/buttons.md` |
 | Font sizes, weights, or spacing between sections, cards and rows | `references/tokens.md` |
 | A page section or list that is not a data table (Today, waiting lists, feeds): cards, rows, times, dates, badges | `references/lists.md` |
+| A form: labels, field spacing, errors, required markers, sections, responsive layout, submit actions | `references/controls/forms.md` |
 
 Read the whole file before writing code, and follow its checklist ("Which control") to choose the control.
 
@@ -27,7 +28,7 @@ Stop and ask the user. Don't invent a rule, don't copy a pattern from another ap
 ## Not decided yet
 
 These have no rule yet. Match the nearest existing screen in the same app, and say in your reply that the area has no rule:
-- button meaning and Save/Cancel order (height is decided), forms (labels, errors; field height is decided: 36px with a mouse, 44px on touch), feedback (toasts, empty/loading/error states outside tables), dialogs, page layout (beyond sections), icons, colour tokens.
+- button meaning and Save/Cancel order (height is decided), feedback (toasts, empty/loading/error states outside tables), dialogs, page layout (beyond sections), icons, colour tokens.
 
 ## Always
 

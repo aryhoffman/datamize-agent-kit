@@ -18,17 +18,24 @@ Status: decided 2026-12-14. Reference implementations: Misameach `src/components
 
 ## Header
 - 14px sentence-case semibold labels. Not uppercase — table headers are not section labels.
-- **Background:** the header row has a defined background, one step darker than the card surface (e.g. `bg-muted` in light mode, a darker surface shade in dark mode). Every header cell, including the select-all checkbox cell, sits on the same background. No two-tone header row.
+- **Background:** the header row must be visibly darker than both the card surface and the zebra stripes, so it clearly separates from the data rows (e.g. `bg-muted` in light mode, a darker surface shade in dark mode). Every header cell, including the select-all checkbox cell, sits on the same background. No two-tone header row.
 - **Sticky:** the entire toolbar area (row count, filters, settings pills) AND the header row stick to the top while the data rows scroll. The header background must be opaque so rows do not show through.
 - **Hover:** hovering a header cell tints only that cell (`hover:bg-muted/50`), never the entire header row. The hover must cover the full cell area, not just the text.
-- Sortable columns: the header is a button. The sorted column shows ↑ or ↓ in the primary colour; every other sortable column shows a faint ⇅. Set `aria-sort` on sortable headers.
+- Sortable columns: the header is a button with a pointer cursor. The sorted column shows ↑ or ↓ in the primary colour. Unsorted columns show no arrow — the pointer cursor is enough to signal they are sortable. Set `aria-sort` on sortable headers. Non-sortable columns are not buttons and have a default cursor.
 - One click sorts ascending, a second click descending.
 
 ## Rows
+- **Row height:** cells use `px-2 py-3` (8px horizontal, 12px vertical padding), giving roughly 40–44px rows — compact enough for scanning, tall enough to click comfortably. Header cells use `h-10` (40px).
 - **Zebra stripes:** `even:bg-muted/30` on alternating rows. The hover tint must be stronger than the stripe so it is visible on both striped and plain rows.
 - The whole row opens the item's page; the first cell is also a real link (for keyboard and "open in new tab").
 - Hover: lighter brand tint (`states.md`).
-- Numbers right-aligned in tabular figures (`tabular-nums`). Dates in one app-wide format.
+- **Column alignment:**
+  - Text, names, labels: left-aligned.
+  - Numbers, money, ratings, counts: right-aligned in `tabular-nums`. Money includes a currency symbol (`$1,234.56`).
+  - Dates: left-aligned (they read as text, not as digits to compare).
+  - Badges and status chips: left-aligned.
+  - Checkboxes: centred.
+  - Header labels are always left-aligned, even over right-aligned number columns.
 - A missing value shows `—` (an em dash), never a blank, on tables and on cards, so values stay in the same place from row to row.
 
 ## Empty table

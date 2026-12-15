@@ -123,7 +123,7 @@ For adding one more item to a list shown above it (assign a coordinator, add a m
 ## 4. Chips (`ChoiceChips`)
 
 Misameach's chips, kept as they are, for one or several picks.
-- Rounded-full buttons, 44px tall, in a wrapping row.
+- Rounded-full buttons, `h-9 pointer-coarse:h-11` (36px desktop, 44px touch), `font-medium` (not semibold), in a wrapping row. Same sizing and weight as buttons and inputs.
 - Picked: filled with the primary colour, primary-foreground text.
 - Not picked: muted background with a 1px border in the primary colour (the same colour as a picked chip's fill), so every option reads as clickable.
 - Built on a toggle group: each chip has `aria-pressed`, and the group has a label.

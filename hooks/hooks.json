@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Reminder: run datamize-testing skill (skills/datamize-testing/scripts/preflight.sh) before finishing.'"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+---
+
+## 2. `AGENTS.md.template`
+
+```markdown
+# Project Agent Instructions
+
+- **App Name:** <APP_NAME>
+- **Framework:** Next.js (App Router) + React + TypeScript
+- **Backend / DB:** Supabase (Staging ref: `<STAGING_REF>`, Prod ref: `<PROD_REF>`)
+- **UI System:** <TAILWIND_VERSION> + <COMPONENT_LIBRARY / CUSTOM_REGISTRY>
+
+## Project-Specific Overrides
+- Primary / semantic tokens: <LINK_OR_LIST_TOKENS>
+- Required test commands:
+  - Unit/Integration: `<TEST_CMD>`
+  - E2E (if present): `<E2E_CMD>`
+- Do not modify generated files or production data directly without explicit confirmation.

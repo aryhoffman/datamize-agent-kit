@@ -1,0 +1,5 @@
+# Squawk Postgres migration linter configuration
+fail_on_warnings = true
+
+# Enable/exclude rules per project needs as migrations evolve
+excluded_rules = []

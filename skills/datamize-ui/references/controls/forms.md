@@ -18,6 +18,7 @@ See `select.md` for dropdowns and list pickers in forms. This file covers layout
 - 14px (`text-sm`), `font-medium`, same colour as body text. No uppercase, no colon after the label.
 - Label sits above the field (vertical layout) by default. Side-by-side (horizontal) only when the form is short and wide — settings pages, single-line toggles.
 - Placeholder text is NOT a substitute for a label. Placeholders show an example value ("Jane") or format hint ("MM/DD/YYYY"), never the field's name.
+- Labels that toggle a control are tap targets — use `tap-target` (36px on mouse, 44px on touch).
 - **Chip groups and radio groups:** use a `<label>` or `<legend>` with the question text, linked by `aria-labelledby` to the group. A bare `<p>` is not enough for screen readers. Required/optional markers go after this label text, same as any field.
 
 ## Required and optional markers
@@ -92,3 +93,14 @@ See `select.md` for dropdowns and list pickers in forms. This file covers layout
 
 - The submit button text should describe the action ("Save", "Create event"), not describe what's missing ("Fill in where and when"). Disable the button until the form is valid; don't change the label to explain why.
 - When the button shows contextual info (date, time), keep the action word first: "Save · Wed, Dec 16 10:00 – 11:00".
+
+## Long person/item lists in forms
+
+- When a form has a list of people (or any selectable items) that can grow beyond ~5 entries, show a **search input** at the top instead of dumping the full list.
+- Default state: the search field with a placeholder ("Type a name to search"). No list visible until the user types.
+- As the user types, filter results appear below the input. Each result row keeps the same action buttons (Ask / Assign, or whatever applies).
+- If the total list is 5 or fewer, show all items directly — no search needed.
+- On mobile: search input and filtered results are full-width. Action buttons stay compact (`text-sm`, `h-9 pointer-coarse:h-11`).
+- The search field has a **visible label** ("Search volunteers"), linked with `htmlFor` / `id`. The placeholder ("Type a name to search") is an example of use, not the label.
+- No match: the text `No one matches "{query}".` (straight quotes, the user's text as typed), with a `Clear search` action next to it (`ghost` button). It empties the field and returns to the default state with no list. For items that are not people, use the same sentence with the list's own noun ("No rooms match "{query}".").
+- The search filters client-side when the full list is already loaded. For large lists (100+), use server-side search with debounced input (300ms).

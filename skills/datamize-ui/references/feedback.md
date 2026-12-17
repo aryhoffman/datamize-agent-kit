@@ -8,7 +8,7 @@ Status: default (2026-12-17). Already decided and still valid: table empty texts
 |---|---|
 | Something the user did succeeded and they stay on the page | Toast (`sonner`), 4 seconds |
 | Something the user did failed (simple action) | Destructive toast that stays until closed, with the reason and what to do |
-| A field is wrong | Inline under the field (`forms.md`), never a toast |
+| A field is wrong | Inline under the field (`forms.md`), never a toast. Submit button stays disabled until all required fields are valid; no tooltip on the disabled button — the inline messages already explain what is missing |
 | A problem about the whole form, step or section | Inline alert at the top of it, `role="alert"` |
 | A condition the user should know while they work (read-only, trial ending, offline) | Banner at the top of the page or card, closable only if it can safely be ignored |
 | The user is about to do something hard to undo | Confirm dialog (`buttons.md`, `overlays.md`) |

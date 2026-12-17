@@ -91,7 +91,9 @@ See `select.md` for dropdowns and list pickers in forms. This file covers layout
 
 ## Submit button label
 
-- The submit button text should describe the action ("Save", "Create event"), not describe what's missing ("Fill in where and when"). Disable the button until the form is valid; don't change the label to explain why.
+- The submit button text should describe the action ("Save", "Create event"), not describe what's missing ("Fill in where and when").
+- **Disable the submit button until the form is valid.** Inline validation messages under each field (`FieldError`) already tell the user what to fix — no tooltip on the disabled button is needed or wanted. The disabled state plus the red inline messages are enough.
+- No tooltip, no title attribute, no popover on the disabled submit button. If the user can see red messages, they know why Save is greyed out.
 - When the button shows contextual info (date, time), keep the action word first: "Save · Wed, Dec 16 10:00 – 11:00".
 
 ## Long person/item lists in forms

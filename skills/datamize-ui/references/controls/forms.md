@@ -26,7 +26,7 @@ See `select.md` for dropdowns and list pickers in forms. This file covers layout
 - When most fields are required: mark the optional ones with `(optional)` in muted text after the label. No asterisk.
 - When most fields are optional: mark the required ones with a red `*` after the label, and add `aria-required="true"` to the input.
 - Never mix both markers in the same form.
-- A short note above the submit button: "Fields marked * are required" or "All fields are required unless marked optional."
+- A short note above the submit button: "Fields marked * are required" or "All fields are required unless marked optional." The note sits right-aligned in muted text with the same spacing as between fields (`mt-5` / 20px above it) so it doesn't crowd the last field.
 
 ## Spacing
 

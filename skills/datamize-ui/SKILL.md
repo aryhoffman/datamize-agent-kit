@@ -1,11 +1,18 @@
 ---
 name: datamize-ui
-description: Datamize's decided UI rules for web apps (Tru-Optic, Misameach). Use when building or changing any control that picks from a list (dropdown, select, filter, multi-select, chips, tiles, radio cards), a filter toolbar, a data table, a list or card section on a page, a button, font sizes and spacing, or the hover, pressed, focus or disabled look of any control.
+description: Datamize's UI/UX rules for web apps (Tru-Optic, Misameach). Use when building, changing or reviewing any screen: page layout and navigation, controls that pick from a list (select, filter, chips), data tables, list and card sections, forms, buttons, dialogs and sheets, loading, empty and error states, toasts, type, spacing and colour tokens, wording and date formats, accessibility, or a UI review.
 ---
 
 # Datamize UI rules
 
-These rules are decided with the product owner. Follow them exactly; don't redesign them. Apps differ only in theme tokens (colours, fonts), never in how a control looks or behaves.
+Apps differ only in theme tokens (colours, fonts, brand accent), never in how a control looks or behaves. Follow the rules exactly; don't redesign them.
+
+## Rule status
+
+Every reference file starts with a `Status:` line.
+
+- **decided** (with a date): agreed with the product owner for the apps in use. Follow exactly.
+- **default**: the standard Datamize answer, recorded so every app starts the same way, but not yet reviewed against a specific app. Follow it when the app has nothing of its own for that case. If the app already has an established pattern, keep the app's and say so. When you use a default, tell the user in your reply, so they can promote it to decided.
 
 ## Which file to read
 
@@ -18,8 +25,46 @@ These rules are decided with the product owner. Follow them exactly; don't redes
 | Font sizes, weights, spacing between sections, cards and rows, or category/badge colours | `references/tokens.md` |
 | A page section or list that is not a data table (Today, waiting lists, feeds): cards, rows, times, dates, badges | `references/lists.md` |
 | A form: labels, field spacing, errors, required markers, sections, responsive layout, submit actions | `references/controls/forms.md` |
+| App shell, navigation, page header, content width, grid, detail pages, scrolling | `references/layout.md` |
+| Loading, skeletons, empty states, error states, toasts, alerts and banners | `references/feedback.md` |
+| Dialogs, sheets, popovers, tooltips, menus: which one and how they behave | `references/overlays.md` |
+| Colour roles, radius, shadows, motion, z-index, breakpoints, icons, dark mode | `references/foundations.md` |
+| Wording, capitalisation, error text, dates, money, numbers, plurals, RTL | `references/content.md` |
+| Accessibility checks and what the component library doesn't do for you | `references/accessibility.md` |
+| "Review this screen", finishing UI work, before a PR that changes screens | `references/review.md` |
 
-Read the whole file before writing code, and follow its checklist ("Which control") to choose the control.
+Read the whole file before writing code, and follow its checklist ("Which control") to choose the control. A screen usually needs several files (a list page: `layout.md`, `lists.md` or `data-table.md`, `feedback.md`).
+
+## Enforcement scripts
+
+| Script | What it does | When to run |
+| --- | --- | --- |
+| `scripts/audit-ui.sh src` | Static grep checks: hardcoded colours, arbitrary px values, `dark:` classes when dark mode is off, `<div onClick>`, positive `tabIndex`, `user-scalable=no`, raw HTML form elements, placeholder-as-label, icon buttons without `aria-label`. Exits non-zero on failure. | Before every commit (runs automatically via the `PreCommit` hook in `hooks/hooks.json`). Also run manually after finishing UI work. |
+| `scripts/a11y-audit.spec.ts` | Playwright + axe-core: WCAG 2.2 AA axe scan at 1280px and 390px, checks skip link, single `h1`, `<html lang>`, `<main>` landmark, and keyboard focus visibility. | Before a PR that changes screens. Requires `@axe-core/playwright` and `@playwright/test` as devDependencies. Run with `npx playwright test scripts/a11y-audit.spec.ts`. Set env vars: `BASE_URL` (default `http://localhost:5173`), `APP_NAME`, `ROUTES` (comma-separated, default `/`). |
+
+### Environment variables for `audit-ui.sh`
+
+- `DATAMIZE_DARK_MODE=1` — skip the `dark:` class check for apps that have a dark theme.
+- `DATAMIZE_STRICT_COMPONENTS=1` — promote the raw HTML element warning to a failure.
+
+### Setup for `a11y-audit.spec.ts` (per app)
+
+```bash
+npm install -D @axe-core/playwright @playwright/test
+npx playwright install --with-deps chromium
+```
+
+Add to `package.json`:
+
+```json
+{
+  "scripts": {
+    "test:a11y": "BASE_URL=http://localhost:5173 ROUTES=/,/settings APP_NAME=MyApp playwright test skills/datamize-ui/scripts/a11y-audit.spec.ts"
+  }
+}
+```
+
+Adjust `ROUTES` to list every distinct layout in the app.
 
 ## When a rule doesn't cover your case
 
@@ -27,12 +72,18 @@ Stop and ask the user. Don't invent a rule, don't copy a pattern from another ap
 
 ## Not decided yet
 
-These have no rule yet. Match the nearest existing screen in the same app, and say in your reply that the area has no rule:
-- feedback (toasts, empty/loading/error states outside tables), the content and layout of dialogs, page layout (beyond sections), icons other than icon buttons, colour tokens other than the category colours in `tokens.md`.
+Match the nearest existing screen in the same app and say in your reply that the area has only a default or no rule:
+- Everything in `layout.md`, `feedback.md` (outside forms and tables), `overlays.md`, `foundations.md`, `content.md` and `accessibility.md` is **default**, not yet decided for an app.
+- Icons beyond the defaults in `foundations.md`, charts and data visualisation, drag and drop, file upload, date and time pickers, rich text, and printing have no rule.
 - Buttons are decided: variants and meaning, height, footer order (Cancel left, action right), loading, and delete confirms are all in `references/buttons.md`. Don't treat them as open.
 
 ## Always
 
 - Theme tokens only (`bg-primary`, `text-muted-foreground`…); no raw colours or one-off pixel values.
-- Meet WCAG 2.2 AA: text contrast 4.5:1, visible keyboard focus, every control labelled, full keyboard use, `prefers-reduced-motion` respected.
-- Check every changed screen at 1280px and 390px, with the keyboard only.
+- Dark mode is off unless the app has it. Don't write `dark:` classes for an app without a dark theme; `foundations.md` says how to add one when asked.
+- Meet WCAG 2.2 AA: text contrast 4.5:1, visible keyboard focus, every control labelled, full keyboard use, `prefers-reduced-motion` respected (`accessibility.md`).
+- Every screen that shows data handles loading, empty, error and content (`feedback.md`).
+- Use the component library's components (Button, Dialog, Select…), never raw elements or `div`s for controls.
+- Check every changed screen at 1280px and 390px, with the keyboard only; report what was and wasn't checked (`review.md`).
+- Run `scripts/audit-ui.sh src` after finishing UI work and fix every failure before committing. The `PreCommit` hook runs it automatically, but catching issues early saves time.
+- Before a PR that changes screens, run the accessibility audit: `npx playwright test scripts/a11y-audit.spec.ts`. Zero serious or critical axe findings.

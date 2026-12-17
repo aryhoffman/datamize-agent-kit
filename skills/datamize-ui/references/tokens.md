@@ -53,3 +53,5 @@ Status: decided 2026-12-16. A category chip (for example a family's association 
 | red | `#f6d6da` / `#9b2335` | `#5e2530` / `#f6c6cd` |
 
 Other apps keep the names and the pairing rule and change only the values.
+- Dark values are needed only for an app with a dark theme. Misameach has none; leave out `.dark` values there. See `foundations.md` for how to add a dark theme.
+- Other colour roles (success, warning, info, destructive, border) and radius, shadows, motion and icons are in `foundations.md`.

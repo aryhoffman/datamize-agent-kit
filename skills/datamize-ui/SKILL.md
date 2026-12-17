@@ -14,8 +14,8 @@ These rules are decided with the product owner. Follow them exactly; don't redes
 | Anything that picks from a list: dropdown, select, filter pill, multi-select, chips, tiles, radio cards, "add to list" picker, filter toolbar and its active-filter chips | `references/controls/select.md` |
 | A table of records: toolbar, paging, sorting, rows, empty state, phone layout, column picker, bulk actions | `references/controls/data-table.md` |
 | Hover, pressed, keyboard focus or disabled state of any control | `references/states.md` |
-| Any button: height, icon buttons, variants | `references/buttons.md` |
-| Font sizes, weights, or spacing between sections, cards and rows | `references/tokens.md` |
+| Any button: height, variants, icon buttons, loading, footer order, delete confirms, buttons on dark surfaces | `references/buttons.md` |
+| Font sizes, weights, spacing between sections, cards and rows, or category/badge colours | `references/tokens.md` |
 | A page section or list that is not a data table (Today, waiting lists, feeds): cards, rows, times, dates, badges | `references/lists.md` |
 | A form: labels, field spacing, errors, required markers, sections, responsive layout, submit actions | `references/controls/forms.md` |
 
@@ -28,7 +28,8 @@ Stop and ask the user. Don't invent a rule, don't copy a pattern from another ap
 ## Not decided yet
 
 These have no rule yet. Match the nearest existing screen in the same app, and say in your reply that the area has no rule:
-- button meaning and Save/Cancel order (height is decided), feedback (toasts, empty/loading/error states outside tables), dialogs, page layout (beyond sections), icons, colour tokens.
+- feedback (toasts, empty/loading/error states outside tables), the content and layout of dialogs, page layout (beyond sections), icons other than icon buttons, colour tokens other than the category colours in `tokens.md`.
+- Buttons are decided: variants and meaning, height, footer order (Cancel left, action right), loading, and delete confirms are all in `references/buttons.md`. Don't treat them as open.
 
 ## Always
 

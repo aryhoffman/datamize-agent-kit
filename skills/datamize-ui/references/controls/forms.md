@@ -45,9 +45,9 @@ See `select.md` for dropdowns and list pickers in forms. This file covers layout
 
 - Inline errors appear directly below the field, in `text-sm text-destructive` (Misameach's `FieldError`).
 - The field gets `aria-invalid="true"` and a red border (`border-destructive`) plus a faint red ring (`ring-destructive/20`).
-- Show errors on blur or on submit — not while the user is still typing.
+- Show errors on blur or on submit — not while the user is still typing. Every required field must show its inline error when the user leaves it empty, so the disabled submit button is always explained by visible messages.
 - An error summary at the top of the form (or the current step) lists all errors with links to each field. The summary gets `role="alert"` so screen readers announce it.
-- Error text is a short sentence: "First name is required." not "Error: this field is required."
+- Error text is a short sentence: "Enter a room name." / "First name is required." not "Error: this field is required."
 
 ## Disabled fields
 
@@ -106,3 +106,16 @@ See `select.md` for dropdowns and list pickers in forms. This file covers layout
 - The search field has a **visible label** ("Search volunteers"), linked with `htmlFor` / `id`. The placeholder ("Type a name to search") is an example of use, not the label.
 - No match: the text `No one matches "{query}".` (straight quotes, the user's text as typed), with a `Clear search` action next to it (`ghost` button). It empties the field and returns to the default state with no list. For items that are not people, use the same sentence with the list's own noun ("No rooms match "{query}".").
 - The search filters client-side when the full list is already loaded. For large lists (100+), use server-side search with debounced input (300ms).
+
+## Form audit checklist
+
+When reviewing a form against datamize-ui, check every item below. A form that fails any of these is not ready.
+
+1. **Required markers** — every required field has `*` or the optional fields say `(optional)`. Never both in the same form. (line 26-29)
+2. **Visible labels** — every field has a `<label>` linked by `htmlFor`/`id`. Chip groups and radio groups have a `<legend>` or `aria-labelledby`. No field relies on placeholder alone. (line 17-22)
+3. **Blur validation** — leaving a required field empty shows an inline error below it immediately (not on keystroke, not only on submit). (line 48)
+4. **Submit disabled until valid** — the submit button is disabled when any required field is empty or invalid. (line 95-96)
+5. **No tooltip on disabled submit** — no `title`, no tooltip, no popover on the disabled button. The inline errors explain why. (line 96-97)
+6. **Button label is the action** — "Save", "Create event", "Book" — not "Pick a day" or "Fill in the fields". (line 94)
+7. **Cancel button present** — every form in a dialog or overlay has Cancel on the left. (line 59)
+8. **Error text is a sentence** — "Enter a room name." not "Error: required". (line 50)

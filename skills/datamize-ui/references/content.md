@@ -1,6 +1,6 @@
 # Content, wording and formats
 
-Status: default (2026-12-17). Wording for dropdowns is decided in `controls/select.md` (section 6); table counts and empty texts in `controls/data-table.md`; relative dates in `lists.md`. This file covers the rest of the words and formats. An app chooses its language and region once; these rules apply in that language.
+Status: decided (2026-12-21) (2026-12-17). Wording for dropdowns is decided in `controls/select.md` (section 6); table counts and empty texts in `controls/data-table.md`; relative dates in `lists.md`. This file covers the rest of the words and formats. An app chooses its language and region once; these rules apply in that language.
 
 ## Voice
 

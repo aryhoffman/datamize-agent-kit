@@ -1,6 +1,6 @@
 # Feedback: loading, empty, error, toasts, alerts
 
-Status: default (2026-12-17). Already decided and still valid: table empty texts (`controls/data-table.md`), form errors, toasts after a form save and the multi-step error box (`controls/forms.md`), button loading (`buttons.md`). This file covers everything else and ties them together.
+Status: decided (2026-12-21) (2026-12-17). Already decided and still valid: table empty texts (`controls/data-table.md`), form errors, toasts after a form save and the multi-step error box (`controls/forms.md`), button loading (`buttons.md`). This file covers everything else and ties them together.
 
 ## Pick the feedback
 

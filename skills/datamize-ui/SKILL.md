@@ -80,7 +80,7 @@ Stop and ask the user. Don't invent a rule, don't copy a pattern from another ap
 ## Not decided yet
 
 Match the nearest existing screen in the same app and say in your reply that the area has only a default or no rule:
-- Everything in `layout.md`, `feedback.md` (outside forms and tables), `overlays.md`, `foundations.md`, `content.md` and `accessibility.md` is **default**, not yet decided for an app.
+- `charts.md`, `file-upload.md`, `drag-and-drop.md`, `rich-text.md` and `printing.md` are **default** — standard industry rules, not yet used in an app.
 - Icons beyond the defaults in `foundations.md` have no rule.
 - Buttons are decided: variants and meaning, height, footer order (Cancel left, action right), loading, and delete confirms are all in `references/buttons.md`. Don't treat them as open.
 

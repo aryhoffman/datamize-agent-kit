@@ -1,6 +1,6 @@
 # Reviewing a screen (UI/UX review)
 
-Status: default (2026-12-17). Use this when the user asks "review this screen", when finishing UI work, and before a PR that changes screens. It is the repeatable form of the Misameach `/today` review (2026-12-14).
+Status: decided (2026-12-21) (2026-12-17). Use this when the user asks "review this screen", when finishing UI work, and before a PR that changes screens. It is the repeatable form of the Misameach `/today` review (2026-12-14).
 
 ## Steps
 

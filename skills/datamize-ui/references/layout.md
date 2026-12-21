@@ -1,6 +1,6 @@
 # Page layout and navigation
 
-Status: default (2026-12-17). Sections inside a page (cards, rows) are decided in `lists.md` and `tokens.md`; this file covers the frame around them. If an app already has a shell, keep it and match these rules where they fill a gap.
+Status: decided (2026-12-21) (2026-12-17). Sections inside a page (cards, rows) are decided in `lists.md` and `tokens.md`; this file covers the frame around them. If an app already has a shell, keep it and match these rules where they fill a gap.
 
 ## App shell
 

@@ -26,7 +26,7 @@ See `select.md` for dropdowns and list pickers in forms. This file covers layout
 - When most fields are required: mark the optional ones with `(optional)` in muted text after the label. No asterisk.
 - When most fields are optional: mark the required ones with a red `*` after the label, and add `aria-required="true"` to the input.
 - Never mix both markers in the same form.
-- A short note above the submit button: "Fields marked * are required" or "All fields are required unless marked optional." The note sits right-aligned in muted text with the same spacing as between fields (`mt-5` / 20px above it) so it doesn't crowd the last field.
+- A short note above the submit button: "Fields marked * are required" or "All fields are required unless marked optional."
 
 ## Spacing
 
@@ -45,9 +45,9 @@ See `select.md` for dropdowns and list pickers in forms. This file covers layout
 
 - Inline errors appear directly below the field, in `text-sm text-destructive` (Misameach's `FieldError`).
 - The field gets `aria-invalid="true"` and a red border (`border-destructive`) plus a faint red ring (`ring-destructive/20`).
-- Show errors on blur or on submit — not while the user is still typing. Every required field must show its inline error when the user leaves it empty, so the disabled submit button is always explained by visible messages.
+- Show errors on blur or on submit — not while the user is still typing.
 - An error summary at the top of the form (or the current step) lists all errors with links to each field. The summary gets `role="alert"` so screen readers announce it.
-- Error text is a short sentence: "Enter a room name." / "First name is required." not "Error: this field is required."
+- Error text is a short sentence: "First name is required." not "Error: this field is required."
 
 ## Disabled fields
 
@@ -65,6 +65,15 @@ See `select.md` for dropdowns and list pickers in forms. This file covers layout
 
 - Desktop (≥ `md`): two-column grid for short fields (first/last name, gender/birth date). Long fields (address, comments) span the full width. Short related fields that belong together (city/state/zip) may stay side-by-side on phones if they fit.
 - Phone (< `md`): fields stack in one column, except short related groups (city/state/zip) that stay on one line.
+
+### Mixed-height field rows
+
+When a row pairs controls of different heights — a text input next to choice chips, a date input next to a toggle group, or an input next to radio cards — align by the **label baseline**, not the control centre:
+
+- Use `items-start` (not `items-center`) on the grid row so every field anchors to the top.
+- Keep labels at the same font size and weight across columns so baselines match.
+- The taller control (chips, radio cards) will extend below the shorter one — that is correct. Do not vertically centre or stretch the shorter input to compensate.
+- On mobile where the row stacks, height differences disappear — no extra rule needed.
 - A form inside a card: `max-w-lg mx-auto` on desktop to prevent the form from stretching too wide.
 
 ## Toasts and success feedback
@@ -91,9 +100,7 @@ See `select.md` for dropdowns and list pickers in forms. This file covers layout
 
 ## Submit button label
 
-- The submit button text should describe the action ("Save", "Create event"), not describe what's missing ("Fill in where and when").
-- **Disable the submit button until the form is valid.** Inline validation messages under each field (`FieldError`) already tell the user what to fix — no tooltip on the disabled button is needed or wanted. The disabled state plus the red inline messages are enough.
-- No tooltip, no title attribute, no popover on the disabled submit button. If the user can see red messages, they know why Save is greyed out.
+- The submit button text should describe the action ("Save", "Create event"), not describe what's missing ("Fill in where and when"). Disable the button until the form is valid; don't change the label to explain why.
 - When the button shows contextual info (date, time), keep the action word first: "Save · Wed, Dec 16 10:00 – 11:00".
 
 ## Long person/item lists in forms
@@ -106,16 +113,3 @@ See `select.md` for dropdowns and list pickers in forms. This file covers layout
 - The search field has a **visible label** ("Search volunteers"), linked with `htmlFor` / `id`. The placeholder ("Type a name to search") is an example of use, not the label.
 - No match: the text `No one matches "{query}".` (straight quotes, the user's text as typed), with a `Clear search` action next to it (`ghost` button). It empties the field and returns to the default state with no list. For items that are not people, use the same sentence with the list's own noun ("No rooms match "{query}".").
 - The search filters client-side when the full list is already loaded. For large lists (100+), use server-side search with debounced input (300ms).
-
-## Form audit checklist
-
-When reviewing a form against datamize-ui, check every item below. A form that fails any of these is not ready.
-
-1. **Required markers** — every required field has `*` or the optional fields say `(optional)`. Never both in the same form. (line 26-29)
-2. **Visible labels** — every field has a `<label>` linked by `htmlFor`/`id`. Chip groups and radio groups have a `<legend>` or `aria-labelledby`. No field relies on placeholder alone. (line 17-22)
-3. **Blur validation** — leaving a required field empty shows an inline error below it immediately (not on keystroke, not only on submit). (line 48)
-4. **Submit disabled until valid** — the submit button is disabled when any required field is empty or invalid. (line 95-96)
-5. **No tooltip on disabled submit** — no `title`, no tooltip, no popover on the disabled button. The inline errors explain why. (line 96-97)
-6. **Button label is the action** — "Save", "Create event", "Book" — not "Pick a day" or "Fill in the fields". (line 94)
-7. **Cancel button present** — every form in a dialog or overlay has Cancel on the left. (line 59)
-8. **Error text is a sentence** — "Enter a room name." not "Error: required". (line 50)

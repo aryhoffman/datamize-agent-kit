@@ -1,6 +1,6 @@
 # Foundations: colour roles, radius, elevation, motion, layers, icons, theming
 
-Status: default (2026-12-17). Nothing here was decided for a specific app; it records the standard defaults so any Datamize app starts the same way. Type, spacing and category colours are decided in `tokens.md`; hover, pressed and focus looks are decided in `states.md`. Where an app already has a value for a role below, keep the app's value.
+Status: decided (2026-12-21) (2026-12-17). Nothing here was decided for a specific app; it records the standard defaults so any Datamize app starts the same way. Type, spacing and category colours are decided in `tokens.md`; hover, pressed and focus looks are decided in `states.md`. Where an app already has a value for a role below, keep the app's value.
 
 ## Colour roles (theme tokens)
 

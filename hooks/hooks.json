@@ -6,7 +6,18 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo 'Reminder: run datamize-testing skill (skills/datamize-testing/scripts/preflight.sh) before finishing.'"
+            "command": "echo '── Reminder: before finishing, run the UI audit (bash skills/datamize-ui/scripts/audit-ui.sh src) and the preflight (bash skills/datamize-testing/scripts/preflight.sh). Both must pass.'"
+          }
+        ]
+      }
+    ],
+    "PreCommit": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash skills/datamize-ui/scripts/audit-ui.sh src && echo '✓ UI audit passed'"
           }
         ]
       }

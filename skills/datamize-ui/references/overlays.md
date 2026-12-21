@@ -1,0 +1,59 @@
+# Overlays: dialog, sheet, popover, tooltip, menu
+
+Status: decided (2026-12-21). Already decided: dialog panel clipping, spacing, and button variants inside form dialogs (`controls/forms.md`); delete confirms (`buttons.md`); pickers and dropdown panels (`controls/select.md`). This file chooses the overlay and sets the shared behaviour.
+
+## Which overlay
+
+| Need | Use |
+|---|---|
+| A short decision or a confirmation; a small form (up to about 5 fields) | Dialog |
+| A longer form, details of a row, filters on a phone, navigation on a phone | Sheet (side panel from the right; from the bottom on phones) |
+| A small panel tied to one control that holds controls (date picker, extra filters) | Popover |
+| A list of actions or choices from one button | Menu / dropdown (`select.md` for pickers) |
+| A one-line name or hint for an icon or truncated text | Tooltip |
+| Anything the user must read or fill in at length | A page, not an overlay |
+
+- No overlay opens from another overlay, except a confirm dialog over a dialog or sheet. If a flow needs a second overlay, it needs a page.
+- On phones, dialogs that hold forms become bottom sheets or full-screen pages; a small centred dialog is fine for confirmations only.
+
+## Dialog
+
+| Part | Rule |
+|---|---|
+| Size | `max-w-md` (confirmations), `max-w-lg` (small forms), never wider; width `calc(100% - 2rem)` on phones |
+| Header | Title (what will happen or what is being edited), optional one-line description. No decoration |
+| Body | Scrolls inside the dialog when tall (`max-h-[85dvh]`); header and footer stay visible |
+| Footer | Buttons in the order from `buttons.md` (Cancel left, action right); on phones full-width, action on top |
+| Close | An X in the top-right corner (labelled "Close"), `Escape`, and Cancel. Clicking the dim background closes only dialogs with no unsaved input |
+| Dim background | Black at 50%, never blurred |
+
+- Titles are verbs for actions ("Delete event?", "Edit family") and plain names for information.
+- A dialog with unsaved changes asks before closing ("Discard changes?").
+- The primary button names the action ("Delete event", "Save"), never "OK" or "Yes".
+- **Mixed footers** — when a dialog or sheet has both destructive actions (Cancel event, Delete) and standard form actions (Cancel, Save), keep them visually separated: destructive buttons on the far left, then a gap (`flex justify-between`), then Cancel and the primary action on the right. Cancel always means "close without saving" (same as X and Escape), distinct from any destructive action that affects the underlying record.
+
+  ```
+  [Cancel event]  [Undo]                    [Cancel]  [Save]
+  ← destructive / secondary                 ← dismiss + primary →
+  ```
+
+## Sheet
+
+- Right-side sheet: `w-full sm:max-w-md`, or `max-w-xl` for detail content. Bottom sheet on phones: up to 85% of the screen height, with a grab handle, rounded top corners (`rounded-t-xl`).
+- Same header, body and footer rules as a dialog. The footer with the actions stays visible while the body scrolls.
+- Opening a sheet does not change the URL, unless the user may want to share or return to it (a row's detail), in which case it gets its own URL.
+
+## Popover and tooltip
+
+- Popover: opens on click or Enter, never on hover. Closes on `Escape`, outside click, and when focus leaves. Width fits content, at most `w-80`.
+- Tooltip: opens on hover and on keyboard focus after about 300ms; text only, one short line, no links or buttons. The same information must exist somewhere else for touch users (a tooltip is never the only place for a label or an instruction).
+- Panels keep 8px from the viewport edge and flip to the other side when they do not fit.
+
+## Behaviour for every overlay (accessibility)
+
+- Opens with focus moved inside: to the first field, or to the least destructive button in a confirmation (Cancel). Focus is trapped inside a dialog or sheet while open.
+- On close, focus returns to the control that opened it.
+- Roles and names: `role="dialog"` (or `alertdialog` for confirmations) with `aria-labelledby` on the title and `aria-describedby` on the description. Use the component library's Dialog, Sheet, Popover; never build one from `div`s.
+- Page behind: scrolling is locked, and the background is inert (not reachable by keyboard or screen reader).
+- Layers and animation follow `foundations.md`.
+- Test at 390px with the keyboard open: the focused field and the submit area stay visible.

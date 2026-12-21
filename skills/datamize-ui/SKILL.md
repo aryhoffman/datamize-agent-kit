@@ -26,12 +26,18 @@ Every reference file starts with a `Status:` line.
 | A page section or list that is not a data table (Today, waiting lists, feeds): cards, rows, times, dates, badges | `references/lists.md` |
 | A date, time, date range or time range picker; a calendar input; scheduling fields | `references/controls/date-time.md` |
 | A form: labels, field spacing, errors, required markers, sections, responsive layout, submit actions | `references/controls/forms.md` |
-| App shell, navigation, page header, content width, grid, detail pages, scrolling | `references/layout.md` |
+| App shell, page header, content width, grid, detail pages, scrolling | `references/layout.md` |
+| Sidebar items, grouping, badges, breadcrumbs, mobile bottom nav, active-state logic | `references/navigation.md` |
 | Loading, skeletons, empty states, error states, toasts, alerts and banners | `references/feedback.md` |
 | Dialogs, sheets, popovers, tooltips, menus: which one and how they behave | `references/overlays.md` |
 | Colour roles, radius, shadows, motion, z-index, breakpoints, icons, dark mode | `references/foundations.md` |
 | Wording, capitalisation, error text, dates, money, numbers, plurals, RTL | `references/content.md` |
 | Accessibility checks and what the component library doesn't do for you | `references/accessibility.md` |
+| Charts, stat cards, KPI tiles, dashboards, sparklines | `references/controls/charts.md` |
+| File upload: dropzone, inline file input, avatar/photo upload | `references/controls/file-upload.md` |
+| Drag-and-drop reordering of lists or moving items between containers | `references/controls/drag-and-drop.md` |
+| Rich text editor: toolbar, content model, display mode | `references/controls/rich-text.md` |
+| Printing and PDF export: print styles, export button | `references/controls/printing.md` |
 | "Review this screen", finishing UI work, before a PR that changes screens | `references/review.md` |
 
 Read the whole file before writing code, and follow its checklist ("Which control") to choose the control. A screen usually needs several files (a list page: `layout.md`, `lists.md` or `data-table.md`, `feedback.md`).
@@ -75,7 +81,7 @@ Stop and ask the user. Don't invent a rule, don't copy a pattern from another ap
 
 Match the nearest existing screen in the same app and say in your reply that the area has only a default or no rule:
 - Everything in `layout.md`, `feedback.md` (outside forms and tables), `overlays.md`, `foundations.md`, `content.md` and `accessibility.md` is **default**, not yet decided for an app.
-- Icons beyond the defaults in `foundations.md`, charts and data visualisation, drag and drop, file upload, rich text, and printing have no rule.
+- Icons beyond the defaults in `foundations.md` have no rule.
 - Buttons are decided: variants and meaning, height, footer order (Cancel left, action right), loading, and delete confirms are all in `references/buttons.md`. Don't treat them as open.
 
 ## Always

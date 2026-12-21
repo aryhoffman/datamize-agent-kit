@@ -1,0 +1,60 @@
+# Navigation
+
+Status: default (2026-12-21). Supplements `layout.md` (which defines the app shell, page header, and scroll rules). This file covers sidebar items, grouping, badges, breadcrumbs, mobile bottom nav, and active-state logic.
+
+## Sidebar items
+
+- Each item has: an icon (Lucide, `h-4 w-4`), a label, and a route.
+- Items are grouped under plain-text group labels (e.g. "Work", "Setup"). Groups appear in the sidebar with a small label and a visual separator.
+- Items are ordered by task frequency, not by table name. The most-used items sit at the top.
+- Admin-only or role-gated items appear only when the user has that role. Never show a greyed-out item the user cannot reach.
+- Items that are reached only from a button on another page (e.g. "New event") are not in the sidebar.
+
+## Active state
+
+- The current item gets `bg-accent` background, semibold text, and `aria-current="page"`.
+- Match on prefix: `/families` is active when the path is `/families`, `/families/123`, or `/families/123/edit`. Match the longest prefix when routes overlap.
+- On phones with a bottom tab bar, the active tab gets `text-primary`; inactive tabs get `text-muted-foreground`.
+
+## Badges and counts
+
+- A badge on a nav item shows a count of things that need attention (pending approvals, unread messages). Use `text-xs font-medium` in a rounded pill beside the label.
+- Counts are live: fetch on mount and on route change, or subscribe. Never show a stale count.
+- When the sidebar is collapsed to icons only, show the count as a small dot or mini-badge on the icon.
+- Zero means no badge — do not show "0".
+
+## Breadcrumbs
+
+- Show breadcrumbs only on pages two or more levels deep (a detail page, an edit page inside a detail page).
+- Place them above the page title, in `text-sm text-muted-foreground`.
+- Format: `Section / Item name` with links back to each level. The current page is plain text (not a link).
+- Use the component library's Breadcrumb component, not a hand-built `<nav>`.
+- On phones, replace the full breadcrumb trail with a single back link: `← Section` (the parent page's name).
+
+## Back links on detail pages
+
+- A detail page (family, volunteer, facility) shows a back link above the title that returns to the list the user came from, preserving filters and scroll position.
+- Use `router.back()` or the referrer path, not a hardcoded route, so filters are kept.
+- Label: `← Families`, not `← Back` (name the destination).
+
+## Mobile bottom tab bar
+
+- Use only when the app has 2–5 equally important sections used throughout the day.
+- Each tab: icon (`h-5 w-5`) above label (`text-xs font-medium`), centred in a tappable area at least 48×48px.
+- The bar sits at the bottom, respects safe area insets (`pb-[max(0.375rem,env(safe-area-inset-bottom))]`), and has `z-50`, a top border, and `bg-background`.
+- The bottom bar shows only the most essential items — settings, secondary pages, and admin tools go in the sidebar/sheet, not in the bar.
+- Do not combine a bottom tab bar with a hamburger sheet for the same items. The bar replaces the sheet for those items.
+
+## Collapsible sidebar
+
+- The sidebar collapses to icon-only width (`w-14`) on user toggle.
+- On first login (per session), start expanded; auto-collapse after the first navigation to save space.
+- The toggle button uses `PanelLeftClose` / `PanelLeftOpen` icons.
+- The logo switches between full and icon-only variants.
+- Tooltips appear on icon-only items on hover (after 300ms, per `overlays.md`).
+
+## Account menu
+
+- Sits at the bottom of the sidebar: avatar with initials, user name, and a dropdown with account actions (settings, sign out).
+- Use a `DropdownMenu` from the component library.
+- On phones, the account menu is in the sidebar sheet or the settings page — not in the bottom bar.

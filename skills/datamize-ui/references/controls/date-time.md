@@ -1,6 +1,6 @@
 # Date and time pickers
 
-Status: default (2026-12-21). Reference implementation: Misameach `src/components/events/event-form.tsx` (native date and time inputs inside `Field` / `FieldLabel`), `src/components/family-fields.tsx` (birth date). No calendar pop-up component is in use; both apps use the browser's native picker.
+Status: decided (2026-12-21). Reference implementation: Misameach `src/components/events/event-form.tsx` (native date and time inputs inside `Field` / `FieldLabel`), `src/components/family-fields.tsx` (birth date). No calendar pop-up component is in use; both apps use the browser's native picker.
 
 ## Which control
 
@@ -80,3 +80,47 @@ Stay with native inputs unless the product owner asks for a calendar and one of 
 - The app needs inline month/week views (not a picker, but a calendar page).
 
 If a custom calendar is added, it must meet the WAI-ARIA APG date picker pattern: arrow keys move between days, month navigation, `aria-selected` on the chosen date, and the grid uses `role="grid"` with `role="gridcell"`. Use a component library's calendar (e.g. `react-day-picker`, Radix or Base UI calendar) rather than building one.
+
+## Calendar grid views (week / day / month)
+
+When the app shows a calendar page (weekly schedule, day view, month overview), follow these layout rules:
+
+### Day-column headers
+
+- Pad each header cell `py-2 px-3` so text never touches the border.
+- Use `text-sm font-medium text-muted-foreground` and centre the text.
+- Give the header row a subtle background (`bg-muted/50`) to separate it visually from the time-slot grid.
+
+### Today highlight
+
+- Today's column gets `bg-primary/5` as a full-column tint.
+- Today's date label uses `font-semibold text-primary`; optionally wrap the number in a small filled circle (`size-7 rounded-full bg-primary text-primary-foreground inline-flex items-center justify-center`).
+
+### Time gutter
+
+- Time labels ("8:00 AM") align to the top of their row (`align-top`, `pt-1`).
+- Right-pad from the grid line: `pr-3 text-right`.
+- Use `text-xs text-muted-foreground`.
+
+### Grid lines
+
+- All borders use the `border-border` token; no raw colours.
+- Header bottom border: `border-b`.
+- Hour lines: `border-t border-border`; half-hour lines: `border-t border-border/50` (lighter).
+
+### Event blocks
+
+- Event blocks sit inside the grid cell with `px-2 py-1 rounded-md text-xs truncate` and a category colour from the token scale.
+- Overlapping events side-by-side: divide the column width equally (`grid` or absolute positioning with fractional widths). Never stack one on top of another hiding content.
+- On phone widths, switch to a day or agenda view rather than squeezing a 7-column grid.
+
+### Keyboard
+
+- Support `T` (today), `D` (day view), `W` (week), `M` (month), `A` (agenda) as keyboard shortcuts. Show the hint once in a banner or tooltip on first visit.
+- Arrow keys navigate between days; Enter or click on a cell opens the create/edit form.
+
+### Accessibility
+
+- The grid uses `role="grid"` with `role="gridcell"` per WAI-ARIA APG.
+- Today's cell has `aria-current="date"`.
+- Each event block is a focusable element (`tabindex="0"` or a link/button) with an accessible name: "Event name, date, time".

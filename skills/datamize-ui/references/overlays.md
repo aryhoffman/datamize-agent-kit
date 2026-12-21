@@ -1,6 +1,6 @@
 # Overlays: dialog, sheet, popover, tooltip, menu
 
-Status: default (2026-12-17). Already decided: dialog panel clipping, spacing, and button variants inside form dialogs (`controls/forms.md`); delete confirms (`buttons.md`); pickers and dropdown panels (`controls/select.md`). This file chooses the overlay and sets the shared behaviour.
+Status: decided (2026-12-21). Already decided: dialog panel clipping, spacing, and button variants inside form dialogs (`controls/forms.md`); delete confirms (`buttons.md`); pickers and dropdown panels (`controls/select.md`). This file chooses the overlay and sets the shared behaviour.
 
 ## Which overlay
 

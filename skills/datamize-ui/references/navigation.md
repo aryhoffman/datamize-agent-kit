@@ -1,6 +1,6 @@
 # Navigation
 
-Status: default (2026-12-21). Supplements `layout.md` (which defines the app shell, page header, and scroll rules). This file covers sidebar items, grouping, badges, breadcrumbs, mobile bottom nav, and active-state logic.
+Status: decided (2026-12-21). Supplements `layout.md` (which defines the app shell, page header, and scroll rules). This file covers sidebar items, grouping, badges, breadcrumbs, mobile bottom nav, and active-state logic.
 
 ## Sidebar items
 

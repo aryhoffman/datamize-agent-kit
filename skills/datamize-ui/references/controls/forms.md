@@ -73,6 +73,9 @@ When a row pairs controls of different heights — a text input next to choice c
 - Use `items-start` (not `items-center`) on the grid row so every field anchors to the top.
 - Keep labels at the same font size and weight across columns so baselines match.
 - The taller control (chips, radio cards) will extend below the shorter one — that is correct. Do not vertically centre or stretch the shorter input to compensate.
+- **Choice chips** must use the same height as the app's text input (e.g. `h-9 pointer-coarse:h-11`). Pill shape (`rounded-full`) is fine — the alignment comes from matching height, not shape.
+- **Fieldset legend spacing**: a `<legend>` inside a flex `<fieldset>` does not receive the fieldset's `gap`. When a legend labels a chip group, add explicit bottom margin (`mb-2`) to the legend so the gap between label and chips matches the gap between a regular `<label>` and its `<input>`. Without this, chips press against their label while adjacent inputs have correct spacing, breaking row alignment.
+- **Choice tiles** (title + detail text, two-column grid) are intentionally taller (`min-h-14`). They belong on their own row, never beside a text input.
 - On mobile where the row stacks, height differences disappear — no extra rule needed.
 - A form inside a card: `max-w-lg mx-auto` on desktop to prevent the form from stretching too wide.
 

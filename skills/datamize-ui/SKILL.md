@@ -40,7 +40,7 @@ Read the whole file before writing code, and follow its checklist ("Which contro
 
 | Script | What it does | When to run |
 | --- | --- | --- |
-| `scripts/audit-ui.sh src` | Static grep checks: hardcoded colours, arbitrary px values, `dark:` classes when dark mode is off, `<div onClick>`, positive `tabIndex`, `user-scalable=no`, raw HTML form elements, placeholder-as-label, icon buttons without `aria-label`. Exits non-zero on failure. | Before every commit (runs automatically via the `PreCommit` hook in `hooks/hooks.json`). Also run manually after finishing UI work. |
+| `scripts/audit-ui.sh src` | Static grep checks: hardcoded colours, arbitrary px values, `dark:` classes when dark mode is off, `<div onClick>`, positive `tabIndex`, `user-scalable=no`, raw HTML form elements, placeholder-as-label, icon buttons without `aria-label`, inline style attributes, console.log/debugger, z-index outside token scale, multiple h1 per file. Exits non-zero on failure. | Before every commit (runs automatically via the `PreCommit` hook in `hooks/hooks.json`). Also run manually after finishing UI work. |
 | `scripts/a11y-audit.spec.ts` | Playwright + axe-core: WCAG 2.2 AA axe scan at 1280px and 390px, checks skip link, single `h1`, `<html lang>`, `<main>` landmark, and keyboard focus visibility. | Before a PR that changes screens. Requires `@axe-core/playwright` and `@playwright/test` as devDependencies. Run with `npx playwright test scripts/a11y-audit.spec.ts`. Set env vars: `BASE_URL` (default `http://localhost:5173`), `APP_NAME`, `ROUTES` (comma-separated, default `/`). |
 
 ### Environment variables for `audit-ui.sh`

@@ -155,6 +155,64 @@ else
   echo "  ✓ Icon buttons appear labelled"
 fi
 
+# ── 10. Inline style attributes ─────────────────────────────
+# Rule: tokens.md — styles come from Tailwind classes and theme tokens, not inline.
+echo "==> [tokens] Checking for inline style attributes"
+STYLE_HITS=$(grep -rnE '\bstyle\s*=\s*\{' "$TARGET_DIR" $EXCLUDE $EXCLUDE_FILES \
+  --include='*.tsx' --include='*.jsx' \
+  | grep -vE '^\s*//' | grep -vE '^\s*\*' \
+  | grep -vE '(tabular-nums|cssText|animation|transform|--chart)' || true)
+if [ -n "$STYLE_HITS" ]; then
+  echo "WARN: Inline style attributes found — use Tailwind classes or theme tokens:"
+  echo "$STYLE_HITS"
+  echo "  (Exceptions: tabular-nums, dynamic animation values, CSS custom properties.)"
+else
+  echo "  ✓ No inline styles"
+fi
+
+# ── 11. Console.log / debugger left in UI code ───────────────
+# Cleanup: should not ship to production.
+echo "==> [cleanup] Checking for console.log and debugger"
+DEBUG_HITS=$(grep -rnE '\b(console\.(log|debug|info|warn|error)|debugger)\b' "$TARGET_DIR" $EXCLUDE $EXCLUDE_FILES \
+  --include='*.tsx' --include='*.ts' --include='*.jsx' --include='*.js' \
+  | grep -vE '^\s*//' | grep -vE '^\s*\*' \
+  | grep -vE '(logger|Logger|__DEV__|process\.env)' || true)
+if [ -n "$DEBUG_HITS" ]; then
+  echo "WARN: console/debugger statements found — remove before committing:"
+  echo "$DEBUG_HITS"
+else
+  echo "  ✓ No console.log or debugger"
+fi
+
+# ── 12. z-index outside the token scale ──────────────────────
+# Rule: foundations.md — "One scale (10, 50, 60, 70); no other numbers."
+echo "==> [foundations] Checking for raw z-index values"
+ZINDEX_HITS=$(grep -rnE 'z-\[?[0-9]' "$TARGET_DIR" $EXCLUDE $EXCLUDE_FILES \
+  --include='*.tsx' --include='*.jsx' \
+  | grep -vE 'z-(10|50|60|70)\b' \
+  | grep -vE '^\s*//' | grep -vE '^\s*\*' || true)
+if [ -n "$ZINDEX_HITS" ]; then
+  echo "WARN: z-index values outside the token scale (10, 50, 60, 70):"
+  echo "$ZINDEX_HITS"
+else
+  echo "  ✓ z-index values follow the token scale"
+fi
+
+# ── 13. Multiple h1 elements in a single file ────────────────
+# Rule: accessibility.md — "One h1 per page."
+echo "==> [accessibility] Checking for multiple h1 in a single file"
+MULTI_H1=0
+for f in $(grep -rlE '<h1\b' "$TARGET_DIR" $EXCLUDE $EXCLUDE_FILES --include='*.tsx' --include='*.jsx' 2>/dev/null); do
+  H1_COUNT=$(grep -cE '<h1\b' "$f" || true)
+  if [ "$H1_COUNT" -gt 1 ]; then
+    echo "WARN: $f has $H1_COUNT h1 elements — should be one per page."
+    MULTI_H1=1
+  fi
+done
+if [ "$MULTI_H1" -eq 0 ]; then
+  echo "  ✓ No multiple-h1 issues found"
+fi
+
 # ── Summary ──────────────────────────────────────────────────
 echo ""
 if [ "$FAIL" -ne 0 ]; then

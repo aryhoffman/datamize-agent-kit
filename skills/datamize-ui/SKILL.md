@@ -24,6 +24,7 @@ Every reference file starts with a `Status:` line.
 | Any button: height, variants, icon buttons, loading, footer order, delete confirms, buttons on dark surfaces | `references/buttons.md` |
 | Font sizes, weights, spacing between sections, cards and rows, or category/badge colours | `references/tokens.md` |
 | A page section or list that is not a data table (Today, waiting lists, feeds): cards, rows, times, dates, badges | `references/lists.md` |
+| A date, time, date range or time range picker; a calendar input; scheduling fields | `references/controls/date-time.md` |
 | A form: labels, field spacing, errors, required markers, sections, responsive layout, submit actions | `references/controls/forms.md` |
 | App shell, navigation, page header, content width, grid, detail pages, scrolling | `references/layout.md` |
 | Loading, skeletons, empty states, error states, toasts, alerts and banners | `references/feedback.md` |
@@ -74,7 +75,7 @@ Stop and ask the user. Don't invent a rule, don't copy a pattern from another ap
 
 Match the nearest existing screen in the same app and say in your reply that the area has only a default or no rule:
 - Everything in `layout.md`, `feedback.md` (outside forms and tables), `overlays.md`, `foundations.md`, `content.md` and `accessibility.md` is **default**, not yet decided for an app.
-- Icons beyond the defaults in `foundations.md`, charts and data visualisation, drag and drop, file upload, date and time pickers, rich text, and printing have no rule.
+- Icons beyond the defaults in `foundations.md`, charts and data visualisation, drag and drop, file upload, rich text, and printing have no rule.
 - Buttons are decided: variants and meaning, height, footer order (Cancel left, action right), loading, and delete confirms are all in `references/buttons.md`. Don't treat them as open.
 
 ## Always

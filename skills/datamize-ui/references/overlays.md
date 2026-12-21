@@ -30,6 +30,12 @@ Status: default (2026-12-17). Already decided: dialog panel clipping, spacing, a
 - Titles are verbs for actions ("Delete event?", "Edit family") and plain names for information.
 - A dialog with unsaved changes asks before closing ("Discard changes?").
 - The primary button names the action ("Delete event", "Save"), never "OK" or "Yes".
+- **Mixed footers** — when a dialog or sheet has both destructive actions (Cancel event, Delete) and standard form actions (Cancel, Save), keep them visually separated: destructive buttons on the far left, then a gap (`flex justify-between`), then Cancel and the primary action on the right. Cancel always means "close without saving" (same as X and Escape), distinct from any destructive action that affects the underlying record.
+
+  ```
+  [Cancel event]  [Undo]                    [Cancel]  [Save]
+  ← destructive / secondary                 ← dismiss + primary →
+  ```
 
 ## Sheet
 

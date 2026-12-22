@@ -1,23 +1,12 @@
 {
+  "description": "Datamize kit reminders",
   "hooks": {
-    "PostToolUse": [
+    "SessionStart": [
       {
-        "matcher": "Edit|Write",
         "hooks": [
           {
             "type": "command",
-            "command": "echo '── Reminder: before finishing, run the UI audit (bash skills/datamize-ui/scripts/audit-ui.sh src) and the preflight (bash skills/datamize-testing/scripts/preflight.sh). Both must pass.'"
-          }
-        ]
-      }
-    ],
-    "PreCommit": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash skills/datamize-ui/scripts/audit-ui.sh src && echo '✓ UI audit passed'"
+            "command": "echo \"Datamize kit: before you report a task as done, run the UI audit (bash $CLAUDE_PLUGIN_ROOT/skills/datamize-ui/scripts/audit-ui.sh src) for UI changes, and the preflight (bash $CLAUDE_PLUGIN_ROOT/skills/datamize-testing/scripts/preflight.sh) for any code change.\""
           }
         ]
       }

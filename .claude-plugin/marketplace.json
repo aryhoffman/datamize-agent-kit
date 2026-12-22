@@ -1,0 +1,12 @@
+{
+  "name": "datamize",
+  "description": "Datamize Solutions shared agent kit",
+  "owner": { "name": "Datamize Solutions LLC" },
+  "plugins": [
+    {
+      "name": "datamize-agent-kit",
+      "source": "./",
+      "description": "Datamize house rules for UI, database, Supabase, security, architecture and testing"
+    }
+  ]
+}

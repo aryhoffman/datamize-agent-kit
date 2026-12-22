@@ -58,6 +58,27 @@ Rules:
 9. Pass structured input as typed arguments; use `jsonb` only for repeating groups (members, contacts) and check its shape.
 10. Return what the screen needs (the new id, or one `jsonb`), not whole rows from other users.
 
+## Safe checks and writes
+
+From the Misameach `cancel_booking` draft (2026-12-22):
+
+- **Same answer for "not found" and "not yours".** Look the row up, then raise the same `'not allowed'` / `42501` whether it is missing or belongs to someone else, so a caller cannot find out which ids exist.
+- **Lock what you check.** When the function reads a row, checks it, then changes it, read it with `select ... for update` (`for update of <alias>` in a join). Two calls at the same time then cannot both pass the check.
+- **Repeating a call is harmless.** If the row is already in the state the call asks for (already cancelled, already accepted), return quietly instead of raising an error. A double tap or a retry after a timeout then does no harm.
+- **Status changes go through the table's status trigger** (see `status-history.md`). The RPC only updates `status`; it never writes the history row itself.
+
+## Error codes
+
+Use only these codes, so the app can handle errors the same way everywhere:
+
+| Code | When | Example message |
+|---|---|---|
+| `42501` | Signed out, not allowed, or the row does not exist for this caller | `not allowed` |
+| `22023` | A missing or invalid argument | `Choose a booking to cancel` |
+| `P0001` (plain `raise exception` with no code) | A business rule says no | `This program has already started. Ask a coordinator to cancel.` |
+
+Do not borrow other Postgres codes such as `23514`: Postgres itself uses that one for check constraints, so the app cannot tell the two apart.
+
 ## Triggers
 
 - Trigger functions (`log_status_change`, `enforce_session_rules`) live in `private`, are `security definer` with `set search_path = ''`, and are never granted to `anon` or `authenticated`.

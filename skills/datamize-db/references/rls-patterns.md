@@ -53,6 +53,21 @@ Put permission logic in helper functions, not repeated inside each policy.
 - Mark helpers `stable` (they read, never write).
 - Inside the helper, write `(select auth.uid())`, not `auth.uid()`.
 
+## Grants on the `private` schema
+
+From the Misameach RPC review (2026-12-22): two functions created after a one-off revoke kept `execute` for `anon`, and a bulk grant gave `authenticated` every trigger function.
+
+- **Policy helpers** need `grant execute ... to authenticated` (and `grant usage on schema private to authenticated`), because a policy runs as the caller.
+- **Trigger functions** never get `execute` for `authenticated` or `anon`. A trigger does not need it to fire.
+- **Every function in `private`** revokes `execute` from `public` and `anon`. Set this once, so functions added later are covered too:
+
+  ```sql
+  alter default privileges in schema private revoke execute on functions from public;
+  revoke execute on all functions in schema private from public, anon;
+  ```
+
+- Grant helpers by name (`grant execute on function private.is_staff() to authenticated;`), never `grant execute on all functions in schema private`.
+
 ## Wrap calls in `select` (performance)
 
 Postgres runs a bare function call once **per row**. Wrapped in `select`, it

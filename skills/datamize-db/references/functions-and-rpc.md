@@ -66,6 +66,11 @@ From the Misameach `cancel_booking` draft (2026-12-22):
 - **Lock what you check.** When the function reads a row, checks it, then changes it, read it with `select ... for update` (`for update of <alias>` in a join). Two calls at the same time then cannot both pass the check.
 - **Repeating a call is harmless.** If the row is already in the state the call asks for (already cancelled, already accepted), return quietly instead of raising an error. A double tap or a retry after a timeout then does no harm.
 - **Status changes go through the table's status trigger** (see `status-history.md`). The RPC only updates `status`; it never writes the history row itself.
+- **Don't reveal what other accounts hold.** An error such as "this phone number is already registered" tells a stranger which numbers are in the app. Check only within the caller's own household or account, or give a neutral message.
+- **No duplicates from a repeat.** An RPC that creates a row needs a unique constraint (or a natural-key check under a lock), so a double tap or a retry cannot add the same person, contact or question twice.
+- **No silent status resets.** An upsert (`on conflict ... do update`) or update must not overwrite a status that someone else set, especially a staff decision (`cancelled`, `completed`, `no_show`). Write only the changes the function is meant to make (for example `offered` to `accepted`), and check the current status first. Reopening a closed row is a separate, explicit action for the role allowed to do it.
+- **No stub checks.** A function or trigger that only `return new` or does nothing looks like protection but enforces nothing. Remove it, or keep it only when a decision record (e.g. `DESIGN_DECISIONS.md`) says the check was dropped on purpose, and say so in a comment.
+- **Keep the API small.** Every function in `public` is reachable through the API. Remove RPCs the app no longer calls, in a migration.
 
 ## Error codes
 

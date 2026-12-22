@@ -1,0 +1,70 @@
+# Database functions and RPCs
+
+Status: decided (2026-12-22), from Misameach (`submit_family_registration`, `accept_offer`, `my_portal` and others; `private.require_user()`).
+
+## When to use an RPC
+
+Use a database function called with `supabase.rpc(...)` when:
+
+- One user action writes to **more than one table** (a registration creates a household, people and contacts). The function runs as one transaction: all rows are saved or none are.
+- The write must follow a rule the client cannot be trusted with (capacity, status changes, who may accept an offer).
+- A screen needs data shaped from several tables in one round trip (`my_portal()` returns one `jsonb`).
+
+Use plain `.from(table).insert/update/select` for a single-table change that RLS alone fully protects.
+
+Never chain several client calls to do one multi-table write: if the second call fails, the first is already saved.
+
+## How to write one
+
+```sql
+create or replace function public.accept_offer(target uuid)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  uid uuid := private.require_user();          -- 1. who is calling (raises if signed out)
+begin
+  if not exists (                               -- 2. may they do this to this row?
+    select 1 from public.offers
+    where id = target and volunteer_id = private.my_volunteer_id()
+  ) then
+    raise exception 'not allowed' using errcode = '42501';
+  end if;
+  -- 3. the writes, all in this one transaction
+end;
+$$;
+
+revoke all on function public.accept_offer(uuid) from public, anon;
+grant execute on function public.accept_offer(uuid) to authenticated, service_role;
+```
+
+The table names in the body are an example.
+
+Rules:
+
+1. **Callable RPCs live in `public`**; helpers that only policies and other functions use live in `private` (see `rls-patterns.md`).
+2. **`security definer` is the house default** for RPCs, because they write across tables whose RLS would otherwise block the steps. A definer function skips RLS, so it must do the checking itself:
+   - First line: `private.require_user()` (or `(select auth.uid())` with an explicit null check).
+   - Then an explicit permission check for the row(s) it touches; on failure `raise exception 'not allowed' using errcode = '42501'`.
+   - Never trust an id the caller passes in as proof of ownership. Look it up against the caller.
+3. Use `security invoker` instead when the function only reads or writes what the caller's own RLS already allows. RLS then does the checking.
+4. Every function: `set search_path = ''` and schema-qualified names (`public.offers`).
+5. Mark read-only functions `stable`. Leave writing functions `volatile` (the default).
+6. **Grants on every function, in the same migration:** `revoke all ... from public, anon;` then `grant execute ... to authenticated, service_role;`. Postgres grants execute to everyone by default.
+7. Validate arguments inside the function (required fields, allowed values, `jsonb` shape) even when the client already validated with Zod. The function is also reachable directly through the API.
+8. Raise errors with a short, user-safe message and an error code. No table names, SQL or ids of other people's rows in the message.
+9. Pass structured input as typed arguments; use `jsonb` only for repeating groups (members, contacts) and check its shape.
+10. Return what the screen needs (the new id, or one `jsonb`), not whole rows from other users.
+
+## Triggers
+
+- Trigger functions (`log_status_change`, `enforce_session_rules`) live in `private`, are `security definer` with `set search_path = ''`, and are never granted to `anon` or `authenticated`.
+- A trigger enforces a rule that must hold no matter which path wrote the row. Business steps a user triggers belong in an RPC, not a trigger.
+
+## Before finishing
+
+- `npm run gen:types` (or the app's equivalent) so `supabase.rpc('name', args)` is typed.
+- A pgTAP test (see `db-testing.md`) shows a signed-out caller and a caller without permission both get an error, and the allowed caller succeeds.
+- `supabase db advisors` shows no function `search_path` warnings.

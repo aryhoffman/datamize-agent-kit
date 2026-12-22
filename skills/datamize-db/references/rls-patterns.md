@@ -68,6 +68,7 @@ runs once per query and reuses the answer.
   passed in). A helper that takes `household_id` as an argument cannot be
   wrapped; check its speed with `explain analyze` instead.
 - Index every column a policy filters on (`user_id`, `household_id`, ...).
+- The `(select ...)` wrap is for **policies and function bodies only**. Never in a column default: Postgres rejects a subquery there (`cannot use subquery in DEFAULT expression`). Write `created_by uuid default auth.uid()`, not `default (select auth.uid())`.
 
 ## Policies are for security, not filtering
 

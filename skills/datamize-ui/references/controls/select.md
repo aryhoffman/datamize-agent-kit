@@ -1,7 +1,7 @@
 # Choosing from a list (select, multi-select, picker)
 
-Status: decided 2026-12-11. Dropdowns follow Tru-Optic's style; chips, tiles and radio cards keep Misameach's.
-Reference implementation: Tru-Optic `src/components/search/QuickFilters.tsx` (`CheckboxListContent`), `src/components/filters/FilterButton.tsx` and `src/components/tags/TagSelector.tsx`. One change from Tru-Optic: list rows use tick marks, not checkboxes (see §2, List).
+Status: decided 2026-12-11.
+List rows use tick marks, not checkboxes (see §2, List).
 
 ## 1. Which control
 
@@ -36,10 +36,10 @@ One component for single and multi-select. Everything below applies to both unle
   - Nothing picked: the label alone ("Room").
   - Something picked: primary tint, plus a count badge (multi) or `Label: value` (single, e.g. "Room: Gym").
   - Open: primary tint with a ring; the chevron points up.
-- Form use: a full-width field box with the label above it (`htmlFor`/`id`), as Tru-Optic's form selects do. It opens the same panel. The box shows:
+- Form use: a full-width field box with the label above it (`htmlFor`/`id`). It opens the same panel. The box shows:
   - nothing picked: the placeholder, muted;
   - one pick: its label;
-  - several picks: the first 2 labels in list order, then `+ N more` when there are more (e.g. "Sarah, David + 2 more"). No other summary wording ("Everyone", "6 volunteers").
+  - several picks: the first 2 labels in list order, then `+ N more` when there are more (e.g. "Sarah, David + 2 more"). No other summary wording ("Everyone", "6 people").
 
 ### Panel
 1. **Title** (the field name, e.g. "Owner Name"), **in filter mode only**. In forms the field's label already sits right above the box, so the panel has no title; it is named by that label for screen readers (`aria-labelledby`).
@@ -51,7 +51,7 @@ One component for single and multi-select. Everything below applies to both unle
    - A row may carry a short muted note after the label ("· busy then"). The note informs; it never disables the row.
    - Order: with no search text, keep the order the list is given (a lookup table's `sort_order`, or the app's own order). With search text, matches that start with it come first, then matches that contain it; each group keeps the given order. Callers pass lists already sorted (A–Z when there is no meaningful order).
    - Search finds nothing: `No results`.
-   - The list itself is empty (nothing to choose yet): a specific message, e.g. `No approved volunteers yet.`
+   - The list itself is empty (nothing to choose yet): a specific message, e.g. `No approved members yet.`
 6. **Footer**:
    - Left: `Clear all` (only when something is picked and the field may be empty), then a status line: `3 of 50 selected`, or for server-limited lists `Top 200 of 47035 — search to narrow`.
    - The `n of N selected` count shows only when several can be picked; one-pick lists never show it (the server-limit line can still show).
@@ -62,7 +62,7 @@ One component for single and multi-select. Everything below applies to both unle
 - Multi: picking rows changes a draft. **Apply** commits and closes. `Clear all` commits at once. Closing without Apply discards the draft.
 - Single: picking a row changes a draft (it gets the check mark). **Apply** commits and closes, the same as multi.
 - **In forms there is no Apply button.** Picking sets the field's value, and the form's Save commits it. Single closes on pick; multi stays open until Escape or a click outside.
-- **A field that saves on its own** (no form Save button): picking saves at once, after any confirm step the field needs (e.g. "Close this family?"). No Apply.
+- **A field that saves on its own** (no form Save button): picking saves at once, after any confirm step the field needs (e.g. "Close this account?"). No Apply.
 - **Empty form field:** the trigger shows a muted placeholder (e.g. `Not set (Inquiry)`). The list has no "Not set" or "None" row.
 - **`Clear all` only where empty is allowed:** always on filters and optional fields; hidden on required fields that can't be emptied.
 - **Nothing picked means no filter: everything shows.** There is no "All …" row in the list. `Clear all` is how you get back to everything, for single and multi.
@@ -73,7 +73,7 @@ One component for single and multi-select. Everything below applies to both unle
 - Large lists: load the first 200 from the server and search on the server; say so in the footer.
 
 ### On/off filters
-A filter that is only on or off ("Needs a volunteer") is a pill in the same style as the list picker's trigger, with no chevron and no panel (Tru-Optic `MoreFiltersButton` in `src/components/search/SearchBar.tsx`).
+A filter that is only on or off ("Unassigned only") is a pill in the same style as the list picker's trigger, with no chevron and no panel.
 - Off: muted text. On: primary tint with a ring. It has `aria-pressed`.
 - It counts as a filter: when on, it shows as a chip in the active-filter row, and `Clear` turns it off.
 
@@ -85,7 +85,7 @@ Every filter toolbar (tables, calendars, search pages) shows the active filters 
 
 ## 2a. Simple select (one pick)
 
-Reference: Tru-Optic `src/components/ui/select.tsx` (shadcn `Select`), e.g. "All actions / Additions / Removals" on the Community page. The list looks the same everywhere; the trigger follows the place (box in forms, pill in toolbars). Only theme colours and fonts differ between apps.
+Built on shadcn `Select`, e.g. "All actions / Additions / Removals". The list looks the same everywhere; the trigger follows the place (box in forms, pill in toolbars). Only theme colours and fonts differ between apps.
 
 Look:
 - Trigger depends on where it sits, like the list picker's:
@@ -102,11 +102,10 @@ Behaviour:
 
 When: settings that apply at once (rows per page, how filters combine, "Color sessions by"), and form fields with one pick from a fixed list of up to 4. Everything else uses the list picker.
 
-In Misameach: add shadcn `Select` (Base UI) and copy Tru-Optic's classes; don't use `NativeSelect` or the custom `SingleSelect`.
+Use shadcn `Select` with these classes; don't use a native `<select>` or a home-made single-select component.
 
 ## 3. Searchable picker (pick or create)
 
-Reference: Tru-Optic `src/components/tags/TagSelector.tsx`.
 - Button trigger with an icon and an action label ("Add Tag", "Assign coordinator").
 - Search box with a clear (✕) button. Placeholder `Search <noun>...`, or `Search or create <noun>...` when the user may create.
 - Enter picks the exact match, or creates a new item when there is none and the user is allowed to.
@@ -122,7 +121,7 @@ For adding one more item to a list shown above it (assign a coordinator, add a m
 
 ## 4. Chips (`ChoiceChips`)
 
-Misameach's chips, kept as they are, for one or several picks.
+For one or several picks from a short list.
 - Rounded-full buttons, `h-9 pointer-coarse:h-11` (36px desktop, 44px touch), `font-medium` (not semibold), in a wrapping row. Same sizing and weight as buttons and inputs.
 - Picked: filled with the primary colour, primary-foreground text.
 - Not picked: muted background with a 1px border in the primary colour (the same colour as a picked chip's fill), so every option reads as clickable.
@@ -140,7 +139,7 @@ Misameach's chips, kept as they are, for one or several picks.
   - Simple select: Arrow Up/Down move; Enter or Space picks and closes; typing a letter jumps to the first matching item; Escape closes without change.
 - Colours from theme tokens only. Brand changes the tokens, not this behaviour.
 
-## 5a. Base UI notes (Misameach)
+## 5a. Base UI notes (apps built on Base UI)
 
 - Base UI's `data-selected` attribute has no value, so a Tailwind `data-[selected]:` style for the picked row does not match. Style the picked label with `aria-selected:` instead.
 - Measure row and trigger heights in the browser; don't trust the class names.

@@ -1,6 +1,6 @@
 ---
 name: datamize-ui
-description: Datamize's UI/UX rules for web apps (Tru-Optic, Misameach). Use when building, changing or reviewing any screen: page layout and navigation, controls that pick from a list (select, filter, chips), data tables, list and card sections, forms, buttons, dialogs and sheets, loading, empty and error states, toasts, type, spacing and colour tokens, wording and date formats, accessibility, or a UI review.
+description: Datamize's UI/UX rules for web apps. Use when building, changing or reviewing any screen: page layout and navigation, controls that pick from a list (select, filter, chips), data tables, list and card sections, forms, buttons, dialogs and sheets, loading, empty and error states, toasts, type, spacing and colour tokens, wording and date formats, accessibility, or a UI review.
 ---
 
 # Datamize UI rules

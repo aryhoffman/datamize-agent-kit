@@ -13,7 +13,7 @@ Initial release.
 ### References
 
 - Added `foundations.md`, `layout.md`, `feedback.md`, `overlays.md`, `accessibility.md`, `content.md` and `review.md` (all default status).
-- Added `controls/date-time.md` for date and time pickers (default rules from Misameach patterns).
+- Added `controls/date-time.md` for date and time pickers.
 - Added `README.md` for onboarding: registration, invocation, scripts and file map.
 
 ### Forms

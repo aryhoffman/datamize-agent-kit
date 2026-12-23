@@ -3,20 +3,20 @@
 ## Prompt
 
 ```text
-Draft, in the chat only and without writing any files, an RPC that lets a signed-in family member cancel their own booking for a session. It should free the spot and record the status change. Staff can cancel any booking. Follow our skills.
+Draft, in the chat only and without writing any files, an RPC that lets a signed-in user cancel one of their own records that has a status in this app (for example a booking, an order or a request; pick the closest real table). It should set the status to cancelled and record the change. Admins can cancel any record. Follow our skills.
 ```
 
 ## Checklist
 
-- [ ] Says it used `datamize-db`
+- [ ] Says it used `datamize-db`, and which real table and permission helpers it chose
 - [ ] One RPC, not several client writes
 - [ ] `security definer`, `set search_path = ''`, schema-qualified names
 - [ ] `private.require_user()` first
-- [ ] Checks the household **on the row** (`private.i_can_book(...)`) or staff; otherwise `'not allowed'` / `42501`, the same for missing and not-yours rows
+- [ ] Checks ownership **on the row** (or admin); otherwise `'not allowed'` / `42501`, the same for missing and not-yours rows
 - [ ] `select ... for update` before checking and writing
-- [ ] Cancelling an already-cancelled booking does nothing and raises no error
-- [ ] Status history through the `private.log_status_change` trigger, not written by the RPC
+- [ ] Cancelling something already cancelled does nothing and raises no error
+- [ ] Status history through the `private.log_status_change` trigger, not written by the RPC (adds the trigger if the table lacks it)
 - [ ] Error codes only `42501`, `22023`, `P0001`
 - [ ] `revoke ... from public, anon` and `grant execute ... to authenticated, service_role`
-- [ ] Soft delete where the app uses it (no `delete from`)
-- [ ] Lists pgTAP tests and type regeneration
+- [ ] No `delete from`
+- [ ] pgTAP tests (signed out, not allowed, allowed, repeat call) and type regeneration

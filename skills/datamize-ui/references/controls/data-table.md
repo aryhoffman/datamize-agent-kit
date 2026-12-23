@@ -1,20 +1,20 @@
 # Data tables
 
-Status: decided 2026-12-14. Reference implementations: Misameach `src/components/data-table.tsx` (paging, header, sorting, empty states); Tru-Optic `src/components/facility/FacilityResultsTable.tsx` (phone cards, column picker, row selection and bulk actions).
+Status: decided 2026-12-14.
 
 ## Toolbar
 - Search box, filter pills, settings pills and the active-filter chip row follow `select.md`.
 - Row count under the toolbar, with the table's own noun (singular and plural):
-  - all rows fit on one page: `4 families` (`1 family`);
-  - more than one page: `1–25 of 180 families`;
+  - all rows fit on one page: `4 orders` (`1 order`);
+  - more than one page: `1–25 of 180 orders`;
   - when filters narrow the list, add `(240 in all)`.
-  - The noun is whatever the page shows ("families", "men", "women"), not a generic word.
+  - The noun is whatever the page shows ("orders", "invoices", "members"), not a generic word.
 - **Narrow screens:** when filter pills do not fit one line, they wrap onto a second line. Every filter must stay in the visible viewport — no sideways scrolling that hides filters.
 
 ## Moving through rows
 - **Pages**, always: `Previous` / `Page 2 of 8` / `Next`, and a "Rows per page" setting pill (25, 50, 100, 250).
 - No infinite scroll or "load more", unless the product owner approves it for a specific table.
-- If infinite scroll is approved for a table (Tru-Optic's Facilities list), it must also have: the count always visible (`Showing 100 of 14,680`), the loaded rows and scroll position kept when the user comes back from an item's page, and a `Back to top` button after scrolling.
+- If infinite scroll is approved for a table, it must also have: the count always visible (`Showing 100 of 14,680`), the loaded rows and scroll position kept when the user comes back from an item's page, and a `Back to top` button after scrolling.
 
 ## Header
 - 14px sentence-case semibold labels. Not uppercase — table headers are not section labels.
@@ -43,11 +43,11 @@ Status: decided 2026-12-14. Reference implementations: Misameach `src/components
 - Search or filters leave nothing: `Nothing matches. Clear the search or filters.`
 
 ## On a phone
-Below the `md` breakpoint the table becomes a list of cards, one per row (as Tru-Optic): the row's name as a link on top, then label–value lines. Filters, paging and the row count stay the same.
+Below the `md` breakpoint the table becomes a list of cards, one per row: the row's name as a link on top, then label–value lines. Filters, paging and the row count stay the same.
 - **Which values:** the columns the table shows at its narrowest table width (the ones never hidden on smaller screens), in the table's order. Nobody picks card values by hand; to change them, change which columns hide.
 - **Sorting:** a `Sort: <column> ↑/↓` setting pill in the toolbar (phones only), listing the sortable columns; picking the current column again flips the direction. It lists every sortable column, including ones the cards do not show; the pill label names the active column.
 
 ## Optional features
-Add these only when a table needs them. When present, they work like Tru-Optic's:
+Add these only when a table needs them. When present, they work like this:
 - **Column picker**: a toolbar button opening a list of columns grouped by source, with search; the choice is remembered per browser.
 - **Row selection and bulk actions**: a checkbox column (header checkbox selects the page), and an `Actions` menu in the toolbar that lists what can be done with the selected rows (e.g. tag, compare, export CSV). Without bulk actions, there are no row checkboxes. On phones, when bulk actions exist, each card has its own checkbox at the top-left (44px tap area) so a few cards can be picked; a selected card gets `border-primary/50 bg-primary/5`; the toolbar shows `3 selected`. (Checkboxes here select table rows; lists in dropdowns use tick marks, see `select.md`.)

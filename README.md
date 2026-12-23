@@ -33,8 +33,7 @@ For example:
 After install, Claude Code sees the skills and loads the right reference file
 before writing UI or DB code.
 
-Repeat for each project that should follow these rules (e.g. misameach-app,
-tru-optic_app).
+Repeat for each project that should follow these rules.
 
 ## Update after changes
 

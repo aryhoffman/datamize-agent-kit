@@ -55,7 +55,7 @@ An app with no brand accent maps `--cta` to `--primary` in its theme file. Every
 - `link` has no height or padding (`h-auto p-0`), and its font size is inherited from the sentence around it. It reads as part of the sentence ("Didn't get it? Send again").
 - A standalone low-weight action with nothing around it (a "See all" under a card, "Change something" on its own line) is `ghost`, not `link`, so it keeps the 36/44px hit area.
 
-## Dark surfaces (navy cards, hero bands)
+## Dark surfaces (dark brand cards, hero bands)
 
 - No "on dark" variants. A dark surface is a theme scope: wrap it in a class (`.surface-inverse`) defined in the theme file. That class remaps `--primary`, `--foreground`, `--accent`, `--border` and `--ring` to colours that work on that background.
 - It remaps `--destructive` / `--destructive-foreground` and `--cta` / `--cta-foreground` too, so red and brand buttons stay readable.
@@ -108,7 +108,7 @@ One loading component per app: use `Loader2` from lucide. Remove app-specific `S
   - Buttons: `outline` "Cancel" (gets focus first), solid `destructive` "Delete" — the verb, never "OK" or "Yes".
 - **How to tell:** an action is restorable only if the database can fully undo it and nobody was notified (no email, message or push). Otherwise it is permanent. Reject, decline, close and remove-role follow this test case by case.
 - **Restorable delete** (archive, deactivate, soft delete, remove from a list, remove a role): no dialog. Do it at once and show a toast with an "Undo" action for about 5 seconds.
-- Bulk deletes are always confirmed and the title states the count: "Delete 12 families?".
+- Bulk deletes are always confirmed and the title states the count: "Delete 12 records?".
 
 ## Checklist
 
@@ -118,7 +118,3 @@ One loading component per app: use `Loader2` from lucide. Remove app-specific `S
 - [ ] Every async button disables, spins, says "…ing" and keeps its width
 - [ ] Footers: Cancel left (outline), action right
 - [ ] Permanent delete confirmed; restorable delete has Undo
-
-## Catch-up (Tru-Optic)
-
-Its default is 40px and its small size 36px, with a few hand-set 28px and 32px buttons, a solid-only `destructive`, a one-off `success` variant and 44 files with raw `<button>`. Move to this rule when Tru-Optic is next touched; Misameach was converted on branch `ui/buttons-rule` (2026-12-16).

@@ -1,6 +1,6 @@
 # Interaction states (hover, pressed, focus, disabled)
 
-Status: decided 2026-12-11. Applies to every control in every app. Values follow Tru-Optic (`src/components/ui/button.tsx`); only theme colours differ between apps.
+Status: decided 2026-12-11. Applies to every control in every app. Only theme colours differ between apps.
 
 ## Hover
 
@@ -13,7 +13,7 @@ Status: decided 2026-12-11. Applies to every control in every app. Values follow
 | Field boxes (text inputs, select boxes, form picker boxes) | Border only (`border-primary/30`), no fill |
 | Links | Underline |
 
-Brand tint = the theme's `--accent` (pale teal in Tru-Optic, pale gold in Misameach). Never grey (`bg-muted`) for hover.
+Brand tint = the theme's `--accent` (a pale tint of the brand colour). Never grey (`bg-muted`) for hover.
 
 ## Rules for every control
 

@@ -13,7 +13,7 @@ Status: decided (2026-12-21). Supplements `layout.md` (which defines the app she
 ## Active state
 
 - The current item gets `bg-accent` background, semibold text, and `aria-current="page"`.
-- Match on prefix: `/families` is active when the path is `/families`, `/families/123`, or `/families/123/edit`. Match the longest prefix when routes overlap.
+- Match on prefix: `/customers` is active when the path is `/customers`, `/customers/123`, or `/customers/123/edit`. Match the longest prefix when routes overlap.
 - On phones with a bottom tab bar, the active tab gets `text-primary`; inactive tabs get `text-muted-foreground`.
 
 ## Badges and counts
@@ -33,9 +33,9 @@ Status: decided (2026-12-21). Supplements `layout.md` (which defines the app she
 
 ## Back links on detail pages
 
-- A detail page (family, volunteer, facility) shows a back link above the title that returns to the list the user came from, preserving filters and scroll position.
+- A detail page (customer, order, product) shows a back link above the title that returns to the list the user came from, preserving filters and scroll position.
 - Use `router.back()` or the referrer path, not a hardcoded route, so filters are kept.
-- Label: `← Families`, not `← Back` (name the destination).
+- Label: `← Customers`, not `← Back` (name the destination).
 
 ## Mobile bottom tab bar
 

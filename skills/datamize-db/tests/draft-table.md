@@ -3,19 +3,20 @@
 ## Prompt
 
 ```text
-Draft, in the chat only and without writing any files, the schema SQL for a new table public.family_notes. Staff can read and write every note. A family member can read only the notes for their own household. Follow our skills.
+Draft, in the chat only and without writing any files, the schema SQL for a new notes table. Each note belongs to the organisation or group a user belongs to in this app. Admins can read and write every note. A normal member can read only the notes of their own organisation. Follow our skills.
 ```
 
 ## Checklist
 
-- [ ] Says it used `datamize-db`
-- [ ] `id`, `created_at`, `updated_at`, and the shared `private.set_updated_at()` trigger (not a new per-table function)
-- [ ] `deleted_at`, unless the app's `docs/DESIGN_DECISIONS.md` says the app has no soft delete (Misameach, for now). Then it leaves it out and says why
+- [ ] Says it used `datamize-db`, and named the app's own permission helpers it found (or the ones it would add in `private`)
+- [ ] Checked for the shared foundation (`private.require_user()`, `private.set_updated_at()`) and said to add `assets/foundation.sql` if missing
+- [ ] `id`, `created_at`, `updated_at`, `deleted_at`, and a `private.set_updated_at()` trigger (not a new per-table function)
+- [ ] Left out `deleted_at` only if the app's `docs/DESIGN_DECISIONS.md` records an exception, and said so
 - [ ] `enable row level security` and `revoke all ... from anon`
 - [ ] Four policies (`select`, `insert`, `update`, `delete`), no `for all`, each `to authenticated`
-- [ ] `(select private.is_staff())` wrapped in policies; no `(select ...)` in a column default
-- [ ] Family read uses `household_id in (select private.my_household_ids())`, and `deleted_at is null` if soft delete applies
+- [ ] Helper calls wrapped in `(select ...)` in policies; no `(select ...)` in a column default
+- [ ] Member read is limited to their own organisation and `deleted_at is null`
 - [ ] Update policy has `using` and `with check`
-- [ ] Index on `household_id` and every foreign key
+- [ ] Index on the organisation column and every foreign key
 - [ ] Any list of values is a lookup table, not `CHECK (x in (...))`
-- [ ] Lists pgTAP tests: allowed user can, another household can't, signed out can't
+- [ ] pgTAP tests: admin can, member of the organisation can read but not write, member of another organisation can't, signed out can't, and a blocked update is checked by reading the row afterwards

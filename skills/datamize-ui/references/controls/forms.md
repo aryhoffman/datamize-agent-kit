@@ -1,6 +1,6 @@
 # Forms
 
-Status: decided 2026-12-15. Reference implementations: Misameach `src/components/ui/field.tsx` (Field, FieldGroup, FieldLabel, FieldError), `src/components/ui/input.tsx`, `src/app/join/volunteer/page.tsx` (multi-step form); Tru-Optic `src/pages/settings/ProfilePage.tsx` (simple card form).
+Status: decided 2026-12-15.
 
 ## Which control to use
 
@@ -37,13 +37,13 @@ See `select.md` for dropdowns and list pickers in forms. This file covers layout
 
 ## Sections and fieldsets
 
-- Group related fields under a `<fieldset>` with a `<legend>` (Misameach's `FieldSet` / `FieldLegend`).
+- Group related fields under a `<fieldset>` with a `<legend>` (shadcn `FieldSet` / `FieldLegend`).
 - Legend: 16px (`text-base`), `font-medium`. It is a section header inside the form, not a page heading.
-- Multi-step forms: one section per step. Show a step indicator (Misameach's `StepProgress`). Each step validates its own fields before allowing "Next". The step heading serves as the legend — no separate `<fieldset>` needed inside each step.
+- Multi-step forms: one section per step. Show a step indicator. Each step validates its own fields before allowing "Next". The step heading serves as the legend — no separate `<fieldset>` needed inside each step.
 
 ## Errors
 
-- Inline errors appear directly below the field, in `text-sm text-destructive` (Misameach's `FieldError`).
+- Inline errors appear directly below the field, in `text-sm text-destructive` (shadcn `FieldError`).
 - The field gets `aria-invalid="true"` and a red border (`border-destructive`) plus a faint red ring (`ring-destructive/20`).
 - Show errors on blur or on submit — not while the user is still typing.
 - An error summary at the top of the form (or the current step) lists all errors with links to each field. The summary gets `role="alert"` so screen readers announce it.
@@ -113,6 +113,6 @@ When a row pairs controls of different heights — a text input next to choice c
 - As the user types, filter results appear below the input. Each result row keeps the same action buttons (Ask / Assign, or whatever applies).
 - If the total list is 5 or fewer, show all items directly — no search needed.
 - On mobile: search input and filtered results are full-width. Action buttons stay compact (`text-sm`, `h-9 pointer-coarse:h-11`).
-- The search field has a **visible label** ("Search volunteers"), linked with `htmlFor` / `id`. The placeholder ("Type a name to search") is an example of use, not the label.
+- The search field has a **visible label** ("Search members"), linked with `htmlFor` / `id`. The placeholder ("Type a name to search") is an example of use, not the label.
 - No match: the text `No one matches "{query}".` (straight quotes, the user's text as typed), with a `Clear search` action next to it (`ghost` button). It empties the field and returns to the default state with no list. For items that are not people, use the same sentence with the list's own noun ("No rooms match "{query}".").
 - The search filters client-side when the full list is already loaded. For large lists (100+), use server-side search with debounced input (300ms).

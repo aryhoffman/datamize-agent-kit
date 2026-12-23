@@ -88,7 +88,7 @@ Check every screen at 390px, 768px and 1280px. Pointer type (`pointer-coarse:`),
 
 ## Theming and dark mode
 
-- Dark mode is off by default. An app gets a dark theme only when the product owner asks (Misameach has none).
+- Dark mode is off by default. An app gets a dark theme only when the product owner asks.
 - Everything is built on tokens, so a dark theme is a second set of token values under `.dark`, nothing else. If an app has no dark theme, do not write `dark:` classes.
 - To add a dark theme: define a `.dark` value for every role above and for the category tokens (`tokens.md` already lists dark values), keep every pair at 4.5:1, soften elevation (borders over shadows), do not invert images, and test every screen again.
 - Brand differs only in the theme file (colours, fonts, `--cta`, radius if the brand needs it). Layout, spacing, sizes and behaviour never change per app.

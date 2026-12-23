@@ -1,6 +1,6 @@
 # Type and spacing
 
-Status: decided 2026-12-14, from a review of Misameach `/today`. The exact classes below are starting values; if an app already has a named token for the role, use it. Never add a size or weight outside this file.
+Status: decided 2026-12-14. The exact classes below are starting values; if an app already has a named token for the role, use it. Never add a size or weight outside this file.
 
 ## Type: five sizes
 
@@ -36,13 +36,13 @@ Status: decided 2026-12-14, from a review of Misameach `/today`. The exact class
 
 ## Category/badge colours
 
-Status: decided 2026-12-16. A category chip (for example a family's association in Misameach) takes its colours from theme tokens, never hex values in a component.
+Status: decided 2026-12-16. A category chip (for example a record's category or tier) takes its colours from theme tokens, never hex values in a component.
 
 - Five categories: `purple`, `green`, `yellow`, `blue`, `red`. Each has two tokens in the theme file: `--category-<name>` (background) and `--category-<name>-foreground` (text), with a light value in `:root` and a dark value in `.dark`.
 - Map them in the Tailwind theme (`--color-category-<name>`) and use the classes `bg-category-<name> text-category-<name>-foreground`. Write the class names out in full so Tailwind finds them.
 - A chip is a pale tint with darker text of the same hue (light) and a deep tint with pale text (dark). Every text/background pair is at least 4.5:1.
 - A category with no colour (or no category) uses `bg-muted text-muted-foreground`.
-- Misameach values:
+- Starting values (an app may change the values, never the names or the pairing rule):
 
 | Name | Light bg / text | Dark bg / text |
 |---|---|---|
@@ -52,6 +52,5 @@ Status: decided 2026-12-16. A category chip (for example a family's association 
 | blue | `#d3e9fb` / `#1f5c8f` | `#1d3f60` / `#c0dff7` |
 | red | `#f6d6da` / `#9b2335` | `#5e2530` / `#f6c6cd` |
 
-Other apps keep the names and the pairing rule and change only the values.
-- Dark values are needed only for an app with a dark theme. Misameach has none; leave out `.dark` values there. See `foundations.md` for how to add a dark theme.
+- Dark values are needed only for an app with a dark theme. In an app without a dark theme, leave out the `.dark` values. See `foundations.md` for how to add a dark theme.
 - Other colour roles (success, warning, info, destructive, border) and radius, shadows, motion and icons are in `foundations.md`.

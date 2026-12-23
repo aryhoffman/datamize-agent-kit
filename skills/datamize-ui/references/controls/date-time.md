@@ -1,6 +1,6 @@
 # Date and time pickers
 
-Status: decided (2026-12-21). Reference implementation: Misameach `src/components/events/event-form.tsx` (native date and time inputs inside `Field` / `FieldLabel`), `src/components/family-fields.tsx` (birth date). No calendar pop-up component is in use; both apps use the browser's native picker.
+Status: decided (2026-12-21). Use the browser's native date and time inputs inside `Field` / `FieldLabel`; no calendar pop-up component.
 
 ## Which control
 

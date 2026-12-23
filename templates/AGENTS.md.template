@@ -1,18 +1,38 @@
----
+# <APP_NAME>: instructions for AI coding agents
 
-## 2. `AGENTS.md.template`
+This app follows the Datamize agent kit (`datamize-agent-kit`): `datamize-db`, `datamize-supabase`, `datamize-security`, `datamize-app-architecture`, `datamize-ui`, `datamize-testing`. The kit's rules apply unless this file or `docs/DESIGN_DECISIONS.md` records an exception.
 
-```markdown
-# Project Agent Instructions
+## Stack
 
-- **App Name:** <APP_NAME>
-- **Framework:** Next.js (App Router) + React + TypeScript
-- **Backend / DB:** Supabase (Staging ref: `<STAGING_REF>`, Prod ref: `<PROD_REF>`)
-- **UI System:** <TAILWIND_VERSION> + <COMPONENT_LIBRARY / CUSTOM_REGISTRY>
+- Framework and language: <e.g. the web or mobile framework, TypeScript>
+- UI library and styling: <component library, styling system, theme file>
+- Validation library: <library used for input schemas>
+- Database: Supabase. Production project ref is in `supabase/production-project-ref`; staging ref: `<STAGING_REF>`.
 
-## Project-Specific Overrides
-- Primary / semantic tokens: <LINK_OR_LIST_TOKENS>
-- Required test commands:
-  - Unit/Integration: `<TEST_CMD>`
-  - E2E (if present): `<E2E_CMD>`
-- Do not modify generated files or production data directly without explicit confirmation.
+## Permission helpers
+
+The app's own helpers in the `private` schema, used by policies and RPCs:
+
+- `<private.is_admin()>`: <who counts as an admin>
+- `<private.my_org_ids()>`: <which group(s) the signed-in user belongs to>
+
+## Commands
+
+- Typecheck: `<npm run typecheck>`
+- Lint: `<npm run lint>`
+- Unit tests: `<npm run test:unit>`
+- Database tests: `supabase test db` (local stack running: `supabase start`). Includes `00_schema_checks_test.sql`.
+- Database types: `<npm run gen:types>` after every migration; commit the result.
+- Build: `<npm run build>`
+- Before reporting work as done: run the kit's `preflight.sh` from this folder and report its summary.
+
+## Exceptions to the kit
+
+List each rule this app doesn't follow, why, and who approved it. Keep the full record in `docs/DESIGN_DECISIONS.md`.
+
+- <e.g. no soft delete in this app until the owner approves it>
+
+## Don't
+
+- Change production data or run commands against production without the user's explicit go-ahead.
+- Edit generated files (database types, lock files) by hand.

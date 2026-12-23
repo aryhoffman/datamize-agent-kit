@@ -16,16 +16,16 @@ Status: default (2026-12-21). No app currently uses a rich text editor. When one
 
 - Place the toolbar above the editor area, inside the same card border.
 - Default buttons, in this order: **Bold**, **Italic**, separator, **Heading 2**, **Heading 3**, separator, **Bullet list**, **Ordered list**, separator, **Link**, separator, **Undo**, **Redo**.
-- Use icon buttons (`ghost` variant, `h-8 w-8`, Lucide icons) with tooltips on hover.
-- Active formatting state: the button gets `bg-accent` (same as the sidebar's active state).
+- Use icon buttons (`ghost` variant, 32 × 32px, icons from the app's set) with tooltips on hover.
+- Active formatting state: the button gets the `accent` background (same as the sidebar's active state).
 - Do not include: font family, font size, text colour, text alignment, images, tables, or code blocks unless the feature explicitly requires them. Start minimal — it is easier to add a button than to remove formatting users already relied on.
 
 ## Editor area
 
-- Min height: `min-h-[120px]`. Max height: `max-h-[400px]` with `overflow-y-auto`.
-- Styled with the app's body font, `text-sm`, inside `rounded-b-lg border border-t-0 p-3`.
+- Min height 120px. Max height 400px, then it scrolls.
+- Styled with the app's body font at 14px, in a box with a 1px `border` (none on top, where the toolbar sits), rounded bottom corners and 12px padding.
 - Placeholder text in `text-muted-foreground` when empty (e.g. "Write a note…").
-- Focus ring on the entire editor container (`ring-2 ring-ring`), not on individual paragraphs.
+- Focus ring (2px `ring`) on the entire editor container, not on individual paragraphs.
 
 ## Content model
 
@@ -36,7 +36,7 @@ Status: default (2026-12-21). No app currently uses a rich text editor. When one
 ## Read-only / display mode
 
 - Render stored content with the same styles as the editor so formatting looks consistent.
-- Wrap the rendered HTML in a `prose` class (Tailwind Typography plugin) or scope styles to the container. Never let stored HTML leak into the page's global styles.
+- Style the rendered HTML with typography styles scoped to its container. Never let stored HTML leak into the page's global styles.
 
 ## Accessibility
 
@@ -48,9 +48,9 @@ Status: default (2026-12-21). No app currently uses a rich text editor. When one
 ## Validation
 
 - If the field is required, check that the content is not empty (strip tags and whitespace before checking — an empty `<p></p>` is empty).
-- Max length, if enforced, counts plain-text characters, not HTML characters. Show a character counter below the editor in `text-xs text-muted-foreground`, switching to `text-destructive` near the limit.
+- Max length, if enforced, counts plain-text characters, not HTML characters. Show a character counter below the editor in 12px `muted-foreground` text, switching to `destructive` near the limit.
 
 ## Phones
 
-- The toolbar scrolls horizontally on narrow screens (`overflow-x-auto flex-nowrap`).
+- The toolbar scrolls sideways on narrow screens instead of wrapping.
 - The editor area takes at least half the visible viewport height so the user can see what they are typing above the keyboard.

@@ -9,7 +9,7 @@ Status: default (2026-12-21). No app currently uses charts. When one does, revie
 
 ## Library
 
-- Use Recharts (React) or the charting library already in the project. Do not add a second charting library.
+- Use the charting library already in the project. Do not add a second one. A new app picks one and records it in its design decisions.
 - Wrap each chart type in a reusable component (`<BarChart>`, `<LineChart>`) that accepts data and config props, not raw SVG or canvas.
 
 ## Chart types and when to pick them
@@ -28,9 +28,9 @@ Status: default (2026-12-21). No app currently uses charts. When one does, revie
 
 ## Layout
 
-- Chart container: `rounded-lg border bg-card p-4`, same card styling as the rest of the app.
-- Chart title: `text-sm font-medium` above the chart, left-aligned.
-- Optional subtitle or date range: `text-xs text-muted-foreground` below the title.
+- Chart container: a `card` box with a 1px `border`, the control radius and 16px padding, the same card styling as the rest of the app.
+- Chart title: 14px medium, above the chart, left-aligned.
+- Optional subtitle or date range: 12px `muted-foreground`, below the title.
 - Min height: 200px; max height: 400px. Responsive: the chart fills its container width.
 - On phones, horizontal bar charts are preferred over vertical because labels don't rotate.
 
@@ -44,12 +44,12 @@ Status: default (2026-12-21). No app currently uses charts. When one does, revie
 
 - Always label both axes with units. Use short labels; rotate only as a last resort.
 - Y-axis: start at zero for bar charts. Line charts may start at a contextual minimum if the range is narrow and zero would flatten the data — note the non-zero start visually.
-- Grid lines: horizontal only, `stroke-muted/30`, no vertical grid.
+- Grid lines: horizontal only, in `muted` at 30%, no vertical grid.
 - Format numbers with locale-aware separators (content.md). Abbreviate large numbers: 1.2K, 3.4M.
 
 ## Interactivity
 
-- Tooltip on hover/focus: show the exact value, the series name, and the axis label. Style: `bg-popover text-popover-foreground rounded-md border shadow-md text-sm p-2`.
+- Tooltip on hover/focus: show the exact value, the series name, and the axis label. Style: `popover` background with `popover-foreground` text, a small radius, 1px `border`, shadow level 2, 14px text, 8px padding.
 - Keyboard: the chart container is focusable (`tabIndex={0}`); arrow keys move between data points and read values via `aria-label` or a live region.
 - A legend appears only when there are 2+ series. Place it below the chart, not to the side.
 
@@ -62,13 +62,13 @@ Status: default (2026-12-21). No app currently uses charts. When one does, revie
 
 ## Stat cards / KPI tiles
 
-- Big number: `text-3xl font-semibold`. Label below: `text-sm text-muted-foreground`.
+- Big number: 30px semibold. Label below: 14px `muted-foreground`.
 - Trend indicator: a small arrow (▲ / ▼) with `text-green-600` or `text-red-600` and the percentage, e.g. "▲ 12% vs last month". Use semantic colour tokens if the app defines them.
-- Optional sparkline beside or below the number: 60×20px, no axes, `stroke-primary`.
-- Lay out stat cards in a row: `grid grid-cols-2 md:grid-cols-4 gap-4`.
+- Optional sparkline beside or below the number: 60×20px, no axes, drawn in `primary`.
+- Lay out stat cards in a row: two columns on phones, four from the `md` breakpoint, 16px apart.
 
 ## Dashboard pages
 
-- Max width: `max-w-6xl` (layout.md).
+- Max width: 1152px (`layout.md`).
 - Structure: stat cards at the top, then charts, then tables. Each section in its own card.
 - A dashboard is not a landing page — it shows data the user checks daily. If the user does not check it daily, it is a report, not a dashboard.

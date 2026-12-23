@@ -7,7 +7,7 @@ Status: decided (2026-12-21) (2026-12-17). Sections inside a page (cards, rows) 
 - **Desktop (`lg` and up):** a left sidebar (fixed width, about 16rem, collapsible to icons only if the app has many sections) and a content area. The sidebar holds the logo, the main sections, and the account menu at the bottom.
 - **Phone and tablet (below `lg`):** a top bar with a menu button, the page title and the page's main action. The menu opens the same navigation in a sheet from the left. A bottom tab bar is used only for apps with 2 to 5 equal sections used all day, and then it replaces the sheet.
 - One navigation, built once, used by both layouts. Items are not duplicated per screen size.
-- The current section is marked in the sidebar (`bg-accent`, semibold, `aria-current="page"`). Navigation items are links, not buttons (`buttons.md`).
+- The current section is marked in the sidebar (`accent` background, semibold, `aria-current="page"`). Navigation items are links, not buttons (`buttons.md`).
 - A skip link ("Skip to content") is the first focusable element.
 - Sections are named by what the user manages, in the user's words (not by table names).
 
@@ -27,8 +27,8 @@ Top to bottom, in this order:
 
 | Page type | Max content width |
 |---|---|
-| Forms, settings, detail text | `max-w-2xl` (672px), left-aligned in the content area |
-| Dashboards and card pages | `max-w-6xl` (1152px) |
+| Forms, settings, detail text | at most 672px wide, left-aligned in the content area |
+| Dashboards and card pages | at most 1152px wide |
 | Data tables | full content width |
 
 - Page padding: 16px on phones, 24px from `md`, 32px from `lg`.

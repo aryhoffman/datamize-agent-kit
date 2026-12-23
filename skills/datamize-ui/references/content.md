@@ -6,21 +6,21 @@ Status: decided (2026-12-21) (2026-12-17). Wording for dropdowns is decided in `
 
 - Plain, calm, direct, in the user's words. Short sentences. No jargon, no exclamation marks, no jokes in errors, no "Oops", no "Please" before every instruction.
 - Say what the user can do, not what the system did. "Add the first event" not "No events found".
-- Same thing, same word, everywhere: pick one name for each concept (family, volunteer, event) and use it in navigation, titles, buttons, messages and emails. Keep the list of terms in the app's `CLAUDE.md` or glossary.
+- Same thing, same word, everywhere: pick one name for each concept (customer, order, event) and use it in navigation, titles, buttons, messages and emails. Keep the list of terms in the app's `CLAUDE.md` or glossary.
 
 ## Capitalisation and punctuation
 
-- Sentence case everywhere: buttons, titles, menus, tabs, table headers, labels ("Add family", not "Add Family").
+- Sentence case everywhere: buttons, titles, menus, tabs, table headers, labels ("Add customer", not "Add Customer").
 - Only proper names and the section-label style (uppercase via CSS, `tokens.md`) differ.
 - Buttons and labels have no full stop. Sentences (messages, descriptions, toasts) have one.
 - Use the real characters: `…` not `...`, `–` for ranges (`6:00–6:45 PM`), `—` for a missing value (`data-table.md`), `’` in running text.
 
 ## Buttons and links
 
-- A button names its action with a verb and, when needed, the thing: "Save", "Add event", "Delete family", "Send application". Never "Submit", "OK", "Yes", "Click here".
+- A button names its action with a verb and, when needed, the thing: "Save", "Add event", "Delete customer", "Send application". Never "Submit", "OK", "Yes", "Click here".
 - Cancel and Back stay "Cancel" and "Back". Confirm dialogs repeat the action in the button (`overlays.md`).
 - Link text makes sense alone ("Go to events · 4 more", not "here").
-- Destructive actions say what is lost: "Delete family. This also removes their 3 bookings."
+- Destructive actions say what is lost: "Delete customer. This also removes their 3 orders."
 
 ## Labels, hints and errors
 
@@ -33,7 +33,7 @@ Status: decided (2026-12-21) (2026-12-17). Wording for dropdowns is decided in `
 
 | Thing | Format |
 |---|---|
-| Numbers | Locale grouping: `1,234`; `tabular-nums` where they line up |
+| Numbers | Locale grouping: `1,234`; tabular figures where they line up |
 | Money | Currency symbol and two decimals: `$1,234.56` (zero decimals only if the whole app uses whole amounts); right-aligned in tables |
 | Percent | `12%`, no space; at most one decimal |
 | Date | `Nov 12`; add the year when it is not this year: `Oct 13, 2024`; never `12/11/2024` (it is ambiguous) |
@@ -46,7 +46,7 @@ Status: decided (2026-12-21) (2026-12-17). Wording for dropdowns is decided in `
 
 - Always use one helper per kind (date, money, time) for the whole app, built on `Intl` with the app's locale. No page formats its own.
 - Times show the time zone when users or events can be in more than one; otherwise do not.
-- Counts use the correct plural: "1 family", "2 families" (`data-table.md`). Use `Intl.PluralRules`, not "(s)".
+- Counts use the correct plural: "1 order", "2 orders" (`data-table.md`). Use `Intl.PluralRules`, not "(s)".
 
 ## Truncation
 

@@ -17,7 +17,7 @@ Status: decided (2026-12-21) (2026-12-17). Already decided and still valid: tabl
 ## Loading
 
 - **Page or section loading its first data:** skeleton blocks that match the final layout (same card, same row heights), no layout jump when data arrives. Show a skeleton only after 200ms; faster loads show nothing.
-- **Reloading data already on screen** (filter change, next page): keep the old content, dim it slightly (`opacity-60`), and show a thin progress bar or small spinner at the top of the card. Do not blank the list.
+- **Reloading data already on screen** (filter change, next page): keep the old content, dim it slightly (60% opacity), and show a thin progress bar or small spinner at the top of the card. Do not blank the list.
 - **A button action:** spinner inside the button, label stays, button disabled (`buttons.md`).
 - **Unknown wait over 10 seconds:** say what is happening ("Importing 240 rows…") and offer Cancel if it can be cancelled.
 - A full-page spinner is for the first load of the whole app only.

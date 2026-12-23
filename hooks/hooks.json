@@ -1,23 +1,24 @@
 {
+  "description": "Datamize kit: reminders, and a guard against Supabase commands that could wipe or change a remote database",
   "hooks": {
-    "PostToolUse": [
+    "SessionStart": [
       {
-        "matcher": "Edit|Write",
         "hooks": [
           {
             "type": "command",
-            "command": "echo '── Reminder: before finishing, run the UI audit (bash skills/datamize-ui/scripts/audit-ui.sh src) and the preflight (bash skills/datamize-testing/scripts/preflight.sh). Both must pass.'"
+            "command": "echo \"Datamize kit: before you report a task as done, run the preflight (bash $CLAUDE_PLUGIN_ROOT/skills/datamize-testing/scripts/preflight.sh) from the app root; for UI changes in a Tailwind + JSX app also run bash $CLAUDE_PLUGIN_ROOT/skills/datamize-ui/scripts/audit-ui.sh src.\""
           }
         ]
       }
     ],
-    "PreCommit": [
+    "PreToolUse": [
       {
-        "matcher": "",
+        "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
-            "command": "bash skills/datamize-ui/scripts/audit-ui.sh src && echo '✓ UI audit passed'"
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-supabase.sh\"",
+            "timeout": 10
           }
         ]
       }

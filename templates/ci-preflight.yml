@@ -1,11 +1,14 @@
-name: Preflight Checks
+# Datamize preflight in CI. Copy to .github/workflows/preflight.yml in the app.
+# Mirrors skills/datamize-testing/scripts/preflight.sh: every step uses the app's own scripts when present.
+name: Preflight
 
 on:
   pull_request:
-    branches: [main, develop]
+  push:
+    branches: [main]
 
 jobs:
-  verify:
+  app:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,7 +17,37 @@ jobs:
           node-version: "22"
           cache: "npm"
       - run: npm ci
-      - run: npx tsc --noEmit
-      - run: npm run lint
-      - run: npm test -- --run
-      - run: npm run build
+      - name: Typecheck
+        run: |
+          if node -e "process.exit(require('./package.json').scripts?.typecheck ? 0 : 1)"; then npm run typecheck; else npx tsc --noEmit; fi
+      - run: npm run lint --if-present
+      - run: npm run test --if-present
+      - run: npm run test:unit --if-present
+      - run: npm run build --if-present
+
+  database:
+    # Remove this job if the app has no supabase/ folder.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: if [ -f package-lock.json ]; then npm ci; fi
+      - uses: supabase/setup-cli@v3
+        with:
+          version: latest
+      - name: Use the app's own Supabase CLI when it has one
+        run: if [ -x node_modules/.bin/supabase ]; then echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"; fi
+      - run: supabase --version && supabase db start
+      - name: Database tests
+        run: if ls supabase/tests/*.sql >/dev/null 2>&1; then supabase test db; else echo "no database tests"; fi
+      - run: supabase db advisors --type all --level error --fail-on error
+      - name: Database types are up to date
+        # Needs the app's "gen:types" script (see datamize-db). Skipped if the app has none.
+        run: |
+          if [ -f package.json ] && node -e "process.exit(require('./package.json').scripts?.['gen:types'] ? 0 : 1)"; then
+            npm run --silent gen:types
+            git diff --exit-code || { echo "Generated database types are out of date: run 'npm run gen:types' and commit."; exit 1; }
+            test -z "$(git ls-files -o --exclude-standard)" || { echo "gen:types created files that aren't committed:"; git ls-files -o --exclude-standard; exit 1; }
+          else echo "no gen:types script"; fi

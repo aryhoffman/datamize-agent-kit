@@ -28,7 +28,7 @@ import AxeBuilder from "@axe-core/playwright";
 // before the test run (Supabase seed, or MSW/fixtures).
 
 const BASE_URL = process.env.BASE_URL ?? "http://localhost:5173";
-const APP_NAME = process.env.APP_NAME ?? ""; // e.g. "Misameach", "Tru-Optic"
+const APP_NAME = process.env.APP_NAME ?? ""; // e.g. "Acme"
 
 const ROUTES: string[] = (process.env.ROUTES ?? "/").split(",").map((r) => r.trim());
 

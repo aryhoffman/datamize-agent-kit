@@ -1,6 +1,6 @@
 # datamize-ui
 
-Datamize's shared UI/UX rules for Claude Code, used by every Datamize web app (Tru-Optic, Misameach) so controls look and behave the same everywhere. Apps differ only in theme tokens: colours, fonts and brand accent.
+Datamize's shared UI/UX rules for Claude Code, used by every Datamize web app so controls look and behave the same everywhere. Apps differ only in theme tokens: colours, fonts and brand accent.
 
 ## Register the skill in an app
 

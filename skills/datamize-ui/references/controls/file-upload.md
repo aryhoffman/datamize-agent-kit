@@ -12,15 +12,15 @@ Status: default (2026-12-21). No app currently uses file upload. When one does, 
 
 ## Inline file input
 
-- A button labelled "Choose file" or "Upload" (`outline` variant, `buttons.md`) with an optional file-type hint below (`text-xs text-muted-foreground`, e.g. "PDF or image, up to 10 MB").
+- A button labelled "Choose file" or "Upload" (`outline` variant, `buttons.md`) with an optional file-type hint below (12px `muted-foreground`, e.g. "PDF or image, up to 10 MB").
 - After selection, show the file name and size next to the button, with a remove (×) button.
 - Use a visually hidden `<input type="file">` triggered by the button — never the browser's default file input.
 - Set `accept` to limit file types (e.g. `accept="image/*,.pdf"`).
 
 ## Dropzone
 
-- A dashed-border area (`border-2 border-dashed rounded-lg p-8 text-center`) with an upload icon and "Drag files here or click to browse".
-- On drag-over: `border-primary bg-primary/5` with a "Drop to upload" label.
+- A dashed-border area (2px dashed `border`, control radius, 32px padding, centred) with an upload icon and "Drag files here or click to browse".
+- On drag-over: `primary` border and a `primary` 5% tint, with a "Drop to upload" label.
 - After drop or selection, files appear in a list below the dropzone: file name, size, a progress bar during upload, and a remove button.
 - Max file count and size: enforce on the client and show an inline error if exceeded. Never silently drop files.
 
@@ -35,9 +35,9 @@ Status: default (2026-12-21). No app currently uses file upload. When one does, 
 ## Upload behaviour
 
 - **Client-side validation first:** check file type, size, and count before uploading. Show an inline error under the input.
-- **Progress:** show a linear progress bar (`h-1 bg-primary rounded-full`) under each file during upload.
+- **Progress:** show a linear progress bar (4px high, `primary`, fully round) under each file during upload.
 - **Success:** replace the progress bar with a check icon and the file name as a link (if the file is viewable).
-- **Error:** replace the progress bar with an error message in `text-destructive text-sm`. Offer a retry button.
+- **Error:** replace the progress bar with an error message in 14px `destructive` text. Offer a retry button.
 - **Cancel:** the user can cancel an in-progress upload. The file disappears from the list.
 - Upload to a signed URL (Supabase Storage or equivalent) — never send the file through the app server as a base64 string in JSON.
 

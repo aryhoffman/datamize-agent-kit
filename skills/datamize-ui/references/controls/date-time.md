@@ -1,27 +1,27 @@
 # Date and time pickers
 
-Status: decided (2026-12-21). Reference implementation: Misameach `src/components/events/event-form.tsx` (native date and time inputs inside `Field` / `FieldLabel`), `src/components/family-fields.tsx` (birth date). No calendar pop-up component is in use; both apps use the browser's native picker.
+Status: decided (2026-12-21). Use the browser's native date and time inputs inside the app's labelled field; no calendar pop-up component.
 
 ## Which control
 
 | Need | Use |
 |---|---|
-| A single date (birth date, event date, deadline) | Native `<Input type="date">` inside a `Field` with a `FieldLabel` |
-| A single time (start, end) | Native `<Input type="time">` inside a `Field` with a `FieldLabel` |
+| A single date (birth date, event date, deadline) | Native `type="date"` input in a labelled field |
+| A single time (start, end) | Native `type="time"` input in a labelled field |
 | A date range (start → end, "from" → "until") | Two separate date inputs side by side, not a single range widget |
-| A start/end time pair | Two time inputs in a `grid grid-cols-2 gap-3` row, max-width `max-w-xs` |
-| Picking from a few known dates (today, tomorrow, upcoming days) | `ChoiceChips` for the quick picks, plus a date input labelled "Another date" for anything else |
+| A start/end time pair | Two time inputs side by side, 12px apart, at most 320px wide in total |
+| Picking from a few known dates (today, tomorrow, upcoming days) | Choice chips (`select.md`) for the quick picks, plus a date input labelled "Another date" for anything else |
 | A date-time (date + time together) | Date input and time input(s) in separate fields, never combined into one input |
-| Month or year only (reports, filters) | Native `<Input type="month">` or a select dropdown — not a full date picker |
+| Month or year only (reports, filters) | Native `type="month"` input or a select dropdown — not a full date picker |
 
 Do not use a custom calendar pop-up unless the product owner asks for one. The native picker works on every platform, is accessible out of the box, and needs no extra dependency.
 
 ## Layout
 
-- Date and time fields follow all rules in `forms.md`: visible `FieldLabel`, `Field` wrapper, blur validation, error text with `aria-describedby`.
-- A date input is `w-40 max-w-full` (160px) — wide enough for the date and the picker icon, not wider.
-- A time input is `w-32 max-w-full` (128px).
-- A start/end time pair sits in a two-column grid: `grid max-w-xs grid-cols-2 gap-3`.
+- Date and time fields follow all rules in `forms.md`: a visible label, the app's field wrapper, blur validation, error text with `aria-describedby`.
+- A date input is 160px wide (never wider than its container) — wide enough for the date and the picker icon, not wider.
+- A time input is 128px wide (never wider than its container).
+- A start/end time pair sits in two columns 12px apart, at most 320px wide in total.
 - A date range (two date inputs) uses the same two-column grid, or stacks vertically if labels need explanation ("Start date" / "Repeat until").
 - Labels are plain nouns: "Date", "Start", "End", "Birth date", "Another date", "Until". Never "Select a date" or "Pick a time".
 
@@ -36,7 +36,7 @@ Do not use a custom calendar pop-up unless the product owner asks for one. The n
 ### Time input
 
 - When the user sets a start time, auto-calculate the end time by preserving the previous duration (or default to 60 minutes if there is no previous span). The user can still change the end time.
-- Validate that end is after start. Show the error inline below the pair: `text-sm text-destructive` with `role="alert"`. Example: "The end has to be after the start."
+- Validate that end is after start. Show the error inline below the pair, in 14px `destructive` text with `role="alert"`. Example: "The end has to be after the start."
 - The app decides 12-hour or 24-hour display once (`content.md`). The native `type="time"` follows the browser's locale; this is acceptable.
 
 ### Date range
@@ -46,7 +46,7 @@ Do not use a custom calendar pop-up unless the product owner asks for one. The n
 
 ## Contextual information
 
-- When other events overlap the chosen date and time, show a contextual note below the time fields: `rounded-lg bg-muted px-3 py-2 text-sm` with `role="status"`. State the conflict plainly ("Also on then: Craft workshop (Art room)") and say the user can still save.
+- When other events overlap the chosen date and time, show a contextual note below the time fields: a `muted` box with the control radius, 12px × 8px padding and 14px text, with `role="status"`. State the conflict plainly ("Also on then: Craft workshop (Art room)") and say the user can still save.
 - Do not block saving on a time conflict unless the domain requires it. Show the note, let the user decide.
 
 ## Validation
@@ -66,7 +66,7 @@ All rules from `forms.md` apply. Specific additions:
 
 ## Accessibility
 
-- Native date and time inputs are accessible by default: they have built-in keyboard support, screen reader labels from the `FieldLabel`, and mobile-optimised pickers.
+- Native date and time inputs are accessible by default: they have built-in keyboard support, screen reader labels from the field's label, and mobile-optimised pickers.
 - Do not add `placeholder` to date or time inputs — the browser shows its own format hint.
 - Tie error messages to the field with `aria-describedby` and set `aria-invalid="true"` on the field (`forms.md`).
 - Time conflict notes use `role="status"` so screen readers announce them without interrupting.
@@ -79,7 +79,7 @@ Stay with native inputs unless the product owner asks for a calendar and one of 
 - The user picks date ranges frequently and dragging across a calendar grid is faster.
 - The app needs inline month/week views (not a picker, but a calendar page).
 
-If a custom calendar is added, it must meet the WAI-ARIA APG date picker pattern: arrow keys move between days, month navigation, `aria-selected` on the chosen date, and the grid uses `role="grid"` with `role="gridcell"`. Use a component library's calendar (e.g. `react-day-picker`, Radix or Base UI calendar) rather than building one.
+If a custom calendar is added, it must meet the WAI-ARIA APG date picker pattern: arrow keys move between days, month navigation, `aria-selected` on the chosen date, and the grid uses `role="grid"` with `role="gridcell"`. Use the component library's accessible calendar rather than building one.
 
 ## Calendar grid views (week / day / month)
 
@@ -87,31 +87,31 @@ When the app shows a calendar page (weekly schedule, day view, month overview), 
 
 ### Day-column headers
 
-- Pad each header cell `py-2 px-3` so text never touches the border.
-- Use `text-sm font-medium text-muted-foreground` and centre the text.
-- Give the header row a subtle background (`bg-muted/50`) to separate it visually from the time-slot grid.
+- Pad each header cell 8px top and bottom, 12px left and right, so text never touches the border.
+- Use 14px medium `muted-foreground` text, centred.
+- Give the header row a subtle background (`muted` at 50%) to separate it visually from the time-slot grid.
 
 ### Today highlight
 
-- Today's column gets `bg-primary/5` as a full-column tint.
-- Today's date label uses `font-semibold text-primary`; optionally wrap the number in a small filled circle (`size-7 rounded-full bg-primary text-primary-foreground inline-flex items-center justify-center`).
+- Today's column gets `primary` at 5% as a full-column tint.
+- Today's date label is semibold in `primary`; optionally put the number in a 28px filled `primary` circle with `primary-foreground` text, centred.
 
 ### Time gutter
 
-- Time labels ("8:00 AM") align to the top of their row (`align-top`, `pt-1`).
-- Right-pad from the grid line: `pr-3 text-right`.
-- Use `text-xs text-muted-foreground`.
+- Time labels ("8:00 AM") align to the top of their row, 4px down.
+- Right-aligned, 12px from the grid line.
+- 12px `muted-foreground` text.
 
 ### Grid lines
 
-- All borders use the `border-border` token; no raw colours.
-- Header bottom border: `border-b`.
-- Hour lines: `border-t border-border`; half-hour lines: `border-t border-border/50` (lighter).
+- All borders use the `border` token; no raw colours.
+- Header: a 1px bottom border.
+- Hour lines: 1px `border`; half-hour lines: 1px `border` at 50% (lighter).
 
 ### Event blocks
 
-- Event blocks sit inside the grid cell with `px-2 py-1 rounded-md text-xs truncate` and a category colour from the token scale.
-- Overlapping events side-by-side: divide the column width equally (`grid` or absolute positioning with fractional widths). Never stack one on top of another hiding content.
+- Event blocks sit inside the grid cell with 8px × 4px padding, a small radius, 12px text cut off with an ellipsis, and a category colour from the token scale.
+- Overlapping events side-by-side: divide the column width equally. Never stack one on top of another hiding content.
 - On phone widths, switch to a day or agenda view rather than squeezing a 7-column grid.
 
 ### Keyboard

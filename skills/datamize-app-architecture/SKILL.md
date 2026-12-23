@@ -1,12 +1,20 @@
 ---
 name: datamize-app-architecture
-description: Guides React and Next.js App Router architecture, Server vs. Client Component boundaries, data fetching, async loading/empty/error states, and structured observability across Datamize apps. Use when structuring routes, components, data flows, mutations, or error/loading boundaries.
+description: Datamize rules for how app code is organised, whatever the framework (web or mobile). Use when adding or restructuring screens, data loading, saving, error handling or logging. Apply the rules without being asked.
 ---
 
-# Datamize App Architecture
+# Datamize app architecture
 
-## Workflow
-1. **Keep Server Components as the default** for data loading and initial rendering; push `'use client'` down to leaf interactive controls, forms, and stateful widgets.
-2. **Separate concerns cleanly:** Keep domain/data helpers in `lib/` or server modules rather than embedding complex business logic inside JSX or client hooks.
-3. **Design complete async & interaction states:** Every data-driven screen or mutation flow should handle loading, empty, error, and submitted/disabled states explicitly.
-4. **Add structured diagnostics:** Log meaningful error context (route, action, entity/request ID where safe) without dumping secrets or PII.
+These rules hold in any framework. Follow the framework's own conventions for how to do each one, and the app's `docs/DESIGN_DECISIONS.md` (or `AGENTS.md`) for which framework and libraries it uses. When the framework has an official skill or guide, use it too.
+
+## Rules
+
+1. **Data access lives in one place, not in screens.** Queries, RPC calls and data shaping go in a data layer (for example `lib/data/` or one module per area). Screens call that layer; they don't build queries inline.
+2. **Privileged work runs on the server.** Anything that needs a secret, the service-role key or trust (sending messages, charging, admin actions) runs in server code or an edge function, never in browser code. See `datamize-security`.
+3. **One user action is one call.** If an action changes more than one table, it is one RPC (`datamize-db`), not several calls from the screen. After it succeeds, refresh the data that changed.
+4. **Every screen that loads data handles four states:** loading, empty, error and loaded. Every action handles working, success and failure, and can't be sent twice while it is working. How each looks is in `datamize-ui` (`states.md`, `feedback.md`).
+5. **Errors are caught where the user can act on them.** A failed load shows an error state with a retry; a failed save keeps what the user typed and says what went wrong. Nothing fails silently.
+6. **Logs help find the problem without exposing anyone.** Log the screen or endpoint, the action and the record id; never secrets, tokens or personal data.
+7. **Types follow the database.** Use the TypeScript types generated from the database (or the language's equivalent) for every query and RPC, and regenerate them after every schema change with the app's `gen:types` script.
+
+Detail: `references/boundaries-and-states.md`.

@@ -1,5 +1,11 @@
 Changes to the datamize-ui skill.
 
+## 2026-12-23
+
+- Rules are stack-neutral: every rule is a design value (px, theme token names, behaviour). No framework, styling system or component library is assumed.
+- `references/stacks/tailwind-shadcn.md` (new): how to write each rule with Tailwind CSS and shadcn/ui (Radix or Base UI). Another stack gets its own file.
+- `SKILL.md`: read the app's stack first and the matching `stacks/` file; `audit-ui.sh` is for Tailwind + JSX apps only.
+
 ## v1.0 — 2026-12-21
 
 Initial release.
@@ -13,7 +19,7 @@ Initial release.
 ### References
 
 - Added `foundations.md`, `layout.md`, `feedback.md`, `overlays.md`, `accessibility.md`, `content.md` and `review.md` (all default status).
-- Added `controls/date-time.md` for date and time pickers (default rules from Misameach patterns).
+- Added `controls/date-time.md` for date and time pickers.
 - Added `README.md` for onboarding: registration, invocation, scripts and file map.
 
 ### Forms

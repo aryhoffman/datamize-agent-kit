@@ -10,26 +10,26 @@ Status: default (2026-12-21). No app currently uses drag-and-drop reordering. Wh
 
 ## Library
 
-- Use `@dnd-kit/core` + `@dnd-kit/sortable` (React). Do not build from the HTML Drag and Drop API — it has poor mobile and accessibility support.
+- Use an established drag-and-drop library with keyboard and touch support. Do not build from the HTML Drag and Drop API — it has poor mobile and accessibility support.
 - Wrap the list in `<DndContext>` with `<SortableContext>`, and each item in `<useSortable>`.
 
 ## Visual design
 
 ### Drag handle
 
-- Each draggable item shows a grip handle on the left: a 6-dot icon (`GripVertical` from Lucide, `h-4 w-4 text-muted-foreground`).
-- The handle has `cursor-grab` (and `cursor-grabbing` while dragging).
+- Each draggable item shows a grip handle on the left: a 6-dot grip icon (16px, `muted-foreground`).
+- The handle shows the grab cursor (and the grabbing cursor while dragging).
 - If the entire row is draggable, still show the handle so the affordance is visible.
 
 ### Dragging state
 
-- The dragged item gets `opacity-50` at its original position (the placeholder).
-- The drag overlay (the item under the cursor) gets `shadow-lg rounded-lg bg-card border ring-2 ring-primary/20` and is slightly scaled up (`scale-[1.02]`).
-- Items in the list shift smoothly (`transition-transform duration-200`) to make room.
+- The dragged item shows at 50% opacity in its original position (the placeholder).
+- The drag overlay (the item under the cursor) is a `card` box with a 1px `border`, the control radius, shadow level 3 and a 2px ring in `primary` at 20%, scaled up to 102%.
+- Items in the list slide over 200ms to make room.
 
 ### Drop target
 
-- When dragging over a valid drop zone, the zone shows `border-2 border-dashed border-primary bg-primary/5`.
+- When dragging over a valid drop zone, the zone shows a 2px dashed `primary` border and a `primary` 5% tint.
 - When dragging between containers (kanban), the target container highlights; individual items do not highlight.
 
 ## Interaction
@@ -49,7 +49,7 @@ Every drag-and-drop list must also support keyboard reordering:
 - **Arrow Up / Down** (or Left / Right for horizontal lists) moves the item one position. Each move is announced: "[Item] is now at position 3 of 7."
 - **Space** drops the item. Announced: "[Item] dropped at position 3 of 7."
 - **Escape** cancels. Announced: "Reorder cancelled. [Item] returned to position 2."
-- `dnd-kit` provides these announcements via its `announcements` prop — configure them, do not leave the defaults.
+- Configure the drag library's screen-reader announcements with these texts; don't leave its defaults.
 
 Additionally, provide a **"Move up / Move down"** context menu or button pair for each item, usable without entering drag mode. This covers users who cannot use drag at all.
 
@@ -60,5 +60,5 @@ Additionally, provide a **"Move up / Move down"** context menu or button pair fo
 
 ## Performance
 
-- Virtualise lists longer than 50 items (use `@tanstack/react-virtual` with `dnd-kit`).
+- Virtualise lists longer than 50 items (render only the rows on screen), with a drag library that supports it.
 - Keep the drag overlay lightweight — no heavy children or re-renders during the drag.

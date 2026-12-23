@@ -20,6 +20,7 @@ This file is the only owner of RLS rules in the kit. `datamize-security` and
   costs time on every one.
 - `update` policies have both `using` (which rows can be changed) and
   `with check` (what they may become).
+- `select` policies for non-staff users include `deleted_at is null` (soft delete, see `standard-columns.md`).
 
 ## Helper functions
 

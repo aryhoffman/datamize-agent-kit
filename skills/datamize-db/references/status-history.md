@@ -15,7 +15,8 @@ create table public.status_changes (
   to_status text not null,
   changed_by uuid references public.profiles (id),
   changed_at timestamptz not null default now(),
-  reason text
+  reason text,
+  deleted_at timestamptz
 );
 create index status_changes_entity_idx on public.status_changes (entity, entity_id);
 create index status_changes_changed_by_idx on public.status_changes (changed_by);

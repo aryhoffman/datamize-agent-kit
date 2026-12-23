@@ -85,8 +85,8 @@ For each kind of user the app has (for example an admin, a member of the organis
 | Foreign key without an index | rule 5 |
 
 - A helper that is passed a row column (`private.is_member(org_id)`) may stay bare (`rls-patterns.md`); the check ignores it.
-- **Recorded exception:** add a row to `pg_temp.exempt` at the top of the file, naming the object, only when the app's `DESIGN_DECISIONS` records it.
-- **Old problems in an existing app:** set the check's number in `pg_temp.allowed` to today's count. New problems still fail. Lower the number each time old ones are fixed. A new app keeps every number at 0.
+- **Recorded exception:** add a row to `pg_temp.exempt` at the top of the file, only when the app's `DESIGN_DECISIONS` records it, with a comment naming the decision. Name the object, or `'*'` when the decision covers the whole check (for example "no soft delete in this app": `('no deleted_at', '*')`). Remove the row when the decision is lifted.
+- **Old problems in an existing app** (debt, not a decision): set the check's number in `pg_temp.allowed` to today's count. New problems still fail. The number only ever goes down, as old ones are fixed; if new work would raise it, the new work is wrong. A new app keeps every number at 0.
 - When a check fails, the output lists the objects that break it. Fix them; don't raise the number for new work.
 
 ## Writing checks

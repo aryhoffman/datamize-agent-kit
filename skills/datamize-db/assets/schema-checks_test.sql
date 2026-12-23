@@ -8,7 +8,8 @@
 --   5. Foreign keys without an index                                      (rule 5)
 --
 -- Two places to edit, both near the top:
---   pg_temp.exempt  - a permanent exception recorded in the app's DESIGN_DECISIONS. One row per object.
+--   pg_temp.exempt  - a permanent exception recorded in the app's DESIGN_DECISIONS. One row per object,
+--                     or name '*' when the decision covers the whole check (e.g. "no soft delete in this app").
 --   pg_temp.allowed - old problems an existing app hasn't fixed yet. Set a number to today's count;
 --                     new problems still fail. Lower it as old ones are fixed. New apps keep every number at 0.
 -- When a check fails, the output lists the objects that break it.
@@ -20,7 +21,8 @@ set search_path = extensions, public, pg_temp;
 select plan(5);
 
 create temp table exempt (kind text, name text);
--- insert into pg_temp.exempt values ('no deleted_at', 'public.audit_log');  -- example
+-- insert into pg_temp.exempt values ('no deleted_at', 'public.audit_log');  -- example: one table
+-- insert into pg_temp.exempt values ('no deleted_at', '*');  -- example: DESIGN_DECISIONS "<decision title>"
 
 create temp table allowed (kind text primary key, n int not null);
 insert into pg_temp.allowed values
@@ -74,7 +76,7 @@ select a.kind, a.n as allowed,
        string_agg(i.name, ', ' order by i.name) filter (where e.name is null) as names
 from pg_temp.allowed a
 left join pg_temp.issue i on i.kind = a.kind
-left join pg_temp.exempt e on e.kind = i.kind and e.name = i.name
+left join pg_temp.exempt e on e.kind = i.kind and e.name in (i.name, '*')
 group by a.kind, a.n;
 
 select cmp_ok(n, '<=', allowed, 'Policies call helpers as (select ...), never bare') from pg_temp.found where kind = 'bare helper call';

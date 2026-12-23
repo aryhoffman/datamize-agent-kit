@@ -97,6 +97,6 @@ Do not borrow other Postgres codes such as `23514`: Postgres itself uses that on
 
 ## Before finishing
 
-- Regenerate the TypeScript types (the app's script, or `supabase gen types`) so `supabase.rpc('name', args)` is typed.
+- Regenerate the database types with the app's `gen:types` script, so calls to the RPC are typed.
 - A pgTAP test (see `db-testing.md`) shows a signed-out caller and a caller without permission both get an error, and the allowed caller succeeds.
 - `supabase db advisors` shows no function `search_path` warnings.

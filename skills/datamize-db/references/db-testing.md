@@ -72,6 +72,23 @@ For each kind of user the app has (for example an admin, a member of the organis
 
 - A value that isn't in the lookup table is refused (`23503`, foreign key).
 
+## Schema checks
+
+`assets/schema-checks_test.sql`, copied to `supabase/tests/00_schema_checks_test.sql`, checks the whole `public` schema on every `supabase test db`, so rule breaks are caught even when nobody reviews the migration:
+
+| Check | Rule |
+|---|---|
+| A policy calls a helper bare (`auth.uid()`, `private.is_admin()`) instead of `(select ...)` | rule 7 |
+| `CHECK (x in (...))` list | rule 3 |
+| `enum` type | rule 3 |
+| Table without `deleted_at` | rule 2 |
+| Foreign key without an index | rule 5 |
+
+- A helper that is passed a row column (`private.is_member(org_id)`) may stay bare (`rls-patterns.md`); the check ignores it.
+- **Recorded exception:** add a row to `pg_temp.exempt` at the top of the file, naming the object, only when the app's `DESIGN_DECISIONS` records it.
+- **Old problems in an existing app:** set the check's number in `pg_temp.allowed` to today's count. New problems still fail. Lower the number each time old ones are fixed. A new app keeps every number at 0.
+- When a check fails, the output lists the objects that break it. Fix them; don't raise the number for new work.
+
 ## Writing checks
 
 - The description says, in plain words, who does what and the expected result: `'a member cannot read another organisation''s notes'`.

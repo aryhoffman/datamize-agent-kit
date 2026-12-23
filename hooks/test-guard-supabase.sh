@@ -28,4 +28,14 @@ run "secrets set, production" "supabase secrets set A=1" prd1 prd1 ask
 run "migration repair, production" "supabase migration repair --status applied 1" prd1 prd1 ask
 run "db diff (read only)" "supabase db diff --linked" prd1 prd1 runs
 run "push inside a longer command" "supabase db push && echo done" prd1 prd1 ask
+run "remote reset --remote" "supabase db reset --remote" "" "" deny
+run "remote reset --remote=ref" "supabase db reset --remote=stg1" "" "" deny
+run "push --remote=production" "supabase db push --remote=prd1" stg1 prd1 ask
+run "push --remote=staging" "supabase db push --remote=stg1" prd1 prd1 runs
+run "push --remote=url" "supabase db push --remote=postgres://x" stg1 prd1 ask
+run "push --remote, linked production" "supabase db push --remote" prd1 prd1 ask
+run "db query --remote, production" "supabase db query --remote 'delete from t'" prd1 prd1 ask
+run "db query, local" "supabase db query 'select 1'" prd1 prd1 runs
+run "migration down --remote, production" "supabase migration down --remote" prd1 prd1 ask
+run "gen types --remote (read only)" "supabase gen types --remote=prd1" prd1 prd1 runs
 rm -rf "$T"; exit $fail

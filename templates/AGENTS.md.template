@@ -21,7 +21,8 @@ The app's own helpers in the `private` schema, used by policies and RPCs:
 - Typecheck: `<npm run typecheck>`
 - Lint: `<npm run lint>`
 - Unit tests: `<npm run test:unit>`
-- Database tests: `supabase test db` (local stack running: `supabase start`)
+- Database tests: `supabase test db` (local stack running: `supabase start`). Includes `00_schema_checks_test.sql`.
+- Database types: `<npm run gen:types>` after every migration; commit the result.
 - Build: `<npm run build>`
 - Before reporting work as done: run the kit's `preflight.sh` from this folder and report its summary.
 

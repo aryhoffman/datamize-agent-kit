@@ -67,4 +67,4 @@ Postgres runs a bare function call once **per row**. Wrapped in `select`, it run
 ## Before finishing
 
 - A pgTAP test covers each new or changed policy (see `db-testing.md`): another user cannot read or change the row; the allowed role can.
-- `supabase db advisors --type all --fail-on warn` shows no RLS or `auth_rls_initplan` findings.
+- `supabase db advisors --type all --fail-on warn` shows no RLS or `auth_rls_initplan` findings, and the schema checks pass (`db-testing.md`).

@@ -15,6 +15,6 @@ These rules hold in any framework. Follow the framework's own conventions for ho
 4. **Every screen that loads data handles four states:** loading, empty, error and loaded. Every action handles working, success and failure, and can't be sent twice while it is working. How each looks is in `datamize-ui` (`states.md`, `feedback.md`).
 5. **Errors are caught where the user can act on them.** A failed load shows an error state with a retry; a failed save keeps what the user typed and says what went wrong. Nothing fails silently.
 6. **Logs help find the problem without exposing anyone.** Log the screen or endpoint, the action and the record id; never secrets, tokens or personal data.
-7. **Types follow the database.** Use the TypeScript types generated from the database (or the language's equivalent) for every query and RPC, and regenerate them after every schema change.
+7. **Types follow the database.** Use the TypeScript types generated from the database (or the language's equivalent) for every query and RPC, and regenerate them after every schema change with the app's `gen:types` script.
 
 Detail: `references/boundaries-and-states.md`.

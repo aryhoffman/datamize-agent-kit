@@ -10,6 +10,7 @@ Apply every rule below to all database work, every time, without asking. They ar
 **Before you start:**
 - Read the app's `docs/DESIGN_DECISIONS.md` (or equivalent). An exception recorded there wins over a rule here.
 - Check that the app has the shared foundation (`private` schema, `private.require_user()`, `private.set_updated_at()`, `public.status_changes`, `private.log_status_change()`). If not, add `assets/foundation.sql` as a migration first.
+- Check that the app has `supabase/tests/00_schema_checks_test.sql`. If not, copy `assets/schema-checks_test.sql` there (`db-testing.md`, "Schema checks").
 - Find the app's own permission helpers (who is an admin, which organisation or group a user belongs to) and use them. If a helper you need doesn't exist, write it in `private` (`rls-patterns.md`).
 - If the app's existing code breaks a rule, follow the rule for new work and tell the user about the old code. Don't rewrite old code unless asked.
 
@@ -39,4 +40,4 @@ Apply every rule below to all database work, every time, without asking. They ar
 
 14. Every change is a migration. Lookup and other required rows are inserted by migrations, never `seed.sql`.
 15. Every new table, policy and RPC gets a pgTAP test in `supabase/tests/` (`db-testing.md`): the allowed user can, another user can't, a signed-out user can't. Create the test's own data; don't rely on `seed.sql`.
-16. Before finishing: `supabase db reset` runs clean, `supabase test db` passes, `supabase db advisors` shows no warnings, and the TypeScript types are regenerated.
+16. Before finishing: `supabase db reset` runs clean, `supabase test db` passes (including the schema checks), `supabase db advisors` shows no warnings, and the database types are regenerated with the app's `gen:types` script (`seed-and-migrations.md`, "Generated types").

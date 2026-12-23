@@ -10,9 +10,10 @@
 #   unit tests  npm test and npm run test:unit (each only if the app has it)
 #   db tests    supabase test db, if supabase/tests/ has .sql files (needs the local stack running)
 #   advisors    supabase db advisors --fail-on error, against the local stack
+#   db types    npm run gen:types, if the app has it: fails if the generated types were out of date
 #   build       npm run build (skipped if the app has none)
 #
-# PREFLIGHT_SKIP_DB=1 skips the two database steps (say so in the report when you use it).
+# PREFLIGHT_SKIP_DB=1 skips the database steps (say so in the report when you use it).
 
 set -uo pipefail
 [ -f package.json ] || { echo "preflight: run this from the app's root folder (no package.json here)"; exit 1; }
@@ -25,6 +26,16 @@ step() { # step <name> <command...>
   if "$@"; then passed+=("$name"); else failed+=("$name"); fi
 }
 skip() { echo; echo "==> $1: skipped ($2)"; skipped+=("$1 ($2)"); }
+# Fingerprint of the working tree's changes (tracked edits + untracked files), to spot what a command changed.
+tree_state() { { git diff HEAD 2>/dev/null; git ls-files -o --exclude-standard -z 2>/dev/null | xargs -0 sha1sum 2>/dev/null; } | sha1sum; }
+types_current() { # regenerate the database types; fail if that changed any file
+  local before; before=$(tree_state)
+  npm run --silent gen:types || return 1
+  if [ "$(tree_state)" != "$before" ]; then
+    echo "preflight: the generated database types were out of date. They are regenerated now: review and commit them."
+    return 1
+  fi
+}
 
 # Typecheck
 if has_script typecheck; then
@@ -53,7 +64,7 @@ done
 # Database
 if ls supabase/tests/*.sql >/dev/null 2>&1 || [ -d supabase/migrations ]; then
   if [ "${PREFLIGHT_SKIP_DB:-0}" = 1 ]; then
-    skip "db tests" "PREFLIGHT_SKIP_DB=1"; skip "db advisors" "PREFLIGHT_SKIP_DB=1"
+    skip "db tests" "PREFLIGHT_SKIP_DB=1"; skip "db advisors" "PREFLIGHT_SKIP_DB=1"; skip "db types" "PREFLIGHT_SKIP_DB=1"
   elif ! command -v supabase >/dev/null 2>&1; then
     echo; echo "preflight: the supabase CLI isn't installed, so the database steps can't run."
     failed+=("db (no supabase CLI)")
@@ -63,6 +74,7 @@ if ls supabase/tests/*.sql >/dev/null 2>&1 || [ -d supabase/migrations ]; then
   else
     if ls supabase/tests/*.sql >/dev/null 2>&1; then step "db tests" supabase test db; else skip "db tests" "no supabase/tests/*.sql"; fi
     step "db advisors" supabase db advisors --type all --level error --fail-on error
+    if has_script gen:types; then step "db types" types_current; else skip "db types" "no gen:types script"; fi
   fi
 else
   skip database "no supabase folder"

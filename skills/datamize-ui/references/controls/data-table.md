@@ -18,20 +18,20 @@ Status: decided 2026-12-14.
 
 ## Header
 - 14px sentence-case semibold labels. Not uppercase — table headers are not section labels.
-- **Background:** the header row must be visibly darker than both the card surface and the zebra stripes, so it clearly separates from the data rows (e.g. `bg-muted` in light mode, a darker surface shade in dark mode). Every header cell, including the select-all checkbox cell, sits on the same background. No two-tone header row.
+- **Background:** the header row must be visibly darker than both the card surface and the zebra stripes, so it clearly separates from the data rows (e.g. `muted` in light mode, a darker surface shade in dark mode). Every header cell, including the select-all checkbox cell, sits on the same background. No two-tone header row.
 - **Sticky:** the entire toolbar area (row count, filters, settings pills) AND the header row stick to the top while the data rows scroll. The header background must be opaque so rows do not show through.
-- **Hover:** hovering a header cell tints only that cell (`hover:bg-muted/50`), never the entire header row. The hover must cover the full cell area, not just the text.
+- **Hover:** hovering a header cell tints only that cell (`muted` at 50%), never the entire header row. The hover must cover the full cell area, not just the text.
 - Sortable columns: the header is a button with a pointer cursor. The sorted column shows ↑ or ↓ in the primary colour. Unsorted columns show no arrow — the pointer cursor is enough to signal they are sortable. Set `aria-sort` on sortable headers. Non-sortable columns are not buttons and have a default cursor.
 - One click sorts ascending, a second click descending.
 
 ## Rows
-- **Row height:** cells use `px-2 py-3` (8px horizontal, 12px vertical padding), giving roughly 40–44px rows — compact enough for scanning, tall enough to click comfortably. Header cells use `h-10` (40px).
-- **Zebra stripes:** `even:bg-muted/30` on alternating rows. The hover tint must be stronger than the stripe so it is visible on both striped and plain rows.
+- **Row height:** cells use 8px horizontal and 12px vertical padding, giving roughly 40–44px rows — compact enough for scanning, tall enough to click comfortably. Header cells are 40px high.
+- **Zebra stripes:** `muted` at 30% on every second row. The hover tint must be stronger than the stripe so it is visible on both striped and plain rows.
 - The whole row opens the item's page; the first cell is also a real link (for keyboard and "open in new tab").
 - Hover: lighter brand tint (`states.md`).
 - **Column alignment:**
   - Text, names, labels: left-aligned.
-  - Numbers, money, ratings, counts: right-aligned in `tabular-nums`. Money includes a currency symbol (`$1,234.56`).
+  - Numbers, money, ratings, counts: right-aligned, in tabular figures. Money includes a currency symbol (`$1,234.56`).
   - Dates: left-aligned (they read as text, not as digits to compare).
   - Badges and status chips: left-aligned.
   - Checkboxes: centred.
@@ -50,4 +50,4 @@ Below the `md` breakpoint the table becomes a list of cards, one per row: the ro
 ## Optional features
 Add these only when a table needs them. When present, they work like this:
 - **Column picker**: a toolbar button opening a list of columns grouped by source, with search; the choice is remembered per browser.
-- **Row selection and bulk actions**: a checkbox column (header checkbox selects the page), and an `Actions` menu in the toolbar that lists what can be done with the selected rows (e.g. tag, compare, export CSV). Without bulk actions, there are no row checkboxes. On phones, when bulk actions exist, each card has its own checkbox at the top-left (44px tap area) so a few cards can be picked; a selected card gets `border-primary/50 bg-primary/5`; the toolbar shows `3 selected`. (Checkboxes here select table rows; lists in dropdowns use tick marks, see `select.md`.)
+- **Row selection and bulk actions**: a checkbox column (header checkbox selects the page), and an `Actions` menu in the toolbar that lists what can be done with the selected rows (e.g. tag, compare, export CSV). Without bulk actions, there are no row checkboxes. On phones, when bulk actions exist, each card has its own checkbox at the top-left (44px tap area) so a few cards can be picked; a selected card gets a `primary` border at 50% and a `primary` 5% tint; the toolbar shows `3 selected`. (Checkboxes here select table rows; lists in dropdowns use tick marks, see `select.md`.)

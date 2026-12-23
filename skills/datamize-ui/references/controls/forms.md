@@ -8,14 +8,14 @@ See `select.md` for dropdowns and list pickers in forms. This file covers layout
 
 ## Field height
 
-- Text inputs and single-select triggers: `h-9` on mouse (36px), `h-11` on touch (44px) via `pointer-coarse:h-11`.
-- Textareas: `min-h-24` (96px, roughly four lines). No max height by default; long fields grow with content.
+- Text inputs and single-select triggers: 36px high with a mouse, 44px with a coarse (touch) pointer.
+- Textareas: at least 96px high (roughly four lines). No max height by default; long fields grow with content.
 - These sizes match `buttons.md` so a field and a button on the same line are the same height.
 
 ## Labels
 
 - Every visible field has a `<label>` linked by `htmlFor` / `id`. Screen readers must hear the label before the control.
-- 14px (`text-sm`), `font-medium`, same colour as body text. No uppercase, no colon after the label.
+- 14px, medium weight, same colour as body text. No uppercase, no colon after the label.
 - Label sits above the field (vertical layout) by default. Side-by-side (horizontal) only when the form is short and wide — settings pages, single-line toggles.
 - Placeholder text is NOT a substitute for a label. Placeholders show an example value ("Jane") or format hint ("MM/DD/YYYY"), never the field's name.
 - Labels that toggle a control are tap targets — use `tap-target` (36px on mouse, 44px on touch).
@@ -30,29 +30,29 @@ See `select.md` for dropdowns and list pickers in forms. This file covers layout
 
 ## Spacing
 
-- Between label and its field: `gap-2` (8px) — set by the `Field` component's vertical layout.
-- Between fields (label-to-label): `gap-5` (20px) in a `FieldGroup`, or `gap-4` (16px) inside a tight card.
-- Between form sections (groups of related fields): `gap-8` (32px) or a visible `Separator`.
-- Side-by-side fields on desktop: `grid grid-cols-2 gap-3` with `grid-cols-1` on mobile so fields stack.
+- Between label and its field: 8px, set by the app's field component.
+- Between fields (label-to-label): 20px, or 16px inside a tight card.
+- Between form sections (groups of related fields): 32px, or a visible separator line.
+- Side-by-side fields on desktop: two columns 12px apart; one column on phones, so fields stack.
 
 ## Sections and fieldsets
 
-- Group related fields under a `<fieldset>` with a `<legend>` (shadcn `FieldSet` / `FieldLegend`).
-- Legend: 16px (`text-base`), `font-medium`. It is a section header inside the form, not a page heading.
+- Group related fields under a `<fieldset>` with a `<legend>` (the app's fieldset and legend components).
+- Legend: 16px, medium weight. It is a section header inside the form, not a page heading.
 - Multi-step forms: one section per step. Show a step indicator. Each step validates its own fields before allowing "Next". The step heading serves as the legend — no separate `<fieldset>` needed inside each step.
 
 ## Errors
 
-- Inline errors appear directly below the field, in `text-sm text-destructive` (shadcn `FieldError`).
-- The field gets `aria-invalid="true"` and a red border (`border-destructive`) plus a faint red ring (`ring-destructive/20`).
+- Inline errors appear directly below the field, in 14px `destructive` text.
+- The field gets `aria-invalid="true"` and a `destructive` border plus a faint ring in `destructive` at 20%.
 - Show errors on blur or on submit — not while the user is still typing.
 - An error summary at the top of the form (or the current step) lists all errors with links to each field. The summary gets `role="alert"` so screen readers announce it.
 - Error text is a short sentence: "First name is required." not "Error: this field is required."
 
 ## Disabled fields
 
-- `opacity-50`, `cursor-not-allowed`, `pointer-events-none`. Same as `states.md` disabled rule.
-- If a field is disabled because of another field's value, say why in a `FieldDescription` below the label.
+- 50% opacity, the not-allowed cursor, and no pointer events. Same as the `states.md` disabled rule.
+- If a field is disabled because of another field's value, say why in a description line below the label.
 
 ## Form actions (buttons)
 
@@ -70,14 +70,14 @@ See `select.md` for dropdowns and list pickers in forms. This file covers layout
 
 When a row pairs controls of different heights — a text input next to choice chips, a date input next to a toggle group, or an input next to radio cards — align by the **label baseline**, not the control centre:
 
-- Use `items-start` (not `items-center`) on the grid row so every field anchors to the top.
+- Align the row's fields to the top (not centred), so every field anchors to the top.
 - Keep labels at the same font size and weight across columns so baselines match.
 - The taller control (chips, radio cards) will extend below the shorter one — that is correct. Do not vertically centre or stretch the shorter input to compensate.
-- **Choice chips** must use the same height as the app's text input (e.g. `h-9 pointer-coarse:h-11`). Pill shape (`rounded-full`) is fine — the alignment comes from matching height, not shape.
-- **Fieldset legend spacing**: a `<legend>` inside a flex `<fieldset>` does not receive the fieldset's `gap`. When a legend labels a chip group, add explicit bottom margin (`mb-2`) to the legend so the gap between label and chips matches the gap between a regular `<label>` and its `<input>`. Without this, chips press against their label while adjacent inputs have correct spacing, breaking row alignment.
-- **Choice tiles** (title + detail text, two-column grid) are intentionally taller (`min-h-14`). They belong on their own row, never beside a text input.
+- **Choice chips** must use the same height as the app's text input (36px, 44px on touch). A pill shape is fine — the alignment comes from matching height, not shape.
+- **Fieldset legend spacing**: a `<legend>` inside a flex `<fieldset>` does not receive the fieldset's `gap`. When a legend labels a chip group, add an explicit 8px bottom margin to the legend so the gap between label and chips matches the gap between a regular `<label>` and its `<input>`. Without this, chips press against their label while adjacent inputs have correct spacing, breaking row alignment.
+- **Choice tiles** (title + detail text, two-column grid) are intentionally taller (at least 56px). They belong on their own row, never beside a text input.
 - On mobile where the row stacks, height differences disappear — no extra rule needed.
-- A form inside a card: `max-w-lg mx-auto` on desktop to prevent the form from stretching too wide.
+- A form inside a card: at most 512px wide and centred on desktop, so it doesn't stretch too wide.
 
 ## Toasts and success feedback
 
@@ -88,18 +88,18 @@ When a row pairs controls of different heights — a text input next to choice c
 ## Dialogs and modals containing forms
 
 - The dialog panel needs `overflow-hidden` so scrolled content clips to the panel's border radius. Without it, corners show rectangular edges on scroll.
-- Section spacing inside a dialog form is the same as any form: `gap-8` (32px) between sections.
+- Section spacing inside a dialog form is the same as any form: 32px between sections.
 - The submit button uses `default` variant inside dialogs (see "Form actions" above). `cta` is only for the page-level primary action, never inside a dialog or modal.
 
 ## Chip height in forms
 
-- Choice chips use `h-9 pointer-coarse:h-11`, same as buttons and inputs. This keeps them compact on desktop (36px) and touch-friendly on mobile (44px).
-- This applies in forms, dialogs and anywhere chips are used alongside a submit button. Hardcoded `h-11` without `pointer-coarse:` is a bug.
+- Choice chips are 36px high (44px on touch), the same as buttons and inputs. This keeps them compact on desktop (36px) and touch-friendly on mobile (44px).
+- This applies in forms, dialogs and anywhere chips are used alongside a submit button. A fixed 44px height that ignores the pointer type is a bug.
 
 ## Form section consistency
 
-- Each section's inner gap (heading to content) should be consistent: `gap-3` (12px). Do not mix `gap-2` and `gap-3` across sections in the same form.
-- The form's outer gap between sections: `gap-8` (32px). Using `gap-6` (24px) makes sections feel cramped.
+- Each section's inner gap (heading to content) should be consistent: 12px. Do not mix 8px and 12px across sections in the same form.
+- The form's outer gap between sections: 32px. 24px makes sections feel cramped.
 
 ## Submit button label
 
@@ -112,7 +112,7 @@ When a row pairs controls of different heights — a text input next to choice c
 - Default state: the search field with a placeholder ("Type a name to search"). No list visible until the user types.
 - As the user types, filter results appear below the input. Each result row keeps the same action buttons (Ask / Assign, or whatever applies).
 - If the total list is 5 or fewer, show all items directly — no search needed.
-- On mobile: search input and filtered results are full-width. Action buttons stay compact (`text-sm`, `h-9 pointer-coarse:h-11`).
+- On mobile: search input and filtered results are full-width. Action buttons stay compact (14px text, 36px high, 44px on touch).
 - The search field has a **visible label** ("Search members"), linked with `htmlFor` / `id`. The placeholder ("Type a name to search") is an example of use, not the label.
 - No match: the text `No one matches "{query}".` (straight quotes, the user's text as typed), with a `Clear search` action next to it (`ghost` button). It empties the field and returns to the default state with no list. For items that are not people, use the same sentence with the list's own noun ("No rooms match "{query}".").
 - The search filters client-side when the full list is already loaded. For large lists (100+), use server-side search with debounced input (300ms).

@@ -20,9 +20,9 @@ Status: decided (2026-12-21). Already decided: dialog panel clipping, spacing, a
 
 | Part | Rule |
 |---|---|
-| Size | `max-w-md` (confirmations), `max-w-lg` (small forms), never wider; width `calc(100% - 2rem)` on phones |
+| Size | at most 448px (confirmations) or 512px (small forms), never wider; on phones the full width minus 16px each side |
 | Header | Title (what will happen or what is being edited), optional one-line description. No decoration |
-| Body | Scrolls inside the dialog when tall (`max-h-[85dvh]`); header and footer stay visible |
+| Body | Scrolls inside the dialog when tall (at most 85% of the screen height); header and footer stay visible |
 | Footer | Buttons in the order from `buttons.md` (Cancel left, action right); on phones full-width, action on top |
 | Close | An X in the top-right corner (labelled "Close"), `Escape`, and Cancel. Clicking the dim background closes only dialogs with no unsaved input |
 | Dim background | Black at 50%, never blurred |
@@ -30,7 +30,7 @@ Status: decided (2026-12-21). Already decided: dialog panel clipping, spacing, a
 - Titles are verbs for actions ("Delete event?", "Edit customer") and plain names for information.
 - A dialog with unsaved changes asks before closing ("Discard changes?").
 - The primary button names the action ("Delete event", "Save"), never "OK" or "Yes".
-- **Mixed footers** — when a dialog or sheet has both destructive actions (Cancel event, Delete) and standard form actions (Cancel, Save), keep them visually separated: destructive buttons on the far left, then a gap (`flex justify-between`), then Cancel and the primary action on the right. Cancel always means "close without saving" (same as X and Escape), distinct from any destructive action that affects the underlying record.
+- **Mixed footers** — when a dialog or sheet has both destructive actions (Cancel event, Delete) and standard form actions (Cancel, Save), keep them visually separated: destructive buttons on the far left, then a gap that pushes the two groups apart, then Cancel and the primary action on the right. Cancel always means "close without saving" (same as X and Escape), distinct from any destructive action that affects the underlying record.
 
   ```
   [Cancel event]  [Undo]                    [Cancel]  [Save]
@@ -39,13 +39,13 @@ Status: decided (2026-12-21). Already decided: dialog panel clipping, spacing, a
 
 ## Sheet
 
-- Right-side sheet: `w-full sm:max-w-md`, or `max-w-xl` for detail content. Bottom sheet on phones: up to 85% of the screen height, with a grab handle, rounded top corners (`rounded-t-xl`).
+- Right-side sheet: full width on phones, at most 448px from the `sm` breakpoint (576px for detail content). Bottom sheet on phones: up to 85% of the screen height, with a grab handle and rounded top corners (card radius).
 - Same header, body and footer rules as a dialog. The footer with the actions stays visible while the body scrolls.
 - Opening a sheet does not change the URL, unless the user may want to share or return to it (a row's detail), in which case it gets its own URL.
 
 ## Popover and tooltip
 
-- Popover: opens on click or Enter, never on hover. Closes on `Escape`, outside click, and when focus leaves. Width fits content, at most `w-80`.
+- Popover: opens on click or Enter, never on hover. Closes on `Escape`, outside click, and when focus leaves. Width fits content, at most 320px.
 - Tooltip: opens on hover and on keyboard focus after about 300ms; text only, one short line, no links or buttons. The same information must exist somewhere else for touch users (a tooltip is never the only place for a label or an instruction).
 - Panels keep 8px from the viewport edge and flip to the other side when they do not fit.
 

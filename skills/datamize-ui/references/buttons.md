@@ -1,16 +1,16 @@
 # Buttons
 
-Status: decided 2026-12-14, extended 2026-12-15/16. Applies to every app. Reference component: `src/components/ui/button.tsx` (shadcn). Hover, pressed, focus and disabled looks are in `states.md`; where a form's buttons go and when Submit is enabled are in `controls/forms.md`.
+Status: decided 2026-12-14, extended 2026-12-15/16. Applies to every app. Hover, pressed, focus and disabled looks are in `states.md`; where a form's buttons go and when Submit is enabled are in `controls/forms.md`.
 
-## Always use the Button component
+## Always use the app's Button component
 
-- Never a raw `<button>` outside `components/ui/`. Wrap anything clickable that looks like a button in `Button` (use `asChild` / `render` for links).
-- Never restyle a Button with ad-hoc classes for colour, height, padding, radius or font size. If a look is missing, it is a missing variant: raise it, don't invent it. Layout-only classes are fine (`w-full`, `flex-1`, `w-fit`, `self-start`, `mr-auto`).
+- Every button is the app's one shared Button component, never a raw button element outside the UI-components folder. A link that looks like a button renders through the same component.
+- Never restyle a Button for colour, height, padding, radius or font size. If a look is missing, it is a missing variant: raise it, don't invent it. Layout-only adjustments are fine (full width, flex grow, alignment, margin).
 
 ### Exception: structural controls
 
-Clickable parts of other components are not Buttons and keep a raw `<button>`: list and thread rows, search-result rows, grid and calendar cells, day tiles, preset pills, sortable table headers, calendar event chips, and the "×" inside a chip. Their look comes from their own rule (`controls/select.md`, `controls/data-table.md`, `lists.md`). They must:
-- be a real `<button type="button">`, never a clickable `div`;
+Clickable parts of other components are not Buttons and keep a plain button element: list and thread rows, search-result rows, grid and calendar cells, day tiles, preset pills, sortable table headers, calendar event chips, and the "×" inside a chip. Their look comes from their own rule (`controls/select.md`, `controls/data-table.md`, `lists.md`). They must:
+- be a real `button` element with `type="button"`, never a clickable `div`;
 - have a visible focus ring and the hover, pressed and disabled states from `states.md`;
 - not look like a Button (no Button border, fill or height).
 
@@ -22,17 +22,17 @@ The chip "×" has an `aria-label` ("Remove Morning") and no tooltip.
 
 One height everywhere, same as inputs in `forms.md`:
 
-| Size | Mouse | Touch (`pointer-coarse:`) | Use |
+| Size | Mouse | Touch (coarse pointer) | Use |
 |---|---|---|---|
-| `default` | `h-9` (36px), `px-3` | `h-11` (44px) | every text button |
-| `icon` | `size-9` | `size-11` | icon-only buttons |
+| `default` | 36px high, 12px side padding | 44px high | every text button |
+| `icon` | 36 × 36px | 44 × 44px | icon-only buttons |
 
-- Height is decided by pointer type (`pointer-coarse:`), not screen width or page type.
-- No `sm`, `lg` or `xs` sizes and no per-button height classes (`h-7`, `h-11`, `h-12`, `min-h-11`). If a button looks wrong at 36px, the layout around it is wrong; fix the layout. A button that needs to stand out uses a stronger variant, not a bigger size.
+- Height is decided by pointer type (the `pointer: coarse` media query), not screen width or page type.
+- No small, large or extra-small sizes and no per-button heights. If a button looks wrong at 36px, the layout around it is wrong; fix the layout. A button that needs to stand out uses a stronger variant, not a bigger size.
 - A full-width button (a "Continue" under a form) is the same height, only wider.
-- A link styled as a button (`Link` with `buttonVariants`) uses the same styles and height.
+- A link styled as a button uses the same styles and height.
 - This matches inputs, filter pills and pickers, so a row of mixed controls lines up.
-- Radius `rounded-lg`, text `text-sm font-medium`, icon `size-4`, gap between icon and text `gap-1.5`.
+- The theme's standard control radius, text 14px medium, icon 16px, 6px between icon and text.
 
 ## Variants
 
@@ -48,11 +48,11 @@ Only these exist. Remove any other variant (`success`, `label`, `icon`, etc.) an
 | `destructive` | see below | deleting or removing |
 | `link` | text with underline on hover | inline actions inside text |
 
-An app with no brand accent maps `--cta` to `--primary` in its theme file. Every filled variant takes its text colour from its own `-foreground` token (`--cta-foreground`, `--destructive-foreground`), never from another variant's colour such as `text-primary`. That keeps it readable inside `.surface-inverse`.
+An app with no brand accent maps `--cta` to `--primary` in its theme file. Every filled variant takes its text colour from its own `-foreground` token (`--cta-foreground`, `--destructive-foreground`), never from another variant's colour such as `primary`. That keeps it readable inside `.surface-inverse`.
 
 ### `link` sits inside text
 
-- `link` has no height or padding (`h-auto p-0`), and its font size is inherited from the sentence around it. It reads as part of the sentence ("Didn't get it? Send again").
+- `link` has no height or padding, and its font size is inherited from the sentence around it. It reads as part of the sentence ("Didn't get it? Send again").
 - A standalone low-weight action with nothing around it (a "See all" under a card, "Change something" on its own line) is `ghost`, not `link`, so it keeps the 36/44px hit area.
 
 ## Dark surfaces (dark brand cards, hero bands)
@@ -64,17 +64,17 @@ An app with no brand accent maps `--cta` to `--primary` in its theme file. Every
 
 ### Destructive has two looks
 
-- **Final confirm** (the Delete button inside a confirmation dialog): solid `bg-destructive text-destructive-foreground`.
-- **Inline trigger** (a Delete or Remove button on a page, row or card that opens the confirm or removes something undoable): pale, `bg-destructive/10 text-destructive hover:bg-destructive/20`.
+- **Final confirm** (the Delete button inside a confirmation dialog): solid `destructive` fill with `destructive-foreground` text.
+- **Inline trigger** (a Delete or Remove button on a page, row or card that opens the confirm or removes something undoable): pale, `destructive` at 10% with `destructive` text; 20% on hover.
 
-Implement as two variants: `destructive` (solid) and `destructive-soft` (pale). Never use the solid one outside a confirmation dialog. Both use the standard focus ring (`ring-ring`, `states.md`); no red ring.
+Implement as two variants: `destructive` (solid) and `destructive-soft` (pale). Never use the solid one outside a confirmation dialog. Both use the standard focus ring (`states.md`); no red ring.
 
 ## Icon buttons
 
-- `size="icon"`, usually `variant="ghost"`; `outline` when it stands alone in a toolbar.
+- The `icon` size, usually the `ghost` variant; `outline` when it stands alone in a toolbar.
 - Always an `aria-label` that names the action ("Delete note", not "Delete" or "Trash").
-- Always a `Tooltip` showing the same text on hover and focus.
-- A button that is icon-only in one state (a collapsed sidebar) renders a separate `size="icon"` button with a tooltip in that state. Never resize a text button with overrides.
+- Always a tooltip showing the same text on hover and focus.
+- A button that is icon-only in one state (a collapsed sidebar) renders a separate `icon`-size button with a tooltip in that state. Never resize a text button with overrides.
 - Text buttons with an icon: icon before the text, except "Next" / forward arrows and dropdown chevrons, which go after.
 
 ## Loading
@@ -82,27 +82,27 @@ Implement as two variants: `destructive` (solid) and `destructive-soft` (pale). 
 While the action runs:
 
 1. The button is `disabled`.
-2. A spinner (`Loader2` with `animate-spin`, `size-4`) replaces the leading icon or is added before the text.
+2. The app's spinner icon (16px, spinning) replaces the leading icon or is added before the text.
 3. The label changes to the "-ing" form with an ellipsis character: "Save" → "Saving…", "Delete" → "Deleting…", "Send" → "Sending…".
-4. The button keeps its width (set `min-w` to the idle width or reserve it) so the layout doesn't jump.
+4. The button keeps its width (a minimum width equal to its idle width) so the layout doesn't jump.
 5. Other buttons in the same footer (Cancel) are disabled too.
 
-One loading component per app: use `Loader2` from lucide. Remove app-specific `Spinner` wrappers or make them render `Loader2`.
+One spinner per app, from the app's icon set. Every loading state uses it.
 
 ## Button order in footers
 
-- Right-aligned row, `gap-2`.
+- Right-aligned row, 8px apart.
 - Cancel / Back on the left (`outline`), the action on the right (`default`, `cta` or `destructive`).
 - Never a `ghost` Cancel next to a filled action; always `outline`.
 - The cancel button's label says what staying means when "Cancel" would be ambiguous: in a "Cancel visit?" dialog it is "Keep it", not "Cancel". Otherwise "Cancel".
-- Three buttons (a `destructive-soft` trigger, Cancel, Save): the trigger goes on the far left with `sm:mr-auto`; Cancel and Save stay on the right. On phones the trigger is at the bottom of the stack.
-- In dialogs on phones, stack full width with the action on top (`flex-col-reverse sm:flex-row`).
+- Three buttons (a `destructive-soft` trigger, Cancel, Save): the trigger goes on the far left (from the `sm` breakpoint up); Cancel and Save stay on the right. On phones the trigger is at the bottom of the stack.
+- In dialogs on phones, stack full width with the action on top.
 - Submit enabled only when the form is valid (rule in `forms.md`).
 - A hint explaining why Submit is disabled ("Pick a room to save.") sits directly above the button row, aligned with the buttons (right on desktop), never on the opposite side.
 
 ## Confirm before delete
 
-- **Permanent delete** (cannot be restored): always a confirmation dialog (`AlertDialog`).
+- **Permanent delete** (cannot be restored): always a confirmation dialog (an alert dialog, which needs an explicit choice).
   - Title names the thing: "Delete note “Intake call”?"
   - Body says what is lost and that it can't be undone.
   - Buttons: `outline` "Cancel" (gets focus first), solid `destructive` "Delete" — the verb, never "OK" or "Yes".
@@ -112,7 +112,7 @@ One loading component per app: use `Loader2` from lucide. Remove app-specific `S
 
 ## Checklist
 
-- [ ] No raw `<button>` outside `components/ui/`
+- [ ] No raw button element outside the UI-components folder
 - [ ] Only the variants and sizes above
 - [ ] Every icon button has `aria-label` + tooltip
 - [ ] Every async button disables, spins, says "…ing" and keeps its width

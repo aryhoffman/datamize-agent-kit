@@ -16,7 +16,7 @@ Every list row has the same three parts:
 3. **Badge**, optional, right-aligned and vertically centred on the row.
 
 - Do not put the time in its own column; it makes narrow screens wrap.
-- Times never wrap: `whitespace-nowrap`, and write ranges as `6:00–6:45 PM`.
+- Times never wrap (no line break inside a time), and write ranges as `6:00–6:45 PM`.
 - The whole row is the link when it opens something; no separate "View" link.
 - Never cut off the text that identifies the row. The title and the secondary line wrap to a second line; only the time and the badge stay on one line. Cut with `…` only after two lines. In a narrow column, widen the column before cutting text.
 

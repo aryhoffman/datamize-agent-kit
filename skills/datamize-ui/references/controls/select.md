@@ -85,7 +85,7 @@ Every filter toolbar (tables, calendars, search pages) shows the active filters 
 
 ## 2a. Simple select (one pick)
 
-Built on shadcn `Select`, e.g. "All actions / Additions / Removals". The list looks the same everywhere; the trigger follows the place (box in forms, pill in toolbars). Only theme colours and fonts differ between apps.
+Built on the component library's select, e.g. "All actions / Additions / Removals". The list looks the same everywhere; the trigger follows the place (box in forms, pill in toolbars). Only theme colours and fonts differ between apps.
 
 Look:
 - Trigger depends on where it sits, like the list picker's:
@@ -102,7 +102,7 @@ Behaviour:
 
 When: settings that apply at once (rows per page, how filters combine, "Color sessions by"), and form fields with one pick from a fixed list of up to 4. Everything else uses the list picker.
 
-Use shadcn `Select` with these classes; don't use a native `<select>` or a home-made single-select component.
+Use the component library's select styled as above; don't use a native `<select>` or a home-made single-select component.
 
 ## 3. Searchable picker (pick or create)
 
@@ -122,7 +122,7 @@ For adding one more item to a list shown above it (assign a coordinator, add a m
 ## 4. Chips (`ChoiceChips`)
 
 For one or several picks from a short list.
-- Rounded-full buttons, `h-9 pointer-coarse:h-11` (36px desktop, 44px touch), `font-medium` (not semibold), in a wrapping row. Same sizing and weight as buttons and inputs.
+- Fully rounded buttons, 36px high (44px on touch), medium weight (not semibold), in a wrapping row. Same sizing and weight as buttons and inputs.
 - Picked: filled with the primary colour, primary-foreground text.
 - Not picked: muted background with a 1px border in the primary colour (the same colour as a picked chip's fill), so every option reads as clickable.
 - Built on a toggle group: each chip has `aria-pressed`, and the group has a label.
@@ -131,18 +131,14 @@ For one or several picks from a short list.
 
 - Hover, pressed, focus and disabled: follow `../states.md`.
 
-- Heights on desktop: every select and dropdown trigger (filter pill, simple select box in toolbars and forms, form picker box) and the panel buttons are 36px; list rows are 32px. On touch screens all of them are 44px. Decide by pointer type (Tailwind `pointer-coarse:`), not screen width. The same sizes apply on public pages and staff screens; the page type never changes a size.
+- Heights on desktop: every select and dropdown trigger (filter pill, simple select box in toolbars and forms, form picker box) and the panel buttons are 36px; list rows are 32px. On touch screens all of them are 44px. Decide by pointer type (the `pointer: coarse` media query), not screen width. The same sizes apply on public pages and staff screens; the page type never changes a size.
 - Every control has a visible label or an `aria-label`. Icon-only buttons have an `aria-label`.
 - Keyboard (WAI-ARIA listbox and select patterns):
   - Trigger: Enter, Space or Arrow Down opens.
   - List picker: focus starts in the search box; Arrow Down moves into the list and Arrow Up from the first row returns to the search box; Arrow Up/Down move through the rows, Home/End jump to the ends; Space or Enter on a row picks or unpicks it; Enter in the search box does nothing; typing a letter while on a row moves focus to the search box and types it there; Tab reaches `Clear all` and `Apply`; Escape closes and discards the draft.
   - Simple select: Arrow Up/Down move; Enter or Space picks and closes; typing a letter jumps to the first matching item; Escape closes without change.
 - Colours from theme tokens only. Brand changes the tokens, not this behaviour.
-
-## 5a. Base UI notes (apps built on Base UI)
-
-- Base UI's `data-selected` attribute has no value, so a Tailwind `data-[selected]:` style for the picked row does not match. Style the picked label with `aria-selected:` instead.
-- Measure row and trigger heights in the browser; don't trust the class names.
+- Measure row and trigger heights in the browser; don't trust the code alone.
 
 ## 6. Wording
 

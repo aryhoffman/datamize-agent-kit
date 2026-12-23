@@ -1,6 +1,6 @@
 # Accessibility
 
-Status: decided (2026-12-21) (2026-12-17). Target: WCAG 2.2 AA. Component-level keyboard and ARIA behaviour comes from the component library (Radix / Base UI / shadcn), so use its components rather than building controls. This file lists what the library does not do for you.
+Status: decided (2026-12-21) (2026-12-17). Target: WCAG 2.2 AA. Component-level keyboard and ARIA behaviour comes from the app's accessible component library, so use its components rather than building controls. This file lists what the library does not do for you.
 
 ## Structure
 

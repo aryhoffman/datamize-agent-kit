@@ -1,6 +1,5 @@
 {
   "name": "datamize-agent-kit",
-  "version": "0.1.0",
   "description": "Shared skills, hooks and templates for Datamize apps built on Supabase, whatever the framework",
   "author": {
     "name": "Datamize Solutions LLC"

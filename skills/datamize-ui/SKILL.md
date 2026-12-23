@@ -7,6 +7,14 @@ description: Datamize's UI/UX rules for web apps. Use when building, changing or
 
 Apps differ only in theme tokens (colours, fonts, brand accent), never in how a control looks or behaves. Follow the rules exactly; don't redesign them.
 
+## Rules are stack-neutral
+
+The reference files state each rule as a design value (sizes in px, theme token names, behaviour), whatever the framework or styling system. Before writing UI code:
+
+1. Find the app's UI stack in its `AGENTS.md` or `docs/DESIGN_DECISIONS.md`.
+2. If there is a matching file in `references/stacks/` (for example `tailwind-shadcn.md` for Tailwind CSS with shadcn/ui), read it: it says how to write each rule in that stack.
+3. If there isn't, write the rules with the app's own components and styling, and offer to add a `references/stacks/<stack>.md` file so the next change is consistent.
+
 ## Rule status
 
 Every reference file starts with a `Status:` line.
@@ -23,6 +31,7 @@ Every reference file starts with a `Status:` line.
 | Hover, pressed, keyboard focus or disabled state of any control | `references/states.md` |
 | Any button: height, variants, icon buttons, loading, footer order, delete confirms, buttons on dark surfaces | `references/buttons.md` |
 | Font sizes, weights, spacing between sections, cards and rows, or category/badge colours | `references/tokens.md` |
+| How to write any rule in the app's framework and styling system | `references/stacks/<stack>.md` (e.g. `tailwind-shadcn.md`) |
 | A page section or list that is not a data table (Today, waiting lists, feeds): cards, rows, times, dates, badges | `references/lists.md` |
 | A date, time, date range or time range picker; a calendar input; scheduling fields | `references/controls/date-time.md` |
 | A form: labels, field spacing, errors, required markers, sections, responsive layout, submit actions | `references/controls/forms.md` |
@@ -46,8 +55,8 @@ Read the whole file before writing code, and follow its checklist ("Which contro
 
 | Script | What it does | When to run |
 | --- | --- | --- |
-| `scripts/audit-ui.sh src` | Static grep checks: hardcoded colours, arbitrary px values, `dark:` classes when dark mode is off, `<div onClick>`, positive `tabIndex`, `user-scalable=no`, raw HTML form elements, placeholder-as-label, icon buttons without `aria-label`, inline style attributes, console.log/debugger, z-index outside token scale, multiple h1 per file. Exits non-zero on failure. | Before every commit (runs automatically via the `PreCommit` hook in `hooks/hooks.json`). Also run manually after finishing UI work. |
-| `scripts/a11y-audit.spec.ts` | Playwright + axe-core: WCAG 2.2 AA axe scan at 1280px and 390px, checks skip link, single `h1`, `<html lang>`, `<main>` landmark, and keyboard focus visibility. | Before a PR that changes screens. Requires `@axe-core/playwright` and `@playwright/test` as devDependencies. Run with `npx playwright test scripts/a11y-audit.spec.ts`. Set env vars: `BASE_URL` (default `http://localhost:5173`), `APP_NAME`, `ROUTES` (comma-separated, default `/`). |
+| `scripts/audit-ui.sh src` | **Tailwind + JSX apps only.** Static grep checks: hardcoded colours, arbitrary px values, `dark:` classes when dark mode is off, `<div onClick>`, positive `tabIndex`, `user-scalable=no`, raw HTML form elements, placeholder-as-label, icon buttons without `aria-label`, inline style attributes, console.log/debugger, z-index outside token scale, multiple h1 per file. Exits non-zero on failure. | After finishing UI work, before committing. Other stacks: do the same checks by reading the code. |
+| `scripts/a11y-audit.spec.ts` | Any web app. Playwright + axe-core: WCAG 2.2 AA axe scan at 1280px and 390px, checks skip link, single `h1`, `<html lang>`, `<main>` landmark, and keyboard focus visibility. | Before a PR that changes screens. Requires `@axe-core/playwright` and `@playwright/test` as devDependencies. Run with `npx playwright test scripts/a11y-audit.spec.ts`. Set env vars: `BASE_URL` (default `http://localhost:5173`), `APP_NAME`, `ROUTES` (comma-separated, default `/`). |
 
 ### Environment variables for `audit-ui.sh`
 
@@ -86,11 +95,11 @@ Match the nearest existing screen in the same app and say in your reply that the
 
 ## Always
 
-- Theme tokens only (`bg-primary`, `text-muted-foreground`…); no raw colours or one-off pixel values.
-- Dark mode is off unless the app has it. Don't write `dark:` classes for an app without a dark theme; `foundations.md` says how to add one when asked.
+- Theme tokens only (`primary`, `muted-foreground`…); no raw colours or one-off pixel values.
+- Dark mode is off unless the app has it. Don't write dark-only styles for an app without a dark theme; `foundations.md` says how to add one when asked.
 - Meet WCAG 2.2 AA: text contrast 4.5:1, visible keyboard focus, every control labelled, full keyboard use, `prefers-reduced-motion` respected (`accessibility.md`).
 - Every screen that shows data handles loading, empty, error and content (`feedback.md`).
-- Use the component library's components (Button, Dialog, Select…), never raw elements or `div`s for controls.
+- Use the app's component library (its button, dialog, select…), never raw elements or `div`s for controls.
 - Check every changed screen at 1280px and 390px, with the keyboard only; report what was and wasn't checked (`review.md`).
-- Run `scripts/audit-ui.sh src` after finishing UI work and fix every failure before committing. The `PreCommit` hook runs it automatically, but catching issues early saves time.
+- In a Tailwind + JSX app, run `scripts/audit-ui.sh src` after finishing UI work and fix every failure before committing.
 - Before a PR that changes screens, run the accessibility audit: `npx playwright test scripts/a11y-audit.spec.ts`. Zero serious or critical axe findings.

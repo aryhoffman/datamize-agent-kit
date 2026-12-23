@@ -33,7 +33,7 @@ Status: decided (2026-12-21) (2026-12-17). Wording for dropdowns is decided in `
 
 | Thing | Format |
 |---|---|
-| Numbers | Locale grouping: `1,234`; `tabular-nums` where they line up |
+| Numbers | Locale grouping: `1,234`; tabular figures where they line up |
 | Money | Currency symbol and two decimals: `$1,234.56` (zero decimals only if the whole app uses whole amounts); right-aligned in tables |
 | Percent | `12%`, no space; at most one decimal |
 | Date | `Nov 12`; add the year when it is not this year: `Oct 13, 2024`; never `12/11/2024` (it is ambiguous) |

@@ -26,9 +26,9 @@ Components use roles, never raw colours. Each role has a `-foreground` partner f
 
 | Element | Radius |
 |---|---|
-| Buttons, inputs, select boxes, pills | `rounded-lg` |
-| Cards, panels, dialogs | `rounded-xl` |
-| Badges, chips, avatars | `rounded-full` |
+| Buttons, inputs, select boxes, pills | control radius (`--radius`) |
+| Cards, panels, dialogs | one step larger (`--radius` + 4px) |
+| Badges, chips, avatars | fully round |
 | Table container | same as a card |
 
 No other radii. One radius per element type across the app.
@@ -40,9 +40,9 @@ Separate surfaces with a border first, shadow second.
 | Level | Look | Use |
 |---|---|---|
 | 0 | `border`, no shadow | Cards, sections, table container |
-| 1 | `shadow-sm` | Sticky bars, floating action |
-| 2 | `shadow-md` | Dropdown panels, popovers, tooltips |
-| 3 | `shadow-lg` | Dialogs, sheets |
+| 1 | small | Sticky bars, floating action |
+| 2 | medium | Dropdown panels, popovers, tooltips |
+| 3 | large | Dialogs, sheets |
 
 Never put a shadow on a card that already has a border and sits on a flat page. Never nest shadows.
 
@@ -68,7 +68,7 @@ Overlays render in a portal at the end of `body`, so a parent's `overflow` or st
 
 ## Breakpoints
 
-Tailwind defaults, with these meanings:
+Breakpoints are min-widths: `sm` 640px, `md` 768px, `lg` 1024px, `xl` 1280px. They mean:
 
 | Breakpoint | Meaning |
 |---|---|
@@ -76,12 +76,12 @@ Tailwind defaults, with these meanings:
 | `md` to below `lg` | Tablet: two-column forms, side navigation collapsed |
 | `lg` (1024px) and up | Desktop: full layout |
 
-Check every screen at 390px, 768px and 1280px. Pointer type (`pointer-coarse:`), not width, decides control height (`buttons.md`).
+Check every screen at 390px, 768px and 1280px. Pointer type (the `pointer: coarse` media query), not width, decides control height (`buttons.md`).
 
 ## Icons
 
-- One icon set per app (default: `lucide-react`). No mixing sets; no emoji as icons.
-- Sizes: `size-4` in buttons, fields, rows and badges; `size-5` in navigation and page headers; larger only in empty states (`size-8` to `size-10`, muted).
+- One icon set per app, recorded in its design decisions. No mixing sets; no emoji as icons.
+- Sizes: 16px in buttons, fields, rows and badges; 20px in navigation and page headers; larger only in empty states (32 to 40px, muted).
 - Icons use `currentColor`, never their own colour.
 - Decorative icons next to text get `aria-hidden`. An icon on its own is an icon button: it needs an `aria-label` (see `buttons.md`; a tooltip is fine, except on a chip's ×).
 - Common meanings stay the same everywhere (trash = delete, pencil = edit, plus = add, X = close or remove, chevron = expand or navigate). Do not reuse one icon for two meanings.
@@ -89,6 +89,6 @@ Check every screen at 390px, 768px and 1280px. Pointer type (`pointer-coarse:`),
 ## Theming and dark mode
 
 - Dark mode is off by default. An app gets a dark theme only when the product owner asks.
-- Everything is built on tokens, so a dark theme is a second set of token values under `.dark`, nothing else. If an app has no dark theme, do not write `dark:` classes.
+- Everything is built on tokens, so a dark theme is a second set of token values under `.dark`, nothing else. If an app has no dark theme, do not write any dark-only styles.
 - To add a dark theme: define a `.dark` value for every role above and for the category tokens (`tokens.md` already lists dark values), keep every pair at 4.5:1, soften elevation (borders over shadows), do not invert images, and test every screen again.
 - Brand differs only in the theme file (colours, fonts, `--cta`, radius if the brand needs it). Layout, spacing, sizes and behaviour never change per app.

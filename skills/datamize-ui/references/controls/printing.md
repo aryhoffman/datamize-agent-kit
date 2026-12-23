@@ -10,7 +10,7 @@ Status: default (2026-12-21). No app currently has print-specific styles or PDF 
 
 ## Print stylesheet rules
 
-Use `@media print` in a dedicated print stylesheet or Tailwind's `print:` variant.
+Use `@media print` (a print stylesheet, or the styling system's print variant).
 
 ### Hide on print
 
@@ -18,18 +18,18 @@ Use `@media print` in a dedicated print stylesheet or Tailwind's `print:` varian
 - Interactive controls: buttons, filters, search bars, dropdowns, toggles.
 - Toasts, tooltips, dialogs, and floating elements.
 - "Print" and "Export" buttons themselves.
-- Use `print:hidden` on these elements.
+- Hide these elements in print.
 
 ### Show on print
 
 - Page title, content area, tables, and lists — full width.
 - A header with the app logo (small, greyscale) and the page title, repeated on each printed page if possible (`position: running(header)` in paged media, or a simple top-of-page header).
 - A footer with the print date and page number (`"Page " counter(page) " of " counter(pages)`).
-- Use `print:block` for elements hidden on screen but needed on paper (e.g. a summary row, a full URL after a link).
+- Show in print only the elements hidden on screen but needed on paper (e.g. a summary row, a full URL after a link).
 
 ### Typography and colour
 
-- Body text: `text-black`, `bg-white`. Remove all background colours and decorative shadows.
+- Body text: black on white. Remove all background colours and decorative shadows.
 - Links: show the URL after the link text in brackets using `a[href]::after { content: " (" attr(href) ")"; }` — only for external links. Internal app links hide the URL.
 - Font size: `12pt` body, `14pt` headings. Use `pt` units, not `px` or `rem`, for print.
 - Ensure sufficient contrast without relying on colour: use borders or patterns for chart data on print.
@@ -47,7 +47,7 @@ Use `@media print` in a dedicated print stylesheet or Tailwind's `print:` varian
 - Label: "Export PDF" or "Download PDF" (`outline` button variant, a download icon).
 - Two approaches, simplest first:
   1. **`window.print()`** — opens the browser's print dialog with the print stylesheet applied. The user can save as PDF from the dialog. This is the default approach.
-  2. **Server-side PDF generation** — use a headless browser (Puppeteer) or a PDF library (e.g. `@react-pdf/renderer`) on the server. Use this only when the PDF must look identical across browsers, include page numbers, or be generated without user interaction (e.g. emailed reports).
+  2. **Server-side PDF generation** — use a headless browser (Puppeteer) or a PDF library on the server. Use this only when the PDF must look identical across browsers, include page numbers, or be generated without user interaction (e.g. emailed reports).
 - Never use `html2canvas` + `jsPDF` to screenshot the page into a PDF — it produces blurry, inaccessible output.
 
 ## Accessibility of printed output

@@ -13,6 +13,9 @@
 #   db types    npm run gen:types, if the app has it: fails if the generated types were out of date
 #   build       npm run build (skipped if the app has none)
 #
+# Database steps use the app's own Supabase CLI (node_modules/.bin/supabase) when it has one, else the one on PATH,
+# so they talk to a local stack started with the same version.
+#
 # PREFLIGHT_SKIP_DB=1 skips the database steps (say so in the report when you use it).
 
 set -uo pipefail
@@ -32,7 +35,8 @@ types_current() { # regenerate the database types; fail if that changed any file
   local before; before=$(tree_state)
   npm run --silent gen:types || return 1
   if [ "$(tree_state)" != "$before" ]; then
-    echo "preflight: the generated database types were out of date. They are regenerated now: review and commit them."
+    echo "preflight: the generated database types were out of date, or gen:types doesn't format its output the way the file is formatted."
+    echo "preflight: the file is regenerated now: review the diff and commit it. (A rerun passes because the file is now current.)"
     return 1
   fi
 }
@@ -62,19 +66,23 @@ done
 [ $ran_tests = 1 ] || skip "unit tests" "no test or test:unit script"
 
 # Database
+if [ -x node_modules/.bin/supabase ]; then SB=node_modules/.bin/supabase; else SB=supabase; fi
 if ls supabase/tests/*.sql >/dev/null 2>&1 || [ -d supabase/migrations ]; then
   if [ "${PREFLIGHT_SKIP_DB:-0}" = 1 ]; then
     skip "db tests" "PREFLIGHT_SKIP_DB=1"; skip "db advisors" "PREFLIGHT_SKIP_DB=1"; skip "db types" "PREFLIGHT_SKIP_DB=1"
-  elif ! command -v supabase >/dev/null 2>&1; then
+  elif ! command -v "$SB" >/dev/null 2>&1; then
     echo; echo "preflight: the supabase CLI isn't installed, so the database steps can't run."
     failed+=("db (no supabase CLI)")
-  elif ! supabase status >/dev/null 2>&1; then
-    echo; echo "preflight: the local Supabase stack isn't running. Start it with 'supabase start', or set PREFLIGHT_SKIP_DB=1 and say so."
-    failed+=("db (local stack not running)")
   else
-    if ls supabase/tests/*.sql >/dev/null 2>&1; then step "db tests" supabase test db; else skip "db tests" "no supabase/tests/*.sql"; fi
-    step "db advisors" supabase db advisors --type all --level error --fail-on error
-    if has_script gen:types; then step "db types" types_current; else skip "db types" "no gen:types script"; fi
+    echo; echo "preflight: using Supabase CLI $SB ($("$SB" --version 2>/dev/null | head -1))"
+    if ! "$SB" status >/dev/null 2>&1; then
+      echo "preflight: '$SB status' can't reach a local stack. Start it with '$SB start' (the same CLI), or set PREFLIGHT_SKIP_DB=1 and say so."
+      failed+=("db (local stack not reachable)")
+    else
+      if ls supabase/tests/*.sql >/dev/null 2>&1; then step "db tests" "$SB" test db; else skip "db tests" "no supabase/tests/*.sql"; fi
+      step "db advisors" "$SB" db advisors --type all --level error --fail-on error
+      if has_script gen:types; then step "db types" types_current; else skip "db types" "no gen:types script"; fi
+    fi
   fi
 else
   skip database "no supabase folder"

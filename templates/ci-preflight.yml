@@ -30,10 +30,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: if [ -f package-lock.json ]; then npm ci; fi
       - uses: supabase/setup-cli@v3
         with:
           version: latest
-      - run: supabase db start
+      - name: Use the app's own Supabase CLI when it has one
+        run: if [ -x node_modules/.bin/supabase ]; then echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"; fi
+      - run: supabase --version && supabase db start
       - name: Database tests
         run: if ls supabase/tests/*.sql >/dev/null 2>&1; then supabase test db; else echo "no database tests"; fi
       - run: supabase db advisors --type all --level error --fail-on error

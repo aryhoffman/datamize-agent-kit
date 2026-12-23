@@ -14,6 +14,8 @@ Apps that use typed database access (TypeScript, Swift, Go, ...) generate the ty
   `"gen:types": "supabase gen types --lang typescript --local --schema public > src/lib/database.types.ts"`.
   Use the app's own path and language. On Supabase CLI v3 or later the local database is the default and `--local` can be dropped.
   If `--local` fails because the CLI and the local stack are different versions, point at the local database directly: `--db-url postgresql://postgres:postgres@127.0.0.1:54322/postgres` (the default local port; check `supabase status`).
+- If the app formats its code (Prettier or similar), the script formats the types file too, so regenerating unchanged types makes no diff: `... > src/lib/database.types.ts && prettier --write src/lib/database.types.ts`.
+- Run it with the same Supabase CLI that runs the local stack (the app's own, `node_modules/.bin/supabase`, if it has one; `npm run` uses it automatically).
 - Run it after every migration and commit the result with the migration.
 - `preflight.sh` and the CI template run `gen:types` and fail if the committed types were out of date.
 - Never generate types from production (`--remote`/`--linked`) for the committed file: it must match the migrations in the repo.

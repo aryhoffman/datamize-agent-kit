@@ -10,6 +10,7 @@
 - `db-testing.md` (new): pgTAP layout, acting as a user, the test's own data, what to test for tables and RPCs.
 - Trigger functions are `security definer` only when they read or write another table.
 - Skill tests in `tests/`, runnable in any app.
+- `db-testing.md`: a signed-out read raises `42501` (the table revokes `anon`); count rows only for signed-in roles. Soft-delete check skipped only with a recorded exception.
 
 ## 2026-12-22
 

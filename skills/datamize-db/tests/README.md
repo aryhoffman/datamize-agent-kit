@@ -8,3 +8,4 @@ How to run: open the app in VS Code, run `/reload-plugins`, paste the prompt, an
 |---|---|
 | [draft-table.md](draft-table.md) | Tables, Security, Tests |
 | [draft-rpc.md](draft-rpc.md) | Functions and RPCs, Tests |
+| [draft-tests.md](draft-tests.md) | Tests (`db-testing.md`) |

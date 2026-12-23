@@ -42,7 +42,8 @@ rollback;
 
 For each kind of user the app has (for example an admin, a member of the organisation, a member of another organisation, signed out), test what they may and may not do:
 
-- **Read:** RLS hides rows instead of raising an error, so count them.
+- **Read, signed in:** RLS hides rows instead of raising an error, so count them.
+- **Read, signed out:** the table revokes `anon` (`rls-patterns.md`), so a signed-out read raises a permission error instead of returning 0 rows. Use `throws_ok(..., '42501', null, ...)`. Check the table's grants before choosing: count rows only for a role that has the grant.
   ```sql
   select results_eq($$ select count(*) from public.notes where org_id = '<other org>' $$, array[0::bigint], 'a member cannot read another organisation''s notes');
   ```
@@ -56,11 +57,11 @@ For each kind of user the app has (for example an admin, a member of the organis
   reset role;
   select results_eq($$ select body from public.notes where id = '<note>' $$, array['original'], 'a member cannot change a note');
   ```
-- **Soft delete:** a deleted row is hidden from non-admin users.
+- **Soft delete:** a deleted row is hidden from non-admin users. Skip this check only if the app's `docs/DESIGN_DECISIONS.md` records an exception, and say so.
 
 ### A new or changed RPC
 
-- Signed out: raises an error.
+- Signed out: call it as `anon` and expect `42501` (the function revokes `anon`).
 - A signed-in user who isn't allowed: raises `42501`.
 - The allowed user: `lives_ok(...)`, then check what changed (`results_eq` on the rows).
 - Bad input: raises `22023`.

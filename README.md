@@ -1,6 +1,6 @@
 # Datamize Agent Kit
 
-Shared AI coding skills for Datamize React, Next.js and Supabase apps. Keeps UI,
+Shared AI coding skills for Datamize apps built on Supabase, whatever the framework. Keeps UI,
 database, security and architecture rules consistent across projects.
 
 ## What is in the kit

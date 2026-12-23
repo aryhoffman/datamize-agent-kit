@@ -1,18 +1,23 @@
 ---
 name: datamize-security
-description: Audits React, Next.js, and Supabase code for authentication, authorization, Row Level Security (RLS), input validation, secret exposure, and safe error handling. Use when implementing auth flows, Server Actions, Route Handlers, API endpoints, data queries, or environment variables.
+description: Datamize security rules for any web or mobile app on Supabase, whatever the framework. Use when writing or reviewing sign-in, permissions, server endpoints, edge functions, webhooks, environment variables, input handling or error messages. Apply the rules without being asked.
 ---
 
-# Datamize Security Audit
+# Datamize security rules
 
-## Workflow
-1. **Verify server-side identity & permissions:**
-   - Authenticate users on the server via `supabase.auth.getUser()` for protected server reads and mutations; do not rely solely on client UI state or unverified session claims.
-   - Enforce authorization checks (ownership, role, organization/tenant membership) on every read, update, and delete path.
-2. **Validate inputs & protect secrets:**
-   - Validate all external inputs (Server Action payloads, Route Handler bodies/params, query inputs) with strict schemas (e.g., Zod) before use.
-   - Ensure service-role / secret keys are never prefixed with `NEXT_PUBLIC_` or imported into Client Components.
-3. **Sanitize errors & verify RLS:**
-   - Return safe, user-appropriate error messages without leaking stack traces, tokens, or raw SQL internals.
-   - Confirm RLS is enabled and scoped properly on every Supabase table accessed by clients.
-4. **Report by severity:** Prioritize Critical/High vulnerabilities first with exact remediation steps.
+These rules hold in any framework. Use the framework's own way of doing each one; the app's `docs/DESIGN_DECISIONS.md` (or equivalent) says which framework and libraries it uses.
+
+**Two places code runs.** Code in the **browser** (or a mobile app) can be read and changed by anyone. Code on the **server** (server endpoints, server-rendered pages, background jobs, Supabase edge functions, database functions) is under our control. Every rule below follows from that line.
+
+## Rules
+
+1. **The database is the last line of defence.** Every table has RLS, and every write that the browser can't be trusted with goes through an RPC that checks the caller. The database rules are in `datamize-db` (`rls-patterns.md`, `functions-and-rpc.md`); don't restate them here.
+2. **Who is signed in is checked on the server.** Server code verifies the user with Supabase Auth on every request (for example `supabase.auth.getUser()`, or verifying the JWT), never from data the browser sends. Hiding a button in the browser is convenience, not security.
+3. **What they may do is checked on every path.** Every server endpoint and edge function checks that this user may read or change **this record** (owner, role, organisation), for reads as well as writes.
+4. **Check every input at the boundary.** Validate request bodies, URL and query parameters, uploaded files, webhook payloads and RPC arguments with a schema (the app's validation library) before using them. RPCs validate again inside the database.
+5. **Secrets never reach the browser.** The Supabase service-role key and every other secret live only in server code, edge function secrets or CI secrets. Only the Supabase anon (publishable) key may be in browser code. A variable the build tool exposes to the browser (a public prefix in the env file, or anything bundled into client code) is never a secret. `.env` files with real values are never committed.
+6. **Webhooks prove who sent them.** An edge function or endpoint that a third party calls verifies the provider's signature or shared secret before doing anything, and rejects the request otherwise.
+7. **Errors are safe to show.** Users see a short message; logs on the server get the detail. Never send stack traces, SQL, tokens or other users' data to the browser. Never log passwords, tokens or personal data.
+8. **Report by severity.** When reviewing, list findings as Critical, High, Medium, Low, each with the file, the problem and the fix. Critical and High first.
+
+Checklist: `references/auth-and-rls-checklist.md`.

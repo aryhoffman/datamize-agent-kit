@@ -1,5 +1,5 @@
 {
-  "description": "Datamize kit reminders",
+  "description": "Datamize kit: reminders, and a guard against Supabase commands that could wipe or change a remote database",
   "hooks": {
     "SessionStart": [
       {
@@ -7,6 +7,18 @@
           {
             "type": "command",
             "command": "echo \"Datamize kit: before you report a task as done, run the UI audit (bash $CLAUDE_PLUGIN_ROOT/skills/datamize-ui/scripts/audit-ui.sh src) for UI changes, and the preflight (bash $CLAUDE_PLUGIN_ROOT/skills/datamize-testing/scripts/preflight.sh) for any code change.\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-supabase.sh\"",
+            "timeout": 10
           }
         ]
       }

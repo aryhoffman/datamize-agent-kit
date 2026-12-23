@@ -7,7 +7,7 @@ database, security and architecture rules consistent across projects.
 
 | Skill | Covers |
 | --- | --- |
-| `datamize-db` | Tables, soft delete, lookup tables, RLS, RPCs, status history, migrations, database tests. Shared foundation in `assets/foundation.sql`; automatic schema checks in `assets/schema-checks_test.sql` |
+| `datamize-db` | Tables, soft delete, lookup tables, RLS, RPCs, status history, migrations and safe changes to live tables, database tests. Shared foundation in `assets/foundation.sql`; automatic schema checks in `assets/schema-checks_test.sql` |
 | `datamize-supabase` | Environments, migrations, advisors, the production guard |
 | `datamize-security` | Sign-in and permission checks, input validation, secrets, webhooks, safe errors |
 | `datamize-app-architecture` | Data layer, server vs browser, one action one call, screen states, logging |

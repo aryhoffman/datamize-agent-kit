@@ -36,8 +36,8 @@ Apply every rule below to all database work, every time, without asking. They ar
 12. Lock what you check (`select ... for update`). A repeat call does no harm and makes no duplicate. Never silently overwrite a status someone else set.
 13. Every table with a `status` column gets a `private.log_status_change('<table>')` trigger, which records changes in `public.status_changes`.
 
-## Migrations and tests (`seed-and-migrations.md`, `db-testing.md`)
+## Migrations and tests (`seed-and-migrations.md`, `safe-migrations.md`, `db-testing.md`)
 
-14. Every change is a migration. Lookup and other required rows are inserted by migrations, never `seed.sql`.
+14. Every change is a migration. Lookup and other required rows are inserted by migrations, never `seed.sql`. A change to a table that already holds real data follows `safe-migrations.md`: expand then contract, no `begin`/`commit` in the file, a lock timeout, and the user's go-ahead before anything that destroys data.
 15. Every new table, policy and RPC gets a pgTAP test in `supabase/tests/` (`db-testing.md`): the allowed user can, another user can't, a signed-out user can't. Create the test's own data; don't rely on `seed.sql`.
 16. Before finishing: `supabase db reset` runs clean, `supabase test db` passes (including the schema checks), `supabase db advisors` shows no warnings, and the database types are regenerated with the app's `gen:types` script (`seed-and-migrations.md`, "Generated types").

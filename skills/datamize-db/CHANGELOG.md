@@ -18,3 +18,4 @@
 - `functions-and-rpc.md` (new): when to use an RPC, how to write one, safe checks and writes, error codes, triggers.
 - `status-history.md`: one shared `status_changes` table and trigger.
 - 2026-12-23: Added `assets/schema-checks_test.sql` (bare helper calls in policies, CHECK lists, enums, tables without `deleted_at`, unindexed foreign keys; with exceptions and an allowance for old problems). Rule 16 and `db-testing.md` point to it. Added "Generated types" (`gen:types` script) to `seed-and-migrations.md`.
+- 2026-12-23: Added `references/safe-migrations.md` (expand/contract, one transaction per file, lock timeout, go-ahead before destroying data, recipes for not-null, foreign keys, renames, drops, type changes, indexes, CHECK list or enum to lookup table, soft delete, turning on RLS). Rule 14 points to it. Recipes tested on Postgres 16.

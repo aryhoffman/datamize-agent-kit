@@ -116,7 +116,7 @@ Category chips: map `--category-<name>` and `--category-<name>-foreground` in th
 
 ## Select, pickers and chips (`controls/select.md`)
 
-- Simple select: shadcn `Select`. Don't use `NativeSelect` or a home-made single select.
+- Every dropdown is the app's one list picker (`Popover` + search input + listbox). Don't use shadcn `Select` or `NativeSelect` to choose values.
 - Chips: `rounded-full h-9 pointer-coarse:h-11 font-medium`, in a wrapping `flex flex-wrap` row, on a toggle group (`aria-pressed`).
 - Triggers and panel buttons `h-9 pointer-coarse:h-11`; list rows `h-8 pointer-coarse:h-11`.
 - **Base UI:** its `data-selected` attribute has no value, so a `data-[selected]:` style doesn't match. Style the picked row with `aria-selected:` instead.
@@ -187,7 +187,7 @@ Category chips: map `--category-<name>` and `--category-<name>-foreground` in th
 | Tabular figures | `tabular-nums` |
 | Disabled field | `disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none` |
 | Reloading content dimmed | `opacity-60` |
-| Dialog body max 85% height | `max-h-[85dvh] overflow-y-auto` |
+| Dialog max 85% height, only the body scrolls | dialog `flex max-h-[85dvh] flex-col overflow-hidden`; body `min-h-0 flex-1 overflow-y-auto` with the side padding on the body itself |
 | Rendered rich text | `prose` (Tailwind Typography), scoped to the container |
 | Charts in a React app | Recharts |
 | Drag and drop in a React app | `@dnd-kit/core` + `@dnd-kit/sortable` |

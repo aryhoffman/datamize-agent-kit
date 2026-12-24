@@ -8,7 +8,7 @@ Status: decided 2026-12-11. Applies to every control in every app. Only theme co
 | --- | --- |
 | Filled buttons (primary, destructive) | Fill at 90% opacity (`primary` or `destructive`) |
 | Tinted buttons (secondary, soft destructive) | The tint one step stronger (e.g. `destructive` at 10% → 20%) |
-| Outline and ghost buttons, filter pills, on/off pills, list and menu rows, unpicked chips | Full brand tint (`accent` background, `accent-foreground` text). Outlined items also get a border in `primary` at 30% |
+| Outline and ghost buttons, filter pills, list and menu rows, unpicked chips | Full brand tint (`accent` background, `accent-foreground` text). Outlined items also get a border in `primary` at 30% |
 | Whole table rows, calendar grid cells | Lighter brand tint (`accent` at 60%) |
 | Field boxes (text inputs, select boxes, form picker boxes) | Border only (`primary` at 30%), no fill |
 | Links | Underline |

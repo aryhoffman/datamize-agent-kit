@@ -22,7 +22,7 @@ Status: decided (2026-12-21). Already decided: dialog panel clipping, spacing, a
 |---|---|
 | Size | at most 448px (confirmations) or 512px (small forms), never wider; on phones the full width minus 16px each side |
 | Header | Title (what will happen or what is being edited), optional one-line description. No decoration |
-| Body | Scrolls inside the dialog when tall (at most 85% of the screen height); header and footer stay visible |
+| Body | Scrolls inside the dialog when tall (at most 85% of the screen height); header and footer stay visible. Only the body scrolls: never the whole dialog, and never a box inside the padding. The scroll area reaches the dialog's side edges and carries the padding itself, so the scrollbar never covers a field or button, with scrollbars always shown or not |
 | Footer | Buttons in the order from `buttons.md` (Cancel left, action right); on phones full-width, action on top |
 | Close | An X in the top-right corner (labelled "Close"), `Escape`, and Cancel. Clicking the dim background closes only dialogs with no unsaved input |
 | Dim background | Black at 50%, never blurred |

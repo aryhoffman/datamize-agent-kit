@@ -1,5 +1,11 @@
 Changes to the datamize-ui skill.
 
+## 2026-12-24
+
+- `controls/select.md`: one dropdown style everywhere (the list picker with search). The simple select and the on/off filter pill are removed; Yes/No filters and view settings use the list picker.
+- `controls/select.md`: settings (rows per page, sort, match, "Color by") apply as soon as you pick, with no Apply button. Filters keep Apply.
+- `overlays.md`, `stacks/tailwind-shadcn.md`: only the dialog body scrolls, and the scrollbar never covers content.
+
 ## 2026-12-23
 
 - Rules are stack-neutral: every rule is a design value (px, theme token names, behaviour). No framework, styling system or component library is assumed.

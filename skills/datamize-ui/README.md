@@ -36,10 +36,11 @@ Every reference file starts with a `Status:` line. **Decided** (with a date) mea
 
 Both scripts live in `scripts/`. Run them from the app's root, not from the kit.
 
-**`audit-ui.sh`** is a static grep check over source files. It flags hardcoded colours, arbitrary pixel values, `dark:` classes in apps without dark mode, `<div onClick>`, positive `tabIndex`, `user-scalable=no`, raw HTML form elements, placeholder used as label, and icon buttons with no `aria-label`. It exits non-zero on failure. The `PreCommit` hook in `hooks/hooks.json` runs it before every commit.
+**`audit-ui.sh`** is a static grep check over source files. It flags hardcoded colours, arbitrary pixel values, `dark:` classes in apps without dark mode, `<div onClick>`, positive `tabIndex`, `user-scalable=no`, raw HTML form elements, placeholder used as label, and icon buttons with no `aria-label`. It exits non-zero on failure. Add `--since=<git ref>` to check only the lines added since the branch left that ref, so an older app's existing problems don't fail new work. The kit's preflight runs it that way; nothing runs it on commit.
 
 ```bash
-bash skills/datamize-ui/scripts/audit-ui.sh src
+bash <kit>/skills/datamize-ui/scripts/audit-ui.sh src                 # the whole app
+bash <kit>/skills/datamize-ui/scripts/audit-ui.sh src --since=main    # only what this branch adds
 ```
 
 | Variable | Effect |
@@ -47,13 +48,11 @@ bash skills/datamize-ui/scripts/audit-ui.sh src
 | `DATAMIZE_DARK_MODE=1` | Skip the `dark:` class check, for apps that have a dark theme |
 | `DATAMIZE_STRICT_COMPONENTS=1` | Turn the raw HTML element warning into a failure |
 
-**`a11y-audit.spec.ts`** is a Playwright and axe-core test. It runs a WCAG 2.2 AA scan at 1280px and 390px wide. It also checks for a skip link, a single `h1`, `<html lang>`, a `<main>` landmark, and visible keyboard focus. Run it before a pull request that changes screens. The app needs dev dependencies first:
+**`a11y-audit.spec.ts`** is a Playwright and axe-core test. It runs a WCAG 2.2 AA scan at 1280px and 390px wide. It also checks for a skip link, a single `h1`, `<html lang>`, a `<main>` landmark, and visible keyboard focus. Run it before a pull request that changes screens. Playwright runs only tests inside the app, so copy the file to the app's `e2e/` folder first (setup: `datamize-testing`, "Browser tests"):
 
 ```bash
-npm install -D @axe-core/playwright @playwright/test
-npx playwright install --with-deps chromium
 BASE_URL=http://localhost:5173 ROUTES=/,/settings APP_NAME=MyApp \
-  npx playwright test skills/datamize-ui/scripts/a11y-audit.spec.ts
+  npx playwright test e2e/a11y-audit.spec.ts
 ```
 
 | Variable | Default | Meaning |

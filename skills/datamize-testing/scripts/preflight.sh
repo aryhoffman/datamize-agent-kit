@@ -12,11 +12,15 @@
 #   advisors    supabase db advisors --fail-on error, against the local stack
 #   db types    npm run gen:types, if the app has it: fails if the generated types were out of date
 #   build       npm run build (skipped if the app has none)
+#   ui audit    the kit's audit-ui.sh on the lines this branch adds (Tailwind apps with a src folder)
+#   browser     npm run test:e2e (Playwright), if the app has it
 #
 # Database steps use the app's own Supabase CLI (node_modules/.bin/supabase) when it has one, else the one on PATH,
 # so they talk to a local stack started with the same version.
 #
-# PREFLIGHT_SKIP_DB=1 skips the database steps (say so in the report when you use it).
+# PREFLIGHT_SKIP_DB=1 skips the database steps, PREFLIGHT_SKIP_E2E=1 the browser tests (say so in the report).
+# PREFLIGHT_BASE=<ref> is what the UI audit compares with (default: origin's default branch, else main).
+# PREFLIGHT_UI_DIR=<folder> is the folder the UI audit reads (default: src).
 
 set -uo pipefail
 [ -f package.json ] || { echo "preflight: run this from the app's root folder (no package.json here)"; exit 1; }
@@ -90,6 +94,21 @@ fi
 
 # Build
 if has_script build; then step build npm run build; else skip build "no build script"; fi
+
+# UI audit: only what this branch adds, so an older app's existing problems don't fail new work
+kit_skills="$(cd "$(dirname "$0")/../.." && pwd)"
+ui_dir="${PREFLIGHT_UI_DIR:-src}"
+if [ -d "$ui_dir" ] && grep -q '"tailwindcss"' package.json; then
+  base="${PREFLIGHT_BASE:-$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null)}"
+  step "ui audit" bash "$kit_skills/datamize-ui/scripts/audit-ui.sh" "$ui_dir" --since="${base:-main}"
+else
+  skip "ui audit" "no $ui_dir folder, or not a Tailwind app"
+fi
+
+# Browser tests
+if [ "${PREFLIGHT_SKIP_E2E:-0}" = 1 ]; then skip "browser tests" "PREFLIGHT_SKIP_E2E=1"
+elif has_script test:e2e; then step "browser tests" npm run test:e2e
+else skip "browser tests" "no test:e2e script: see datamize-testing, Browser tests"; fi
 
 echo; echo "==== preflight summary ===="
 for p in "${passed[@]:-}"; do [ -n "$p" ] && echo "PASS  $p"; done

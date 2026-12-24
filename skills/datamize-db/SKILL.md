@@ -33,7 +33,7 @@ Apply every rule below to all database work, every time, without asking. They ar
 9. One user action that writes more than one table is one RPC, never several client calls.
 10. An RPC is `security definer` with `set search_path = ''`. It calls `private.require_user()` first, then checks the caller may touch **this row**; otherwise `raise exception 'not allowed' using errcode = '42501'`. `revoke ... from public, anon` and `grant execute ... to authenticated, service_role` in the same migration.
 11. Error codes: `42501` not allowed, `22023` bad input, `P0001` business rule. Messages are short, safe to show a user, and never reveal other accounts' data.
-12. Lock what you check (`select ... for update`). A repeat call does no harm and makes no duplicate. Never silently overwrite a status someone else set.
+12. **Keep conflict handling light.** Our apps are mostly internal tools: when two people's work clashes (overlapping bookings, both editing one record), show a warning and let them decide. Don't add row locks, exclusion constraints, version columns or blocking triggers unless the spec asks for them. A repeat call still does no harm and makes no duplicate, and an RPC checks the current status before changing it.
 13. Every table with a `status` column gets a `private.log_status_change('<table>')` trigger, which records changes in `public.status_changes`.
 
 ## Migrations and tests (`seed-and-migrations.md`, `safe-migrations.md`, `db-testing.md`)

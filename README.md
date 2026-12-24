@@ -12,9 +12,24 @@ database, security and architecture rules consistent across projects.
 | `datamize-security` | Sign-in and permission checks, input validation, secrets, webhooks, safe errors |
 | `datamize-app-architecture` | Data layer, server vs browser, one action one call, screen states, logging |
 | `datamize-ui` | Layout, controls, buttons, forms, tables, states, tokens, wording, accessibility. Stack mappings in `references/stacks/` |
-| `datamize-testing` | Definition of done and `preflight.sh` (app checks, database tests, advisors, up-to-date database types) |
+| `datamize-testing` | Definition of done and `preflight.sh` (app checks, database tests, advisors, up-to-date database types, UI audit, browser tests) |
+| `datamize-ship` | Building a feature from requirements: spec, approval, build, browser testing, fix rounds |
 
-Each skill has a `SKILL.md` (the rules, applied without being asked) and a `references/` folder with the detail. Hooks: a guard that blocks or asks before dangerous Supabase commands, and a reminder to run the preflight.
+Each skill has a `SKILL.md` (the rules, applied without being asked) and a `references/` folder with the detail. Hooks: a guard that blocks or asks before dangerous Supabase commands, write limits for the agents below, and a reminder to run the preflight.
+
+## Building a feature
+
+Give Claude the requirements and ask it to use `datamize-ship`. The main session runs three agents from `agents/`:
+
+| Agent | Does | Writes |
+| --- | --- | --- |
+| `architect` | Turns requirements into a spec with numbered flows, and a readable schema | `SPEC.md`, `SCHEMA.md` |
+| `builder` | Builds the approved spec using the skills; fixes what QA reports | Code, migrations, tests |
+| `qa-tester` | Uses the app in a browser at desktop and phone size, and runs the preflight | `QA_REPORT.md` |
+
+You approve the spec before anything is built. If QA fails, the builder and QA run again, up to 3 times, before you hear about it. Afterwards Claude proposes rule changes for what went wrong, and you decide which to keep. The files go in the app's `docs/features/<feature>/`.
+
+The app needs Playwright, a filled-in "Running and testing the app" section in `AGENTS.md`, and a local database.
 
 ## Use the kit in an app
 
@@ -41,7 +56,11 @@ Also commit, if the app uses Supabase:
 - a `gen:types` script in `package.json`, if the app uses typed database access (`skills/datamize-db/references/seed-and-migrations.md`)
 - `.github/workflows/preflight.yml`, from `templates/ci-preflight.yml`
 
-and an `AGENTS.md` from `templates/AGENTS.md.template`.
+and:
+- an `AGENTS.md` from `templates/AGENTS.md.template`, and a `CLAUDE.md` containing the line `@AGENTS.md`, so Claude Code reads it
+- Playwright for the QA agent: run `claude mcp add --transport stdio playwright --scope project -- npx @playwright/mcp@latest` in the app's folder and commit `.mcp.json`
+- browser tests: `skills/datamize-testing/SKILL.md`, "Browser tests"
+
 
 ### 2. Once per person, per machine
 
@@ -49,7 +68,7 @@ and an `AGENTS.md` from `templates/AGENTS.md.template`.
 2. Open the app in Claude Code (VS Code or terminal) and **trust the folder** when asked. The marketplace is registered only in a trusted folder.
 3. Type `/plugins`, find **datamize-agent-kit** and **Install** it. Enabling it in the app's settings doesn't install it by itself.
 4. In `/plugins` → **Marketplaces** → **datamize**, turn on **auto-update**, so pushed changes arrive on their own. Without it, run `/plugin marketplace update datamize`.
-5. Start a new chat and ask "List the skills you have whose names contain datamize". You should see six, named `datamize-agent-kit:...`.
+5. Start a new chat and ask "List the skills you have whose names contain datamize". You should see seven, named `datamize-agent-kit:...`.
 
 ## Install as a kit developer
 
@@ -87,7 +106,7 @@ An app that doesn't commit the kit at all: add the same file, plus `"enabledPlug
 
 1. Open the app in Claude Code (VS Code or terminal), trust the folder, then `/plugins` → install **datamize-agent-kit** if it isn't installed yet.
 2. `/plugins` → **Marketplaces** → **datamize** should show your `<kit>` path, not GitHub.
-3. In a new chat, ask "List the skills you have whose names contain datamize". You should see six, named `datamize-agent-kit:...`.
+3. In a new chat, ask "List the skills you have whose names contain datamize". You should see seven, named `datamize-agent-kit:...`.
 
 Don't also add the kit as a user-level marketplace or copy its skills into `~/.claude/skills`: you'd get the skills twice, or a second `datamize` marketplace that clashes with the app's.
 
@@ -95,7 +114,7 @@ Don't also add the kit as a user-level marketplace or copy its skills into `~/.c
 
 1. Edit files in `<kit>`. They load at the next chat, or now with `/reload-plugins`. No reinstall and no version bump.
 2. Test it:
-   - Guard hook changes: `bash hooks/test-guard-supabase.sh` (every line must say `ok`).
+   - Hook changes: `bash hooks/test-guard-supabase.sh` and `bash hooks/test-guard-agent-writes.sh` (every line must say `ok`).
    - Preflight changes: run `bash <kit>/skills/datamize-testing/scripts/preflight.sh` from an app's root folder.
    - SQL in `skills/datamize-db/assets/`: copy it into an app's `supabase/` folder and run `supabase test db` against the local stack.
    - Skill wording: run the prompts in the skill's `tests/` folder, where it has one.

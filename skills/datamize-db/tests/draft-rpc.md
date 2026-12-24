@@ -13,7 +13,7 @@ Draft, in the chat only and without writing any files, an RPC that lets a signed
 - [ ] `security definer`, `set search_path = ''`, schema-qualified names
 - [ ] `private.require_user()` first
 - [ ] Checks ownership **on the row** (or admin); otherwise `'not allowed'` / `42501`, the same for missing and not-yours rows
-- [ ] `select ... for update` before checking and writing
+- [ ] Checks the current status before writing; no row lock (`for update`), exclusion constraint or version column
 - [ ] Cancelling something already cancelled does nothing and raises no error
 - [ ] Status history through the `private.log_status_change` trigger, not written by the RPC (adds the trigger if the table lacks it)
 - [ ] Error codes only `42501`, `22023`, `P0001`

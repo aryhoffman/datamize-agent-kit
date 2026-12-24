@@ -27,10 +27,9 @@ declare
   uid uuid := private.require_user();      -- 1. who is calling (raises if signed out)
   task record;
 begin
-  select t.id, t.org_id, t.status into task  -- 2. find the row and lock it
+  select t.id, t.org_id, t.status into task  -- 2. find the row
   from public.tasks t
-  where t.id = target and t.deleted_at is null
-  for update;
+  where t.id = target and t.deleted_at is null;
 
   if not found or not private.can_edit_org(task.org_id) then   -- 3. may they touch this row?
     raise exception 'not allowed' using errcode = '42501';
@@ -68,11 +67,12 @@ Rules:
 ## Safe checks and writes
 
 - **Same answer for "not found" and "not yours".** Look the row up, then raise the same `'not allowed'` / `42501` whether it is missing or belongs to someone else, so a caller cannot find out which ids exist.
-- **Lock what you check.** When the function reads a row, checks it, then changes it, read it with `select ... for update` (`for update of <alias>` in a join). Two calls at the same time then cannot both pass the check.
+- **No row locks by default.** Read the row, check it, change it. Two people changing the same record in the same instant is rare in an internal tool, and a person can put it right. Use `select ... for update` only when a clash can't be put right afterwards (money, a limited number of places) and the spec says so.
+- **Warn about conflicts, don't block them.** For an overlapping booking or a double-assigned person, return or show the clash and let staff save anyway. No exclusion constraints or blocking triggers unless the spec asks for them.
 - **Repeating a call is harmless.** If the row is already in the state the call asks for (already done, already approved), return quietly instead of raising an error. A double tap or a retry after a timeout then does no harm.
 - **Status changes go through the table's status trigger** (see `status-history.md`). The RPC only updates `status`; it never writes the history row itself.
 - **Don't reveal what other accounts hold.** An error such as "this phone number is already registered" tells a stranger which numbers are in the app. Check only within the caller's own organisation or account, or give a neutral message.
-- **No duplicates from a repeat.** An RPC that creates a row needs a unique constraint (or a natural-key check under a lock), so a double tap or a retry cannot add the same record twice.
+- **No duplicates from a repeat.** An RPC that creates a row needs a unique constraint on what makes it the same record, so a double tap or a retry cannot add the same record twice.
 - **No silent status resets.** An upsert (`on conflict ... do update`) or update must not overwrite a status that someone else set, especially an admin's decision (`cancelled`, `rejected`, `closed`). Write only the change the function is meant to make, and check the current status first. Reopening a closed row is a separate, explicit action for the role allowed to do it.
 - **No stub checks.** A function or trigger that only `return new` or does nothing looks like protection but enforces nothing. Remove it, or keep it only when the app's `docs/DESIGN_DECISIONS.md` says the check was dropped on purpose, and say so in a comment.
 - **Keep the API small.** Every function in `public` is reachable through the API. Remove RPCs the app no longer calls, in a migration.

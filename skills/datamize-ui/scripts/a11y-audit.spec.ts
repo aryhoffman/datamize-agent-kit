@@ -1,8 +1,8 @@
 /**
  * Datamize accessibility audit — Playwright + axe-core
  *
- * Run from the app root:
- *   npx playwright test scripts/a11y-audit.spec.ts
+ * Copy to e2e/a11y-audit.spec.ts in the app (Playwright runs only tests inside the app), then:
+ *   npx playwright test e2e/a11y-audit.spec.ts
  *
  * Requirements (devDependencies):
  *   @axe-core/playwright  @playwright/test

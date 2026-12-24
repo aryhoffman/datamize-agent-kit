@@ -1,0 +1,16 @@
+import { defineConfig } from "@playwright/test";
+
+// Copy to playwright.config.ts in the app. Set the address and the start command to the app's own.
+// The tests create and change records: run them against the local database only.
+const baseURL = process.env.BASE_URL ?? "http://localhost:<PORT>";
+
+export default defineConfig({
+  testDir: "./e2e",
+  outputDir: "./test-results",
+  use: { baseURL, screenshot: "only-on-failure", trace: "retain-on-failure" },
+  projects: [
+    { name: "desktop", use: { viewport: { width: 1280, height: 800 } } },
+    { name: "phone", use: { viewport: { width: 390, height: 844 }, hasTouch: true } },
+  ],
+  webServer: { command: "<npm run dev>", url: baseURL, reuseExistingServer: true, timeout: 120_000 },
+});

@@ -1,12 +1,12 @@
 {
-  "description": "Datamize kit: reminders, and a guard against Supabase commands that could wipe or change a remote database",
+  "description": "Datamize kit: a reminder, a guard against Supabase commands that could wipe or change a remote database, and write limits for the kit's agents",
   "hooks": {
     "SessionStart": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "echo \"Datamize kit: before you report a task as done, run the preflight (bash $CLAUDE_PLUGIN_ROOT/skills/datamize-testing/scripts/preflight.sh) from the app root; for UI changes in a Tailwind + JSX app also run bash $CLAUDE_PLUGIN_ROOT/skills/datamize-ui/scripts/audit-ui.sh src.\""
+            "command": "echo \"Datamize kit: before you report a task as done, run the preflight (bash $CLAUDE_PLUGIN_ROOT/skills/datamize-testing/scripts/preflight.sh) from the app root. To build a feature from requirements, use the datamize-ship skill.\""
           }
         ]
       }
@@ -18,6 +18,16 @@
           {
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-supabase.sh\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-agent-writes.sh\"",
             "timeout": 10
           }
         ]

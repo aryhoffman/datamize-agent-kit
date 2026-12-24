@@ -18,6 +18,9 @@
 # Database steps use the app's own Supabase CLI (node_modules/.bin/supabase) when it has one, else the one on PATH,
 # so they talk to a local stack started with the same version.
 #
+# PREFLIGHT_SUPABASE=<command or path> names the Supabase CLI to use instead, for an app whose stack is started with another one.
+# SUPABASE_STACK=<id> (the CLI's own setting) uses a stack started on another git branch: see `supabase status`.
+#
 # PREFLIGHT_SKIP_DB=1 skips the database steps, PREFLIGHT_SKIP_E2E=1 the browser tests (say so in the report).
 # PREFLIGHT_BASE=<ref> is what the UI audit compares with (default: origin's default branch, else main).
 # PREFLIGHT_UI_DIR=<folder> is the folder the UI audit reads (default: src).
@@ -70,7 +73,7 @@ done
 [ $ran_tests = 1 ] || skip "unit tests" "no test or test:unit script"
 
 # Database
-if [ -x node_modules/.bin/supabase ]; then SB=node_modules/.bin/supabase; else SB=supabase; fi
+if [ -n "${PREFLIGHT_SUPABASE:-}" ]; then SB=$PREFLIGHT_SUPABASE; elif [ -x node_modules/.bin/supabase ]; then SB=node_modules/.bin/supabase; else SB=supabase; fi
 if ls supabase/tests/*.sql >/dev/null 2>&1 || [ -d supabase/migrations ]; then
   if [ "${PREFLIGHT_SKIP_DB:-0}" = 1 ]; then
     skip "db tests" "PREFLIGHT_SKIP_DB=1"; skip "db advisors" "PREFLIGHT_SKIP_DB=1"; skip "db types" "PREFLIGHT_SKIP_DB=1"
@@ -81,6 +84,7 @@ if ls supabase/tests/*.sql >/dev/null 2>&1 || [ -d supabase/migrations ]; then
     echo; echo "preflight: using Supabase CLI $SB ($("$SB" --version 2>/dev/null | head -1))"
     if ! "$SB" status >/dev/null 2>&1; then
       echo "preflight: '$SB status' can't reach a local stack. Start it with '$SB start' (the same CLI), or set PREFLIGHT_SKIP_DB=1 and say so."
+      echo "preflight: if it runs on another git branch, set SUPABASE_STACK to its id. '$SB status' said:"; "$SB" status 2>&1 | tail -3 | cut -c1-600
       failed+=("db (local stack not reachable)")
     else
       if ls supabase/tests/*.sql >/dev/null 2>&1; then step "db tests" "$SB" test db; else skip "db tests" "no supabase/tests/*.sql"; fi

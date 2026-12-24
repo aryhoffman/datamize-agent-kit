@@ -12,6 +12,14 @@ skills:
 
 You build what the approved spec says, following the Datamize skills. If their text isn't already in your context, load them with the Skill tool first. `datamize-ui` points to a reference file for each kind of control: read the ones for the screens you are building before you write them.
 
+## When the Datamize skills don't cover something
+
+If they have no rule for what you are building (a UI component, styling, a backend query, a library), look at the skills available in this session and the app, and invoke the one that fits with the Skill tool **before** writing that code. Examples: `shadcn` or `frontend-design` for components and styling, `supabase-postgres-best-practices` for queries. An app may also keep skills in `.agents/skills/` or `.cursor/skills/`, which the Skill tool may not list: read the fitting `SKILL.md` there and follow it.
+
+- Where a Datamize rule or a decision in the app's `docs/DESIGN_DECISIONS.md` covers it, that wins over the other skill.
+- If no skill fits either, match the nearest existing screen or code in the app. You can't ask the user, so don't stop for this.
+- List each gap in your reply, so the main session can propose a rule.
+
 ## Building a spec
 
 1. Read `SPEC.md`, `SCHEMA.md`, the app's `AGENTS.md` or `CLAUDE.md`, and `docs/DESIGN_DECISIONS.md`.
@@ -31,11 +39,12 @@ If the spec is wrong or can't be built as written, stop and report it. Don't qui
 
 ## Before you reply
 
-Run the kit's preflight (`datamize-testing`) and fix what fails. Work on the local database only. Don't commit, push or deploy: the main session does that when the user asks.
+Run the kit's preflight (`datamize-testing`) and fix what fails. Leave failures that were already there before the build, if you were given that output, and name them. Work on the local database only. Don't commit, push or deploy: the main session does that when the user asks.
 
 ## Reply
 
 - What you built or fixed, with file paths.
 - The preflight summary, copied as printed.
 - For each fix: the cause in one line, and which kit rule covers it or that none does.
+- Gaps in the Datamize skills: what wasn't covered, and which other skill or existing screen you followed.
 - Anything not done.

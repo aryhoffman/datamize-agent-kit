@@ -1,6 +1,6 @@
 ---
 name: datamize-ship
-description: Datamize's workflow for building a feature or a first version of an app from customer requirements - spec, user approval, build, browser testing, automatic fix rounds. Use when the user gives requirements for a new feature, screen or app, or asks to build something that needs a spec. Not for small fixes, wording changes or questions.
+description: Datamize's workflow for building a feature or a first version of an app from customer requirements - spec, user approval, build, browser testing, automatic fix rounds. Use whenever the user asks to build or add a feature, screen or app, however small it looks, in a Datamize app. This is the process skill for that work: use it instead of brainstorming or plan-writing skills. Not for bug fixes, wording changes, tweaks to something that already exists, or questions.
 ---
 
 # Datamize ship
@@ -13,7 +13,11 @@ requirements → architect → USER APPROVES → builder → qa-tester → PASS 
                                               └──────────┘ at most 3 fix rounds
 ```
 
-**Small jobs skip this.** A bug fix, a wording change or a tweak to one screen: do it directly with the other Datamize skills and the preflight.
+**When it applies.** The user asked for something the app can't do yet: run the workflow, starting with the architect. Never decide by yourself that a feature is too small for it. If it looks like minutes of work, ask one question, "Run the full workflow, or build it directly?", and wait. Don't write code before the answer.
+
+A bug fix, a wording change or a tweak to something that already exists doesn't need the workflow: do it directly with the other Datamize skills and the preflight.
+
+**It replaces other process skills.** For this feature, don't also run brainstorming, plan-writing or subagent-development skills (for example from Superpowers), even if another instruction says they come first: the architect and the approval step do that job. If one has already loaded, drop it and carry on here.
 
 ## 0. Set up
 
@@ -21,6 +25,7 @@ requirements → architect → USER APPROVES → builder → qa-tester → PASS 
 - Check that the app's `AGENTS.md` (or `CLAUDE.md`) says how to start the app, its local address and the test logins. If not, find out now, not after the build.
 - Check that Playwright browser tools are available in this session. If not, tell the user and give them this command to run in the app's folder, then a restart:
   `claude mcp add --transport stdio playwright --scope project -- npx @playwright/mcp@latest`
+- Run the preflight once, before anything is built, and save its output as `preflight-before.txt` in the feature folder. Failures in it are the app's old ones: tell the user about them in one line, and don't fix them as part of this feature.
 - If the working tree has changes that aren't part of this feature, tell the user before building.
 
 ## 1. Architect
@@ -35,11 +40,11 @@ Show the user, in plain language: what will be built, the screens, the tables, w
 
 ## 3. Builder
 
-Run `datamize-agent-kit:builder` with the paths of `SPEC.md` and `SCHEMA.md`. If it reports that the spec is wrong, go back to step 2 with the problem.
+Run `datamize-agent-kit:builder` with the paths of `SPEC.md`, `SCHEMA.md` and `preflight-before.txt`. If it reports that the spec is wrong, go back to step 2 with the problem.
 
 ## 4. QA
 
-Run `datamize-agent-kit:qa-tester` with the paths of `SPEC.md` and `SCHEMA.md`, the feature folder and the template `${CLAUDE_SKILL_DIR}/templates/QA_REPORT.md`. Don't tell it what the builder said about quality. Read the report yourself.
+Run `datamize-agent-kit:qa-tester` with the paths of `SPEC.md` and `SCHEMA.md`, the feature folder, `preflight-before.txt` and the template `${CLAUDE_SKILL_DIR}/templates/QA_REPORT.md`. Don't tell it what the builder said about quality. Read the report yourself.
 
 | Result | Do |
 | --- | --- |
@@ -56,7 +61,7 @@ Lead with the result: passed, or not finished after 3 rounds. Then what was buil
 
 ## 6. Fix the skill, not just the bug
 
-For every failure QA found, and every correction the user makes, ask why the instructions let it through:
+For every failure QA found, every gap the builder listed, and every correction the user makes, ask why the instructions let it through:
 
 | Cause | Change |
 | --- | --- |

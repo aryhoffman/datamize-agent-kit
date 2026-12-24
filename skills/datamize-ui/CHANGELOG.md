@@ -6,6 +6,7 @@ Changes to the datamize-ui skill.
 - `controls/select.md`: settings (rows per page, sort, match, "Color by") apply as soon as you pick, with no Apply button. Filters keep Apply.
 - `scripts/audit-ui.sh`: `--since=<ref>` checks only the lines a branch adds. Preflight runs it that way.
 - `scripts/a11y-audit.spec.ts`: the docs now say to copy it into the app; it can't run from the kit's folder.
+- `scripts/a11y-audit.spec.ts`: accepts a skip link to any target, not only `#main` or `#content`.
 - Docs no longer mention a `PreCommit` hook: Claude Code has no such event, so it never ran and was removed earlier.
 - `overlays.md`, `stacks/tailwind-shadcn.md`: only the dialog body scrolls, and the scrollbar never covers content.
 

@@ -20,6 +20,7 @@ Preflight runs the app's `test:e2e` script. To set an app up once:
 2. Copy the kit's `templates/playwright.config.ts.template` to `playwright.config.ts` and fill in the address and start command.
 3. Copy `datamize-ui`'s `scripts/a11y-audit.spec.ts` to `e2e/a11y-audit.spec.ts`. It has to be in the app: Playwright doesn't run a test file from the kit's folder.
 4. Add `"test:e2e": "playwright test"` to `package.json`, with `BASE_URL`, `APP_NAME` and `ROUTES` set for the accessibility test.
+   In an existing app whose older screens fail the accessibility test, give it its own script (`test:a11y`, with its own Playwright project) and leave it out of `test:e2e` until they are fixed. Otherwise old problems fail every new piece of work.
 5. Add `test-results/` and `playwright-report/` to `.gitignore`.
 
 Keep browser tests few: the main flow of each feature. They run against the local database only.

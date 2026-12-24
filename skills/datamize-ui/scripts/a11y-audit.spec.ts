@@ -37,6 +37,9 @@ const VIEWPORTS = [
   { name: "phone", width: 390, height: 844 },
 ] as const;
 
+// Every route is independent, so run them side by side.
+test.describe.configure({ mode: "parallel" });
+
 // ── Tests ──────────────────────────────────────────────────
 
 for (const route of ROUTES) {
@@ -73,13 +76,13 @@ for (const route of ROUTES) {
 
       // ── Skip link ──
       // Rule: accessibility.md — "First focusable element is a Skip to content link."
-      const skipLink = page.locator('a[href="#main"], a[href="#content"]').first();
-      await expect(skipLink, "Missing skip-to-content link").toBeAttached();
+      const skipLink = page.locator('a[href^="#"]').filter({ hasText: /skip/i }).first();
+      await expect.soft(skipLink, "Missing skip-to-content link").toBeAttached({ timeout: 1000 });
 
       // ── Page title includes app name ──
       if (APP_NAME) {
         const title = await page.title();
-        expect(
+        expect.soft(
           title.toLowerCase(),
           `Page title "${title}" should include app name "${APP_NAME}"`
         ).toContain(APP_NAME.toLowerCase());
@@ -88,16 +91,16 @@ for (const route of ROUTES) {
       // ── Single h1 ──
       // Rule: accessibility.md — "One h1 per page."
       const h1Count = await page.locator("h1").count();
-      expect(h1Count, `Expected exactly 1 <h1>, found ${h1Count}`).toBe(1);
+      expect.soft(h1Count, `Expected exactly 1 <h1>, found ${h1Count}`).toBe(1);
 
       // ── html[lang] ──
       // Rule: accessibility.md — "<html lang> is set."
       const lang = await page.locator("html").getAttribute("lang");
-      expect(lang, "Missing <html lang>").toBeTruthy();
+      expect.soft(lang, "Missing <html lang>").toBeTruthy();
 
       // ── Main landmark ──
       const main = page.locator("main");
-      await expect(main, "Missing <main> landmark").toBeAttached();
+      await expect.soft(main, "Missing <main> landmark").toBeAttached({ timeout: 1000 });
     });
   }
 }

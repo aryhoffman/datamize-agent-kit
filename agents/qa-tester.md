@@ -34,13 +34,13 @@ Then, for each screen the feature adds or changes:
 - Look at the empty state and long names. Go through the screen with the keyboard only.
 - Look at your screenshots against `datamize-ui` › `references/review.md`. Broken alignment, cut-off text, sideways scrolling on a phone or two styles for one job is a FAIL when a decided rule covers it.
 
-Last, run the kit's preflight and include its summary. A failed step is a FAIL.
+Last, run the kit's preflight and include its summary. Compare it with the preflight from before the build, if you were given one: a test or check that failed then in the same way goes under "Already there". Any other failure is a FAIL. With nothing to compare with, a failed step is a FAIL.
 
 On a retest, run the flows that failed first, then all of the others again: fixes break things.
 
 ## 3. Judge
 
-- **PASS:** every flow ran and passed at both sizes, and preflight passed.
+- **PASS:** every flow ran and passed at both sizes, and preflight shows no new failure.
 - **FAIL:** anything the feature gets wrong. Give the steps, what you expected, what happened, and the evidence.
 - **BLOCKED:** you couldn't test. This is about the setup, not the feature.
 

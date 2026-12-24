@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo \"Datamize kit: before you report a task as done, run the preflight (bash $CLAUDE_PLUGIN_ROOT/skills/datamize-testing/scripts/preflight.sh) from the app root. To build a feature from requirements, use the datamize-ship skill.\""
+            "command": "echo \"Datamize kit: before you report a task as done, run the preflight (bash $CLAUDE_PLUGIN_ROOT/skills/datamize-testing/scripts/preflight.sh) from the app root. When the user asks to build or add a feature, however small, the first skill to use is datamize-ship; it replaces brainstorming and plan-writing skills for that work.\""
           }
         ]
       }

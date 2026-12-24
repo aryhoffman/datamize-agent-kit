@@ -1,6 +1,6 @@
 # Choosing from a list (select, multi-select, picker)
 
-Status: decided 2026-12-11.
+Status: decided 2026-12-11. One dropdown style for everything, search box included (2026-12-24).
 List rows use tick marks, not checkboxes (see §2, List).
 
 ## 1. Which control
@@ -13,17 +13,13 @@ Go down this list; the first match decides.
 
 1. Runs a command (rename, remove, sign out) → **Action menu** (`DropdownMenu`). Never use it to pick values.
 2. Chips, tiles or radio cards today → **keep as they are** (section 4).
-3. A table or view setting that applies at once (rows per page, how filters combine, "Color sessions by") → **Simple select** (section 2a).
-4. A filter, any number of items → **List picker** (section 2). One pick or several: keep what the code does today.
-5. A form field with several picks → **List picker**, multi (section 2).
-6. A form field with one pick from a fixed list of up to 4 → **Simple select** (section 2a).
-7. Any other one-pick form field (5 or more items, or a list that can grow) → **List picker**, single (section 2).
-8. Add an existing item to a list, taking effect at once (assign a coordinator) → **Add-to-list picker** (section 3a).
-9. Pick an existing item or create a new one, taking effect at once (tags) → **Searchable picker** (section 3).
+3. Add an existing item to a list, taking effect at once (assign a coordinator) → **Add-to-list picker** (section 3a).
+4. Pick an existing item or create a new one, taking effect at once (tags) → **Searchable picker** (section 3).
+5. **Every other dropdown** → **List picker** (section 2): filters, view settings (rows per page, sort, "Color by") and form fields, however few the options, Yes/No included. All dropdowns look the same: a search box with the options under it. There is no second dropdown style.
 
-New screens follow the same list. For 2–4 options on a new screen:
+For 2–4 options on a new screen:
 - Public pages (sign-up forms): chips (section 4).
-- Staff screens: tiles or radio cards with a caption under each option when the choice needs explaining; otherwise a simple select.
+- Staff screens: tiles or radio cards with a caption under each option when the choice needs explaining; otherwise a list picker.
 
 Never use a native `<select>`, or a `DropdownMenu` with checkbox items, to choose values.
 
@@ -47,7 +43,7 @@ One component for single and multi-select. Everything below applies to both unle
 3. **Scope toggle** (optional): a segmented control under the search when the list has a natural split, e.g. "Individuals / All Types".
 4. **Selected chips** (multi only): under the search, each with a remove button that has `aria-label="Remove <label>"`. Labels over 20 characters are cut with "...".
 5. **List**: scroll area showing about 7 rows before it scrolls.
-   - Row (one pick and several picks alike): the same as the simple select. A check mark on the left of each picked row, in a fixed left gutter, and the picked row's label in semibold. The accent background marks only the row under the pointer or keyboard (hover, see `../states.md`), never "picked". When the list opens, the keyboard position starts on the first picked row; then the label (truncated), an optional muted note, and an optional count right-aligned in tabular numbers. No checkboxes and no radio circles: every list looks the same. Several picks show as several ticked rows, plus the chips and the "n of N selected" status. Several-pick lists set `aria-multiselectable="true"` so screen readers still say several can be picked.
+   - Row (one pick and several picks alike): a check mark on the left of each picked row, in a fixed left gutter, and the picked row's label in semibold. The accent background marks only the row under the pointer or keyboard (hover, see `../states.md`), never "picked". When the list opens, the keyboard position starts on the first picked row; then the label (truncated), an optional muted note, and an optional count right-aligned in tabular numbers. No checkboxes and no radio circles: every list looks the same. Several picks show as several ticked rows, plus the chips and the "n of N selected" status. Several-pick lists set `aria-multiselectable="true"` so screen readers still say several can be picked.
    - A row may carry a short muted note after the label ("· busy then"). The note informs; it never disables the row.
    - Order: with no search text, keep the order the list is given (a lookup table's `sort_order`, or the app's own order). With search text, matches that start with it come first, then matches that contain it; each group keeps the given order. Callers pass lists already sorted (A–Z when there is no meaningful order).
    - Search finds nothing: `No results`.
@@ -55,12 +51,13 @@ One component for single and multi-select. Everything below applies to both unle
 6. **Footer**:
    - Left: `Clear all` (only when something is picked and the field may be empty), then a status line: `3 of 50 selected`, or for server-limited lists `Top 200 of 47035 — search to narrow`.
    - The `n of N selected` count shows only when several can be picked; one-pick lists never show it (the server-limit line can still show).
-   - Right: **Apply** button.
+   - Right: **Apply** button, on filters only. Settings and forms have none.
    - Form mode, one pick: no count and no Apply (a count of 1 says nothing). Form mode, several picks: no Apply; the status line stays, and `Clear all` only where empty is allowed.
 
 ### Behaviour
 - Multi: picking rows changes a draft. **Apply** commits and closes. `Clear all` commits at once. Closing without Apply discards the draft.
-- Single: picking a row changes a draft (it gets the check mark). **Apply** commits and closes, the same as multi.
+- Single filter: picking a row changes a draft (it gets the check mark). **Apply** commits and closes, the same as multi.
+- **Settings have no Apply button.** Picking a row applies at once and closes the panel (see Settings below).
 - **In forms there is no Apply button.** Picking sets the field's value, and the form's Save commits it. Single closes on pick; multi stays open until Escape or a click outside.
 - **A field that saves on its own** (no form Save button): picking saves at once, after any confirm step the field needs (e.g. "Close this account?"). No Apply.
 - **Empty form field:** the trigger shows a muted placeholder (e.g. `Not set (Inquiry)`). The list has no "Not set" or "None" row.
@@ -72,37 +69,24 @@ One component for single and multi-select. Everything below applies to both unle
 - Position: opens below the trigger when there is room, otherwise above it (standard collision flip). Never off-screen, and the page never scrolls to make room.
 - Large lists: load the first 200 from the server and search on the server; say so in the footer.
 
-### On/off filters
-A filter that is only on or off ("Unassigned only") is a pill in the same style as the list picker's trigger, with no chevron and no panel.
-- Off: muted text. On: primary tint with a ring. It has `aria-pressed`.
-- It counts as a filter: when on, it shows as a chip in the active-filter row, and `Clear` turns it off.
+### Yes/No filters
+A filter such as "Needs a volunteer" is a list picker with two options, `Yes` and `No`, one pick. There is no on/off pill.
+- Nothing picked: everything shows. `Yes`: only the rows the label describes. `No`: only the rest.
+- The pill and the active-filter chip read `Label: Yes` or `Label: No`.
+
+### Settings
+A view setting (rows per page, sort, how filters combine, "Color by") is the same list picker, one pick, with these differences:
+- Picking a row applies at once, closes the panel and returns focus to the pill. There is no Apply: it is one choice that is easy to change back. Escape or a click outside closes with no change.
+- It always has a value, so there is no `Clear all`.
+- Sort: picking the current column again flips the direction. The pill shows it with an arrow (`Sort: Name ↑`), and its `aria-label` says "ascending" or "descending".
+- The pill reads `Label: value` and stays muted at rest, tinted only while open.
+- Settings never appear in the active-filter chip row, and `Clear` never resets them.
 
 ### After applying (filters)
 Every filter toolbar (tables, calendars, search pages) shows the active filters as removable chips under the toolbar, plus one `Clear` for all.
 - A search box in the toolbar counts as a filter: its text shows as a chip too ("Search: Cohen"), and `Clear` clears it.
 - `Clear` is the only clear-everything control. Don't add a separate "Clear search and filters" link.
 - A result count ("1–25 of 180") is not a filter and stays as it is.
-
-## 2a. Simple select (one pick)
-
-Built on the component library's select, e.g. "All actions / Additions / Removals". The list looks the same everywhere; the trigger follows the place (box in forms, pill in toolbars). Only theme colours and fonts differ between apps.
-
-Look:
-- Trigger depends on where it sits, like the list picker's:
-  - In a form: a box, full width of its slot, 36px tall (44px on touch, see §5), rounded corners, input border, the picked value on the left and a faded chevron on the right. Focus: primary ring.
-  - In a toolbar: the same pill as the filter pills (icon, `Label: value`, chevron, e.g. "Color by: Room"), so a toolbar has one look. Only the list that opens is the simple select's.
-  - Outside forms, a simple select is always a pill (toolbars, table footers such as "Rows per page: 50").
-  - A setting always has a value, so its pill stays muted at rest and is tinted only while open. Settings never appear in the active-filter chip row, and `Clear` never resets them.
-  - Keep the label short so `Label: value` fits ("Match: All filters", not "How filters combine: Match all filters").
-- List: opens below the trigger on the popover surface, at least as wide as the trigger.
-- Rows: the label with a check mark on the left of the picked row, picked label in semibold. The accent background marks only the row under the pointer or keyboard; when the list opens, the keyboard position starts on the picked row, so it shows highlighted at first.
-
-Behaviour:
-- Picking a row applies at once (setting) or sets the field's value (form), and closes the list. No search, no Apply.
-
-When: settings that apply at once (rows per page, how filters combine, "Color sessions by"), and form fields with one pick from a fixed list of up to 4. Everything else uses the list picker.
-
-Use the component library's select styled as above; don't use a native `<select>` or a home-made single-select component.
 
 ## 3. Searchable picker (pick or create)
 
@@ -131,12 +115,11 @@ For one or several picks from a short list.
 
 - Hover, pressed, focus and disabled: follow `../states.md`.
 
-- Heights on desktop: every select and dropdown trigger (filter pill, simple select box in toolbars and forms, form picker box) and the panel buttons are 36px; list rows are 32px. On touch screens all of them are 44px. Decide by pointer type (the `pointer: coarse` media query), not screen width. The same sizes apply on public pages and staff screens; the page type never changes a size.
+- Heights on desktop: every dropdown trigger (filter pill, setting pill, form picker box) and the panel buttons are 36px; list rows are 32px. On touch screens all of them are 44px. Decide by pointer type (the `pointer: coarse` media query), not screen width. The same sizes apply on public pages and staff screens; the page type never changes a size.
 - Every control has a visible label or an `aria-label`. Icon-only buttons have an `aria-label`.
 - Keyboard (WAI-ARIA listbox and select patterns):
   - Trigger: Enter, Space or Arrow Down opens.
   - List picker: focus starts in the search box; Arrow Down moves into the list and Arrow Up from the first row returns to the search box; Arrow Up/Down move through the rows, Home/End jump to the ends; Space or Enter on a row picks or unpicks it; Enter in the search box does nothing; typing a letter while on a row moves focus to the search box and types it there; Tab reaches `Clear all` and `Apply`; Escape closes and discards the draft.
-  - Simple select: Arrow Up/Down move; Enter or Space picks and closes; typing a letter jumps to the first matching item; Escape closes without change.
 - Colours from theme tokens only. Brand changes the tokens, not this behaviour.
 - Measure row and trigger heights in the browser; don't trust the code alone.
 
@@ -150,4 +133,4 @@ For one or several picks from a short list.
 | Clear in panel | `Clear all` |
 | Clear active filters | `Clear` |
 | Status | `<n> of <total> selected` / `Top <n> of <total> — search to narrow` |
-| Commit | `Apply` |
+| Commit (filters only) | `Apply` |

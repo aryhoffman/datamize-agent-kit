@@ -9,7 +9,7 @@ if a: d["agent_type"]=a
 print(json.dumps(d))' "$2" "$3" "$4" "${6:-x}" | bash "$H" 2>&1)
   got=$( [ -z "$out" ] && echo runs || printf '%s' "$out" | python3 -c 'import json,sys;print(json.load(sys.stdin)["hookSpecificOutput"]["permissionDecision"])' 2>&1)
   if [ "$got" = "$5" ]; then echo "ok   $1"; else echo "FAIL $1: got $got, expected $5"; fail=1; fi; }
-A=datamize-agent-kit:architect; Q=datamize-agent-kit:qa-tester; B=datamize-agent-kit:builder
+A=datamize-agent-kit:architect; Q=datamize-agent-kit:qa-tester; B=datamize-agent-kit:builder; S=datamize-agent-kit:security-reviewer
 run "main session, code" "" file_path /app/src/a.ts runs
 run "builder, code" $B file_path /app/src/a.ts runs
 run "another plugin's architect, code" other:architect file_path /app/src/a.ts runs
@@ -23,6 +23,9 @@ run "architect, out of docs with .." $A file_path /app/docs/../AGENTS.md deny
 run "architect, notebook" $A notebook_path /app/docs/a.ipynb deny
 run "qa, report" $Q file_path /app/docs/features/x/QA_REPORT.md runs
 run "qa, spec" $Q file_path /app/docs/features/x/SPEC.md deny
+run "security, report" $S file_path /app/docs/fixes/x/SECURITY_REPORT.md runs
+run "security, qa report" $S file_path /app/docs/fixes/x/QA_REPORT.md deny
+run "security, migration" $S file_path /app/supabase/migrations/a.sql deny
 run "qa, code" $Q file_path /app/src/a.ts deny
 run "architect, code, content names a docs path" $A file_path /app/src/a.ts deny '"file_path":"/app/docs/x.md"'
 run "main session, content names the architect" "" file_path /app/src/a.ts runs '{"agent_type":"datamize-agent-kit:architect"}'

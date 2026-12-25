@@ -20,9 +20,10 @@ Status: decided (2026-12-21). Use this when the user asks "review this screen", 
 | Wording and formats | `content.md` |
 | Accessibility | `accessibility.md` |
 
-5. **Measure, don't guess**: contrast of every text/background pair that looks pale, tap-target sizes, gaps between sections and rows, and whether any text wraps or is cut that should not be.
-6. **Look at the whole screen as a user**: what is the one thing to do here, and is it clear in 3 seconds? Is the main action obvious (one `cta` at most)? Is anything there that the user doesn't need? Is the same thing shown in two different ways?
-7. **Report**.
+5. **Compare it with its neighbours.** Open the two screens nearest to it in kind (another list page, another detail page) and look at the screenshots side by side: cards or bare sections, section labels, content width, row layout, where buttons sit, spacing. The same kind of content must look the same on each. A difference with no recorded reason in `docs/DESIGN_DECISIONS.md` is a finding, even when each screen looks fine alone. Say which screen follows the rules.
+6. **Measure, don't guess**: contrast of every text/background pair that looks pale, tap-target sizes, gaps between sections and rows, and whether any text wraps or is cut that should not be.
+7. **Look at the whole screen as a user**: what is the one thing to do here, and is it clear in 3 seconds? Is the main action obvious (one `cta` at most)? Is anything there that the user doesn't need? Is the same thing shown in two different ways?
+8. **Report**.
 
 ## Report format
 
@@ -51,7 +52,8 @@ Measured and fine
 ## Common findings to look for
 
 - Two styles for the same job (section labels, row layouts, badges, empty text).
-- A section bare on the page where others are cards.
+- A section bare on the page where others are cards (`lists.md`: every section is a card).
+- Buttons far from the record they act on, or in a different place from other lists.
 - Too many weights or sizes; one-off pixel values.
 - Time or name wrapping or cut when it identifies the row.
 - Layout shift when data loads; no skeleton; blank area while loading.

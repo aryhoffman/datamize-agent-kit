@@ -13,21 +13,24 @@ database, security and architecture rules consistent across projects.
 | `datamize-app-architecture` | Data layer, server vs browser, one action one call, screen states, logging |
 | `datamize-ui` | Layout, controls, buttons, forms, tables, states, tokens, wording, accessibility. Stack mappings in `references/stacks/` |
 | `datamize-testing` | Definition of done and `preflight.sh` (app checks, database tests, advisors, up-to-date database types, UI audit, browser tests) |
-| `datamize-ship` | Building a feature from requirements: spec, approval, build, browser testing, fix rounds |
+| `datamize-ship` | Building a feature (spec, approval, build) or fixing a bug (reproduce, fix), then browser testing, security review and fix rounds |
 
 Each skill has a `SKILL.md` (the rules, applied without being asked) and a `references/` folder with the detail. Hooks: a guard that blocks or asks before dangerous Supabase commands, write limits for the agents below, and a reminder to run the preflight.
 
-## Building a feature
+## Building a feature or fixing a bug
 
-Give Claude the requirements and ask it to use `datamize-ship`. The main session runs three agents from `agents/`:
+Give Claude the requirements, or say what is wrong, and ask it to use `datamize-ship`. The main session runs the agents in `agents/`:
 
 | Agent | Does | Writes |
 | --- | --- | --- |
 | `architect` | Turns requirements into a spec with numbered flows, and a readable schema | `SPEC.md`, `SCHEMA.md` |
-| `builder` | Builds the approved spec using the skills; fixes what QA reports | Code, migrations, tests |
+| `builder` | Builds the approved spec using the skills; fixes bugs and what the reports list | Code, migrations, tests |
 | `qa-tester` | Uses the app in a browser at desktop and phone size, and runs the preflight | `QA_REPORT.md` |
+| `security-reviewer` | Checks who can see or change what, on the local database. Runs only when a change touches data access, sign-in or server code | `SECURITY_REPORT.md` |
 
-You approve the spec before anything is built. If QA fails, the builder and QA run again, up to 3 times, before you hear about it. Afterwards Claude proposes rule changes for what went wrong, and you decide which to keep. The files go in the app's `docs/features/<feature>/`.
+You approve the spec before a feature is built. A bug skips the architect: Claude reproduces it, writes `FIX.md`, and asks you only if the right behaviour isn't clear. If a check fails, the builder and the checks run again, up to 3 times, before you hear about it. The files go in the app's `docs/features/<name>/` or `docs/fixes/<name>/`.
+
+Afterwards Claude proposes rule changes for what went wrong, in `LESSONS.md` in the same folder, and you decide which to keep. The kit's record of them is `docs/lessons.md`. At the end the agents delete their own temporary files. They keep what you or the app's owner still need, such as `SPEC.md`, `SCHEMA.md` or a report with an open problem, and tell you which and why.
 
 The app needs Playwright, a filled-in "Running and testing the app" section in `AGENTS.md`, and a local database.
 
@@ -118,9 +121,10 @@ Don't also add the kit as a user-level marketplace or copy its skills into `~/.c
    - Preflight changes: run `bash <kit>/skills/datamize-testing/scripts/preflight.sh` from an app's root folder.
    - SQL in `skills/datamize-db/assets/`: copy it into an app's `supabase/` folder and run `supabase test db` against the local stack.
    - Skill wording: run the prompts in the skill's `tests/` folder, where it has one.
+   - Any skill, agent or hook: run the kit's tests, about a minute and a half. The command is in `evals/README.md`.
    - If you have the Claude Code CLI: `claude plugin validate <kit>`.
 3. Keep the kit universal: no app names, people's names or one framework in skills, hooks or templates. App-specific notes go in `docs/app-notes.md`.
-4. Add a line to the changed skill's `CHANGELOG.md`.
+4. Add a line to the changed skill's `CHANGELOG.md`. If the change comes from something an agent got wrong, add a row to `docs/lessons.md` too.
 5. Commit and push. Everyone else gets the change the next time their `datamize` marketplace updates (on its own with auto-update, or with `/plugin marketplace update datamize`).
 
 ### Go back to the GitHub copy

@@ -26,9 +26,9 @@ The app's own helpers in the `private` schema, used by policies and RPCs:
 - Build: `<npm run build>`
 - Before reporting work as done: run the kit's `preflight.sh` from this folder and report its summary.
 
-## New features
+## New features and bugs
 
-Build features from requirements with the `datamize-ship` skill: spec, the user's approval, build, browser testing. Small fixes don't need it.
+Use the `datamize-ship` skill for both. A feature gets a spec, the user's approval, build and testing. A bug is reproduced first, then fixed and tested. Wording or styling changed on purpose doesn't need it.
 
 ## Running and testing the app
 

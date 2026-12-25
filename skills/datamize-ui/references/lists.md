@@ -18,6 +18,8 @@ Every list row has the same three parts:
 - Do not put the time in its own column; it makes narrow screens wrap.
 - Times never wrap (no line break inside a time), and write ranges as `6:00–6:45 PM`.
 - The whole row is the link when it opens something; no separate "View" link.
+- **One button** in a row goes at the right, where the badge goes. **Two or more** go under the row's text, starting at the same left edge, 12px below it and 8px apart, on desktop and phone alike. Never leave a wide gap between a record and the buttons that act on it. Then the row's title is the link, not the whole row.
+- Every row in a list has the same buttons in the same order: main action (`default`), others (`outline`), then the destructive one.
 - Never cut off the text that identifies the row. The title and the secondary line wrap to a second line; only the time and the badge stay on one line. Cut with `…` only after two lines. In a narrow column, widen the column before cutting text.
 
 ## Dates
@@ -28,6 +30,7 @@ Every list row has the same three parts:
 
 - Links underline on hover and keyboard focus (see `states.md`). A link inside running text may stay underlined.
 - Badges: neutral for information, amber for "needs attention". Text on a badge keeps 4.5:1 against its own tint.
+- A badge grows with its text, never a fixed height. One too long to sit at the right takes its own line.
 
 ## Side columns
 

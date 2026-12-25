@@ -24,3 +24,7 @@ Preflight runs the app's `test:e2e` script. To set an app up once:
 5. Add `test-results/` and `playwright-report/` to `.gitignore`.
 
 Keep browser tests few: the main flow of each feature. They run against the local database only.
+
+## Test data
+
+Delete only test records you created, by id. Never by time, name or status: other people's records and other runs' records match those too. Note each id when you create it. If you can't tell whether a record is yours, leave it and say so.

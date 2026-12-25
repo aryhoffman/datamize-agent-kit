@@ -7,6 +7,7 @@ Status: decided (2026-12-21) (2026-12-17). Wording for dropdowns is decided in `
 - Plain, calm, direct, in the user's words. Short sentences. No jargon, no exclamation marks, no jokes in errors, no "Oops", no "Please" before every instruction.
 - Say what the user can do, not what the system did. "Add the first event" not "No events found".
 - Same thing, same word, everywhere: pick one name for each concept (customer, order, event) and use it in navigation, titles, buttons, messages and emails. Keep the list of terms in the app's `CLAUDE.md` or glossary.
+- Show a saved name exactly as it is. Don't add words such as "family" to it, on a screen or in an automatic title.
 
 ## Capitalisation and punctuation
 

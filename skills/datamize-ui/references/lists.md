@@ -9,6 +9,10 @@ Status: decided 2026-12-14. For lists of things that are not a data table (those
 - A card holds a section label (see `tokens.md`) and its rows. Cards are 32px apart.
 - A "see all" link goes at the bottom of the card: `Go to <place> · <n> more`.
 
+## Page header
+
+- A search input sits right-aligned in the page heading row, not inside a card. Filters go below it.
+
 ## Row
 
 Every list row has the same three parts:

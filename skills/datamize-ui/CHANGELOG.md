@@ -9,6 +9,8 @@ Changes to the datamize-ui skill.
 - Accessibility: third-party widget markup is yours — run axe, check keyboard.
 - Accessibility: a page with no visible title gets a screen-reader-only h1.
 - Builder: reinforced "every section is a card" — search and reuse the existing card constant before building.
+- Lists: search input right-aligned in the page heading row, not inside a card; filters below.
+- Review step 5: check search input placement in the comparison list.
 
 ## 2026-12-24
 

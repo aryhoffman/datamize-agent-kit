@@ -25,3 +25,8 @@ What the agents got wrong, and what changed in the kit because of it. One row pe
 | 2026-12-24 | A small fix took 10 minutes | Misameach, "family family" fix | `qa-tester` › Then: a shorter list for fixes. **Not solved:** the rerun took 13.5 minutes | None | approved |
 | 2026-12-24 | Asked in plain words for a small feature, Claude decided it was too small and built it without a spec | Throwaway test app | `datamize-ship` › "Which route": never decide that alone; the SessionStart message names the skill | `evals/route-feature` | approved |
 | 2026-12-24 | Failures the app already had could be blamed on new work | Misameach, setup | `datamize-ship` › step 0 saves the preflight from before the build; QA compares with it | None | approved |
+| 2026-12-25 | Muted text was 4.32:1 on tinted surfaces — agents picked the wrong token | Lesson 2, accessibility | `datamize-ui/references/tokens.md` › muted text rule extended with tinted-surface guidance | None | approved |
+| 2026-12-25 | Calendar library shipped nested buttons, wrong roles, any-key activation | Lesson 2, accessibility | `datamize-ui/references/accessibility.md` › keyboard section: third-party widget rule | None | approved |
+| 2026-12-25 | Calendar page had no h1 — rule didn't cover missing visible titles | Lesson 2, accessibility | `datamize-ui/references/accessibility.md` › structure: screen-reader-only h1 for titleless pages | None | approved |
+| 2026-12-25 | a11y scan listed as a known failure, hiding new regressions | Lesson 2, accessibility | App-only: AGENTS.md updated (scan passes, keep it passing) | None | approved |
+| 2026-12-25 | Builder didn't load repo's UI skills | Lesson 2, accessibility | One-off slip, AGENTS.md already covers it | None | rejected |

@@ -5,6 +5,9 @@ Changes to the datamize-ui skill.
 - Lists: a card has a visible border matching the rest of the app; use the existing constant.
 - Review step 5: compare with all screens that use the same section kind, not just two.
 - Lists: a badge grows with its text, never a fixed height.
+- Tokens: on a tinted surface, use that surface's `-foreground` token for muted text.
+- Accessibility: third-party widget markup is yours — run axe, check keyboard.
+- Accessibility: a page with no visible title gets a screen-reader-only h1.
 
 ## 2026-12-24
 

@@ -4,7 +4,7 @@ Status: decided (2026-12-21) (2026-12-17). Target: WCAG 2.2 AA. Component-level 
 
 ## Structure
 
-- One `h1` per page; headings go down one level at a time (`h1` → `h2` → `h3`); pick the level for structure, the look from `tokens.md`.
+- One `h1` per page; a page with no visible title gets a screen-reader-only one. Headings go down one level at a time (`h1` → `h2` → `h3`); pick the level for structure, the look from `tokens.md`.
 - Landmarks: `header`, `nav` (labelled when there is more than one), `main` (one per page, `id` for the skip link), `footer`.
 - First focusable element is a "Skip to content" link.
 - Page `<title>` is "Page name – App name" and changes with every route. On route change, move focus to the page's `h1` (or announce the new page), so keyboard and screen reader users know the page changed.
@@ -18,6 +18,7 @@ Status: decided (2026-12-21) (2026-12-17). Target: WCAG 2.2 AA. Component-level 
 - Focus is always visible (`states.md`) and is never hidden behind a sticky bar or an overlay (WCAG 2.4.11): sticky headers keep `scroll-padding-top` equal to their height.
 - No keyboard traps; overlays trap focus on purpose and release it on close (`overlays.md`).
 - Any action available by drag is also available by click or keys (move up/down buttons, a picker).
+- A third-party widget's markup is yours: run axe on each of its views and popups, and check that Tab and Escape don't activate its items.
 
 ## Targets and touch
 

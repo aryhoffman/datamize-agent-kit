@@ -13,7 +13,7 @@ Status: decided 2026-12-14. Sizes are in px at the default 16px root. If an app 
 | Caption | Badges, hints, counts | 12 / 16px | regular |
 
 - Three weights: regular (body), medium (controls: buttons, field labels, tabs), semibold (titles, row primary lines, section labels). Bold is for the page title and nothing else.
-- Muted text never gets lighter than the app's `muted-foreground` token (it must stay at 4.5:1 on its background).
+- Muted text never gets lighter than the app's `muted-foreground` token (it must stay at 4.5:1 on its background). On a tinted surface (`secondary`, `sidebar-accent`, hover, selected) use that surface's `-foreground` token instead.
 - Times and numbers that line up use tabular (fixed-width) figures.
 
 ## Section label

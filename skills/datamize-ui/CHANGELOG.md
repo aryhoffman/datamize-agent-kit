@@ -2,6 +2,8 @@ Changes to the datamize-ui skill.
 
 ## 2026-12-25
 
+- Lists: a card has a visible border matching the rest of the app; use the existing constant.
+- Review step 5: compare with all screens that use the same section kind, not just two.
 - Lists: a badge grows with its text, never a fixed height.
 
 ## 2026-12-24

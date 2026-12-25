@@ -5,6 +5,7 @@ Status: decided 2026-12-14. For lists of things that are not a data table (those
 ## Sections
 
 - Every section is a card. No section sits bare on the page.
+- A card has rounded corners and a visible border that matches the other cards in the app. When a shared card constant or class exists, use it; don't write a new one.
 - A card holds a section label (see `tokens.md`) and its rows. Cards are 32px apart.
 - A "see all" link goes at the bottom of the card: `Go to <place> · <n> more`.
 

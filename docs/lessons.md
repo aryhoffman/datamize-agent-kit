@@ -8,6 +8,7 @@ What the agents got wrong, and what changed in the kit because of it. One row pe
 
 | Date | What went wrong | Found in | Change | Guarded by | Status |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-25 | Agents matched Today's card but missed that Team's card had a different border — only compared with two screens | Misameach, Waiting page fix (user review) | `lists.md`: card must have visible border matching the app; `review.md` step 5: check all screens with the same section kind; `builder.md`: search for existing card constant | None | approved |
 | 2026-12-25 | `docs/DESIGN_DECISIONS.md` still described /approvals as a board with columns | Misameach, Waiting page fix | App `docs/DESIGN_DECISIONS.md`: updated to match the new layout | None | approved (app only) |
 | 2026-12-25 | Database checks can't run from a git worktree | Misameach, Waiting page fix | App `AGENTS.md`: added a note about worktree database limitation | None | approved (app only) |
 | 2026-12-25 | A long badge spilled out of its fixed-height pill | Misameach, Waiting page fix | `datamize-ui` › `lists.md`, Links and badges: badge grows with text, never fixed height | `e2e/waiting.spec.ts` in the app | approved |

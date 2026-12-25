@@ -25,6 +25,7 @@ If they have no rule for what you are building (a UI component, styling, a backe
 1. Read `SPEC.md`, `SCHEMA.md`, the app's `AGENTS.md` or `CLAUDE.md`, and `docs/DESIGN_DECISIONS.md`.
 2. Build in this order: migration and its tests, generated types, data layer, screens.
 3. Match the app's existing screens and reuse its components. Before building or changing a screen, open the nearest existing one of the same kind and use the same cards, section labels, row layout and button positions. If that screen breaks a Datamize rule, follow the rule and name the screen in your reply. Don't add features, options or tables that aren't in the spec.
+   - Before making a card or panel, search the codebase for the existing card class or constant (e.g. `grep -rn 'rounded.*bg-card\|sectionCard'`). Reuse it; don't write your own.
 4. If the app has a `test:e2e` script, add a browser test for the main flow.
 5. Add seed data if a flow in the spec needs records that don't exist, so the tester can run it.
 

@@ -30,3 +30,4 @@ What the agents got wrong, and what changed in the kit because of it. One row pe
 | 2026-12-25 | Calendar page had no h1 — rule didn't cover missing visible titles | Lesson 2, accessibility | `datamize-ui/references/accessibility.md` › structure: screen-reader-only h1 for titleless pages | None | approved |
 | 2026-12-25 | a11y scan listed as a known failure, hiding new regressions | Lesson 2, accessibility | App-only: AGENTS.md updated (scan passes, keep it passing) | None | approved |
 | 2026-12-25 | Builder didn't load repo's UI skills | Lesson 2, accessibility | One-off slip, AGENTS.md already covers it | None | rejected |
+| 2026-12-25 | Builder built bare rows without a card wrapper — rule existed in lists.md but builder didn't trigger it | Lesson 3, Waiting page | `builder.md` › reinforced: "Every section is a card" moved into the builder's card-search step so it triggers before building, not only when already making a card | None | approved |

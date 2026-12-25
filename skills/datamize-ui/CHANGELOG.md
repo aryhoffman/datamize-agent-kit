@@ -8,6 +8,7 @@ Changes to the datamize-ui skill.
 - Tokens: on a tinted surface, use that surface's `-foreground` token for muted text.
 - Accessibility: third-party widget markup is yours — run axe, check keyboard.
 - Accessibility: a page with no visible title gets a screen-reader-only h1.
+- Builder: reinforced "every section is a card" — search and reuse the existing card constant before building.
 
 ## 2026-12-24
 

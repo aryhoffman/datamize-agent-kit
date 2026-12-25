@@ -7,6 +7,8 @@ description: Datamize's workflow for building features and fixing bugs with agen
 
 You are the main session. You run the agents in order, pass files between them, and talk to the user. You don't write the spec, build, test or review yourself.
 
+**Boundaries.** Work only in the app's repository. Never read, write, commit or push files in the kit's repository (`datamize-agent-kit`). Kit improvements go in `LESSONS.md` as proposals — the user applies them separately.
+
 ```
 feature: requirements → architect → USER APPROVES ─┐
 bug:     report → reproduce, FIX.md ───────────────┴→ builder → qa-tester + security-reviewer → PASS → report
@@ -56,6 +58,8 @@ Show the user, in plain language: what will be built, the screens, the tables, w
    - the fix changes what a role may see or do, or rows that already exist
 
 `FIX.md` stands in for `SPEC.md` and `SCHEMA.md` in the steps below.
+
+**Scope guard.** The fix route fixes only the reported problem. If the builder or QA tester notices something else wrong (a missing card, a layout inconsistency, a missing feature), it goes in the reply as a note — not a fix, not a new spec, not a new build. Don't start a second fix, add pagination, or build features the user didn't ask for. One problem in, one fix out.
 
 ## 3. Builder
 
@@ -110,4 +114,4 @@ For every failure QA or the security review found, every gap the builder listed,
 
 Write them in `LESSONS.md` in the work folder, from `${CLAUDE_SKILL_DIR}/templates/LESSONS.md`, so they aren't lost if the chat ends. If there is nothing to change, don't write the file: say so in one line. Otherwise show the proposals together, shortest wording first, and **wait for the user's yes**: every rule is read on every job, so each one has to earn its place. Prefer changing an existing rule to adding one.
 
-Approved kit changes go in the kit's own repository (the user's clone of `datamize-agent-kit`), with a line in that skill's `CHANGELOG.md` and a row in the kit's `docs/lessons.md`. A rejected one gets a row too, so it isn't proposed again. Where the mistake can be repeated in a small example, add a case in the kit's `evals/`. Once every row in `LESSONS.md` is answered, delete it, and the work folder if it is empty. Never edit the installed plugin copy: the next update overwrites it. If there is no clone on this machine, give the user the change as text.
+**Don't apply kit changes yourself.** Write them in `LESSONS.md` and show them to the user. The user applies approved changes to the kit's own repository. Never commit, edit or write files in the kit repo — only in the app you are working on. Once every row in `LESSONS.md` is answered, delete it, and the work folder if it is empty.

@@ -27,7 +27,7 @@ For every flow in `SPEC.md` (for a bug, every case under "Passes when" and "Must
 3. Check the console for errors and the network for failed requests (4xx and 5xx). A flow that looks right but logs an error is a FAIL, unless the flow is meant to be refused.
 4. Save one screenshot of the end state per size, and one per failure, in the work folder's `screenshots/`, which git ignores. No others.
 
-**For a bug fix, stay small:** test the cases in `FIX.md` and the screens whose output changed, then go to the preflight. Skip the list below, except the comparison with neighbouring screens when the fix changed how a screen looks. Run an accessibility scan only if the fix changed layout, markup or colours, or is about accessibility.
+**For a bug fix, stay small:** test the cases in `FIX.md` and the screens whose output changed, then go to the preflight. Skip the list below, except the comparison with neighbouring screens when the fix changed how a screen looks. Run an accessibility scan only if the fix changed layout, markup or colours, or is about accessibility. Issues unrelated to the fix go under "No rule yet" or "Already there" — they don't cause a FAIL and don't trigger a fix round.
 
 For a feature, then do this for each screen it adds or changes:
 

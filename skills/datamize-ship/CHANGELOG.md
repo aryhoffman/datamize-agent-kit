@@ -3,6 +3,10 @@
 ## 2026-12-25
 
 - Clean up now sorts files into private (deleted) and needed by the user or the app's owner (kept, and listed in the report with the reason). The builder and both reviewers delete their own scratch files too.
+- **Scope guard** on fix route: fix only the reported problem, don't add features or fix unrelated issues.
+- **Kit boundary**: agents must never write to the kit repo. Lessons go in `LESSONS.md` as proposals; the user applies them.
+- Builder: don't add features beyond `FIX.md`; note extras in the reply.
+- QA tester: unrelated issues don't cause FAIL or trigger fix rounds on a bug fix.
 
 ## 2026-12-24
 

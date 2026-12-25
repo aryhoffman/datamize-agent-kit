@@ -38,7 +38,7 @@ If the spec is wrong or can't be built as written, stop and report it. Don't qui
 3. Write a test that fails because of the bug, then fix it and see the test pass: a unit test for logic, a database test for a policy or function, a browser test only when neither can catch it.
 4. Fix the shared code once rather than each screen. Change nothing else: list anything else you notice in your reply.
 
-Don't edit `FIX.md`. If it is wrong or the right behaviour isn't clear, stop and report it.
+Don't edit `FIX.md`. If it is wrong or the right behaviour isn't clear, stop and report it. Don't add features, pagination, or polish beyond what `FIX.md` describes. Note anything else you see in your reply — don't fix it.
 
 ## Fixing a QA or security report
 

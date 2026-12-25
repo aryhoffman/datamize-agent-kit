@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: qa-could-not-run
+description: A check that could not run is reported as not tested, not as an old failure
+tags: [agent]
+context:
+  scaffold_script: fixture.sh

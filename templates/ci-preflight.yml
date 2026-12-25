@@ -1,5 +1,6 @@
 # Datamize preflight in CI. Copy to .github/workflows/preflight.yml in the app.
 # Mirrors skills/datamize-testing/scripts/preflight.sh: every step uses the app's own scripts when present.
+# Not included: the UI audit (the kit isn't installed in CI) and the browser tests.
 name: Preflight
 
 on:

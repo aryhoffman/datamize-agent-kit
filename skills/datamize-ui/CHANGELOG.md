@@ -1,9 +1,22 @@
 Changes to the datamize-ui skill.
 
+## 2026-12-25
+
+- Lists: a card has a visible border matching the rest of the app; use the existing constant.
+- Review step 5: compare with all screens that use the same section kind, not just two.
+- Lists: a badge grows with its text, never a fixed height.
+
 ## 2026-12-24
 
+- `lists.md` › Row: where a row's buttons go. One at the right; two or more under the text.
+- `review.md`: compare a screen with the two nearest to it in kind.
+- `content.md` › Voice: show a saved name exactly as it is, with no word added.
 - `controls/select.md`: one dropdown style everywhere (the list picker with search). The simple select and the on/off filter pill are removed; Yes/No filters and view settings use the list picker.
 - `controls/select.md`: settings (rows per page, sort, match, "Color by") apply as soon as you pick, with no Apply button. Filters keep Apply.
+- `scripts/audit-ui.sh`: `--since=<ref>` checks only the lines a branch adds. Preflight runs it that way.
+- `scripts/a11y-audit.spec.ts`: the docs now say to copy it into the app; it can't run from the kit's folder.
+- `scripts/a11y-audit.spec.ts`: accepts a skip link to any target, not only `#main` or `#content`.
+- Docs no longer mention a `PreCommit` hook: Claude Code has no such event, so it never ran and was removed earlier.
 - `overlays.md`, `stacks/tailwind-shadcn.md`: only the dialog body scrolls, and the scrollbar never covers content.
 
 ## 2026-12-23
@@ -20,7 +33,6 @@ Initial release.
 
 - `scripts/audit-ui.sh`: static checks for hardcoded colours, arbitrary px values, raw form elements and missing labels.
 - `scripts/a11y-audit.spec.ts`: Playwright and axe-core WCAG 2.2 AA scan at 1280px and 390px.
-- `PreCommit` hook runs the UI audit before every commit.
 
 ### References
 

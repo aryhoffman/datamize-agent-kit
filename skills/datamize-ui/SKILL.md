@@ -55,32 +55,17 @@ Read the whole file before writing code, and follow its checklist ("Which contro
 
 | Script | What it does | When to run |
 | --- | --- | --- |
-| `scripts/audit-ui.sh src` | **Tailwind + JSX apps only.** Static grep checks: hardcoded colours, arbitrary px values, `dark:` classes when dark mode is off, `<div onClick>`, positive `tabIndex`, `user-scalable=no`, raw HTML form elements, placeholder-as-label, icon buttons without `aria-label`, inline style attributes, console.log/debugger, z-index outside token scale, multiple h1 per file. Exits non-zero on failure. | After finishing UI work, before committing. Other stacks: do the same checks by reading the code. |
-| `scripts/a11y-audit.spec.ts` | Any web app. Playwright + axe-core: WCAG 2.2 AA axe scan at 1280px and 390px, checks skip link, single `h1`, `<html lang>`, `<main>` landmark, and keyboard focus visibility. | Before a PR that changes screens. Requires `@axe-core/playwright` and `@playwright/test` as devDependencies. Run with `npx playwright test scripts/a11y-audit.spec.ts`. Set env vars: `BASE_URL` (default `http://localhost:5173`), `APP_NAME`, `ROUTES` (comma-separated, default `/`). |
+| `scripts/audit-ui.sh src --since=<base branch>` | **Tailwind + JSX apps only.** Static grep checks: hardcoded colours, arbitrary px values, `dark:` classes when dark mode is off, `<div onClick>`, positive `tabIndex`, `user-scalable=no`, raw HTML form elements, placeholder-as-label, icon buttons without `aria-label`, inline style attributes, console.log/debugger, z-index outside token scale, multiple h1 per file. Exits non-zero on failure. With `--since`, only the lines this branch adds are checked; without it, the whole app. | After finishing UI work, before committing (preflight runs it too). Other stacks: do the same checks by reading the code. |
+| `scripts/a11y-audit.spec.ts` | Any web app. Playwright + axe-core: WCAG 2.2 AA axe scan at 1280px and 390px, checks skip link, single `h1`, `<html lang>`, `<main>` landmark, and keyboard focus visibility. | Before a PR that changes screens. Copied into the app; run with `npx playwright test e2e/a11y-audit.spec.ts`. Set env vars: `BASE_URL` (default `http://localhost:5173`), `APP_NAME`, `ROUTES` (comma-separated, default `/`). |
 
 ### Environment variables for `audit-ui.sh`
 
-- `DATAMIZE_DARK_MODE=1` — skip the `dark:` class check for apps that have a dark theme.
+- `DATAMIZE_DARK_MODE=1` — skip the `dark:` class check for apps that have a dark theme. Set it once for the app, under `env` in its `.claude/settings.json`, so preflight sees it.
 - `DATAMIZE_STRICT_COMPONENTS=1` — promote the raw HTML element warning to a failure.
 
 ### Setup for `a11y-audit.spec.ts` (per app)
 
-```bash
-npm install -D @axe-core/playwright @playwright/test
-npx playwright install --with-deps chromium
-```
-
-Add to `package.json`:
-
-```json
-{
-  "scripts": {
-    "test:a11y": "BASE_URL=http://localhost:5173 ROUTES=/,/settings APP_NAME=MyApp playwright test skills/datamize-ui/scripts/a11y-audit.spec.ts"
-  }
-}
-```
-
-Adjust `ROUTES` to list every distinct layout in the app.
+Copy it to the app's `e2e/` folder: Playwright runs only tests inside the app. The steps are in `datamize-testing`, "Browser tests". Set `ROUTES` to every distinct layout in the app.
 
 ## When a rule doesn't cover your case
 
@@ -101,5 +86,5 @@ Match the nearest existing screen in the same app and say in your reply that the
 - Every screen that shows data handles loading, empty, error and content (`feedback.md`).
 - Use the app's component library (its button, dialog, select…), never raw elements or `div`s for controls.
 - Check every changed screen at 1280px and 390px, with the keyboard only; report what was and wasn't checked (`review.md`).
-- In a Tailwind + JSX app, run `scripts/audit-ui.sh src` after finishing UI work and fix every failure before committing.
-- Before a PR that changes screens, run the accessibility audit: `npx playwright test scripts/a11y-audit.spec.ts`. Zero serious or critical axe findings.
+- In a Tailwind + JSX app, run `scripts/audit-ui.sh src --since=<base branch>` after finishing UI work and fix every failure before committing. Leave problems in older code alone unless asked.
+- Before a PR that changes screens, run the accessibility audit: `npx playwright test e2e/a11y-audit.spec.ts`. Zero serious or critical axe findings.

@@ -1,6 +1,6 @@
 # <APP_NAME>: instructions for AI coding agents
 
-This app follows the Datamize agent kit (`datamize-agent-kit`): `datamize-db`, `datamize-supabase`, `datamize-security`, `datamize-app-architecture`, `datamize-ui`, `datamize-testing`. The kit's rules apply unless this file or `docs/DESIGN_DECISIONS.md` records an exception.
+This app follows the Datamize agent kit (`datamize-agent-kit`): `datamize-db`, `datamize-supabase`, `datamize-security`, `datamize-app-architecture`, `datamize-ui`, `datamize-testing`, `datamize-ship`. The kit's rules apply unless this file or `docs/DESIGN_DECISIONS.md` records an exception.
 
 ## Stack
 
@@ -25,6 +25,24 @@ The app's own helpers in the `private` schema, used by policies and RPCs:
 - Database types: `<npm run gen:types>` after every migration; commit the result.
 - Build: `<npm run build>`
 - Before reporting work as done: run the kit's `preflight.sh` from this folder and report its summary.
+
+## New features and bugs
+
+Use the `datamize-ship` skill for both. A feature gets a spec, the user's approval, build and testing. A bug is reproduced first, then fixed and tested. Wording or styling changed on purpose doesn't need it.
+
+## Running and testing the app
+
+The QA agent uses this section. Local values only: never production addresses, real people's logins or secret keys.
+
+- Start the database: `<supabase start>`
+- Start the app: `<npm run dev>`, at `<http://localhost:PORT>`
+- Env file with the database address: `<.env.local>`; it must point at the local database when testing.
+- Reset the data: `<supabase db reset>`
+- Browser tests: `<npm run test:e2e>`
+
+| Role | Test login | How to sign in |
+| --- | --- | --- |
+| <admin> | <test phone or email from the seed data> | <e.g. the code set in supabase/config> |
 
 ## Exceptions to the kit
 

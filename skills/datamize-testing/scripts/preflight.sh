@@ -12,11 +12,18 @@
 #   advisors    supabase db advisors --fail-on error, against the local stack
 #   db types    npm run gen:types, if the app has it: fails if the generated types were out of date
 #   build       npm run build (skipped if the app has none)
+#   ui audit    the kit's audit-ui.sh on the lines this branch adds (Tailwind apps with a src folder)
+#   browser     npm run test:e2e (Playwright), if the app has it
 #
 # Database steps use the app's own Supabase CLI (node_modules/.bin/supabase) when it has one, else the one on PATH,
 # so they talk to a local stack started with the same version.
 #
-# PREFLIGHT_SKIP_DB=1 skips the database steps (say so in the report when you use it).
+# PREFLIGHT_SUPABASE=<command or path> names the Supabase CLI to use instead, for an app whose stack is started with another one.
+# SUPABASE_STACK=<id> (the CLI's own setting) uses a stack started on another git branch: see `supabase status`.
+#
+# PREFLIGHT_SKIP_DB=1 skips the database steps, PREFLIGHT_SKIP_E2E=1 the browser tests (say so in the report).
+# PREFLIGHT_BASE=<ref> is what the UI audit compares with (default: origin's default branch, else main).
+# PREFLIGHT_UI_DIR=<folder> is the folder the UI audit reads (default: src).
 
 set -uo pipefail
 [ -f package.json ] || { echo "preflight: run this from the app's root folder (no package.json here)"; exit 1; }
@@ -66,7 +73,7 @@ done
 [ $ran_tests = 1 ] || skip "unit tests" "no test or test:unit script"
 
 # Database
-if [ -x node_modules/.bin/supabase ]; then SB=node_modules/.bin/supabase; else SB=supabase; fi
+if [ -n "${PREFLIGHT_SUPABASE:-}" ]; then SB=$PREFLIGHT_SUPABASE; elif [ -x node_modules/.bin/supabase ]; then SB=node_modules/.bin/supabase; else SB=supabase; fi
 if ls supabase/tests/*.sql >/dev/null 2>&1 || [ -d supabase/migrations ]; then
   if [ "${PREFLIGHT_SKIP_DB:-0}" = 1 ]; then
     skip "db tests" "PREFLIGHT_SKIP_DB=1"; skip "db advisors" "PREFLIGHT_SKIP_DB=1"; skip "db types" "PREFLIGHT_SKIP_DB=1"
@@ -77,6 +84,7 @@ if ls supabase/tests/*.sql >/dev/null 2>&1 || [ -d supabase/migrations ]; then
     echo; echo "preflight: using Supabase CLI $SB ($("$SB" --version 2>/dev/null | head -1))"
     if ! "$SB" status >/dev/null 2>&1; then
       echo "preflight: '$SB status' can't reach a local stack. Start it with '$SB start' (the same CLI), or set PREFLIGHT_SKIP_DB=1 and say so."
+      echo "preflight: if it runs on another git branch, set SUPABASE_STACK to its id. '$SB status' said:"; "$SB" status 2>&1 | tail -3 | cut -c1-600
       failed+=("db (local stack not reachable)")
     else
       if ls supabase/tests/*.sql >/dev/null 2>&1; then step "db tests" "$SB" test db; else skip "db tests" "no supabase/tests/*.sql"; fi
@@ -90,6 +98,21 @@ fi
 
 # Build
 if has_script build; then step build npm run build; else skip build "no build script"; fi
+
+# UI audit: only what this branch adds, so an older app's existing problems don't fail new work
+kit_skills="$(cd "$(dirname "$0")/../.." && pwd)"
+ui_dir="${PREFLIGHT_UI_DIR:-src}"
+if [ -d "$ui_dir" ] && grep -q '"tailwindcss"' package.json; then
+  base="${PREFLIGHT_BASE:-$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null)}"
+  step "ui audit" bash "$kit_skills/datamize-ui/scripts/audit-ui.sh" "$ui_dir" --since="${base:-main}"
+else
+  skip "ui audit" "no $ui_dir folder, or not a Tailwind app"
+fi
+
+# Browser tests
+if [ "${PREFLIGHT_SKIP_E2E:-0}" = 1 ]; then skip "browser tests" "PREFLIGHT_SKIP_E2E=1"
+elif has_script test:e2e; then step "browser tests" npm run test:e2e
+else skip "browser tests" "no test:e2e script: see datamize-testing, Browser tests"; fi
 
 echo; echo "==== preflight summary ===="
 for p in "${passed[@]:-}"; do [ -n "$p" ] && echo "PASS  $p"; done

@@ -29,6 +29,7 @@ Every list row has the same three parts:
 - **Mobile squeeze:** when a row has text and buttons or badges sharing the same line, the text must not be squeezed or broken mid-word by the sibling elements. At narrow widths, buttons wrap below the text rather than compressing it.
 - **Hover on list rows:** every list row that opens something has a hover state matching `states.md` (lighter brand tint, `accent` at 60%), the same as data-table rows. A list page must not feel dead compared to a table page.
 - **Search on long lists:** a list page with more than roughly 10 rows gets a search input, right-aligned in the page heading row (same as data tables). Without it, users scroll the full list to find a name.
+- **Pagination sits outside the card**, below it, consistent with data tables. Never inside the card with the rows.
 
 ## Dates
 

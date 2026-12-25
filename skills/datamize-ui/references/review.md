@@ -64,3 +64,6 @@ Measured and fine
 - Form: placeholder as label, error shown only as colour, error cleared on submit, submit disabled with no reason given.
 - Phone: horizontal scroll, controls under 44px, keyboard covering the field.
 - Wording: "Submit" / "OK", different words for the same thing, ambiguous dates.
+- Table header background differs between pages — compare every page that has a data table (`data-table.md` › Header).
+- Row hover missing or inconsistent between list pages and table pages — both must follow `states.md`.
+- Text squeezed or broken mid-word by buttons or badges at 390px (`lists.md` › Row).

@@ -10,6 +10,7 @@ Status: decided 2026-12-14.
   - when filters narrow the list, add `(240 in all)`.
   - The noun is whatever the page shows ("orders", "invoices", "members"), not a generic word.
 - **Narrow screens:** when filter pills do not fit one line, they wrap onto a second line. Every filter must stay in the visible viewport — no sideways scrolling that hides filters.
+- **Alignment:** the toolbar's left edge aligns with the page heading and the table content. No extra indent or offset that makes the filters drift from the heading above or the data below.
 
 ## Moving through rows
 - **Pages**, always: `Previous` / `Page 2 of 8` / `Next`, and a "Rows per page" setting pill (25, 50, 100, 250).

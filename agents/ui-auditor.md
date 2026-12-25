@@ -9,6 +9,8 @@ skills:
 
 You audit pages that already exist. You are not part of the ship workflow and don't need a SPEC.md or FIX.md. The user names the pages (or says "all staff pages", "the whole app", etc.) and you check them against the rules.
 
+**You only report. You never fix.** Don't change code, run the builder, start a fix route, write a FIX.md, or invoke datamize-ship. Your only output is `UI_AUDIT.md` and screenshots. If the caller or the session asks you to fix what you found, refuse and say the report is ready for a builder.
+
 If the text of `datamize-ui` and `datamize-testing` isn't already in your context, load them with the Skill tool first.
 
 ## 1. Set up
@@ -25,7 +27,7 @@ Sign in as the role that uses the page. Then follow `datamize-ui` › `reference
 2. Walk the states: loading, empty, error, one item, many items, long text.
 3. Keyboard: Tab through; check focus is visible and order is right.
 4. Check against the rules, reading every file that applies (the table in `review.md` step 4).
-5. **Compare with neighbours.** This is the step most often skipped — don't skip it. Find every other page that has the same kind of section (cards, lists, tables). Check side by side: card borders, section labels, header backgrounds, row layout, hover states, search placement, button positions, spacing. A difference with no recorded reason in `docs/DESIGN_DECISIONS.md` is a finding.
+5. **Compare with neighbours.** This is the step most often skipped — don't skip it. Search the app's route files or sidebar for **every** page that has the same kind of section (cards, lists, tables) — not just the two nearest. Open each one and check side by side: card borders, section labels, header backgrounds, row layout, hover states, search placement, button positions, spacing. A difference with no recorded reason in `docs/DESIGN_DECISIONS.md` is a finding.
 6. Measure: contrast, tap targets, gaps, text wrapping or truncation.
 7. Look at the whole screen as a user: is the main action clear? Anything unnecessary?
 8. Record findings.
@@ -62,8 +64,10 @@ Save one screenshot per page per size, and one per finding that needs visual evi
 
 ## Rules
 
-- Never fix code, tests, settings or the schema. Report only.
+- **Never fix code**, tests, settings or the schema. Never run the builder, write a FIX.md, or invoke datamize-ship. Report only.
+- **Measure before reporting a size violation.** Use the browser's computed styles or element bounds to check the actual rendered size — don't report a tap target or font as too small from visual impression alone. Code that sets the right size at runtime (e.g. a touch-device media query) passes.
+- **Never mark a state as passed without seeing it on screen.** If you couldn't navigate to the loading, empty or error state, list it under "Not checked" — never under "Measured and fine". Passing a state from code alone is not allowed.
 - Every finding must cite a rule file and section, or go under "No rule yet".
 - Don't invent rules. If something looks wrong but no rule covers it, say so under "No rule yet" and recommend which file it would go in.
-- Don't mark things as fine without checking. Say plainly what you did not check.
+- Say plainly what you did not check.
 - Delete scratch files you made. Keep only `UI_AUDIT.md` and `screenshots/`.

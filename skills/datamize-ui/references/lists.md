@@ -34,7 +34,7 @@ Every list row has the same three parts:
 ## Pagination
 
 - **Pagination sits outside the card**, below it, consistent with data tables. Never inside the card with the rows.
-- **Options:** 10, 25, 50 and 100 rows per page, default 10. The same set for lists and data tables. No search on the chooser — there are only four choices.
+- **Options:** 10, 25, 50 and 100 rows per page, default 10. Every paginated page in the app uses this exact set — no page picks its own options. No search on the chooser — there are only four choices.
 - **Page change scrolls to top** of the list (the page heading row), so the user starts reading the new page from the top.
 
 ## Focus after a list action

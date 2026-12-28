@@ -10,7 +10,7 @@ Status: decided 2026-12-14. Sizes are in px at the default 16px root. If an app 
 | Section label | Heading of a card or group | 12 / 16px, uppercase, slightly wider letter spacing | semibold, `muted-foreground` |
 | Row primary | Name or title in a list row, body text | 16 / 24px | semibold (body text: regular) |
 | Row secondary | Detail line under a title | 14 / 20px | regular, `muted-foreground` |
-| Caption | Badges, hints, counts | 12 / 16px | regular |
+| Caption | Badges, hints, counts | 12 / 16px | semibold (badges), regular (hints, counts) |
 
 - Three weights: regular (body), medium (controls: buttons, field labels, tabs), semibold (titles, row primary lines, section labels). Bold is for the page title and nothing else.
 - Muted text never gets lighter than the app's `muted-foreground` token (it must stay at 4.5:1 on its background). On a tinted surface (`secondary`, `sidebar-accent`, hover, selected) use that surface's `-foreground` token instead.

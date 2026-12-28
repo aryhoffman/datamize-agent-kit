@@ -51,6 +51,7 @@ Two kinds, different text and different jobs.
 - A toast may have one action, used for undo ("Undo"), which should last the 4 seconds. Prefer undo to a confirm dialog for reversible deletes.
 - Toasts live in a polite live region (`role="status"`); error toasts use `role="alert"`.
 - A toast never holds the only copy of important information (a reference number, a failure the user must fix). That goes on the page.
+- **Undo failures need a toast.** When an undo action (from a toast or elsewhere) fails, show a destructive toast with the reason. A silent failure after "Undo" leaves the user thinking the action was reversed when it was not.
 
 ## Alerts and banners
 

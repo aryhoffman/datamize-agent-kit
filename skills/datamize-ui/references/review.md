@@ -72,3 +72,5 @@ Measured and fine
 - Mixed-type list (families and volunteers, shifts and meetings) where some rows lack a type label in the secondary line (`lists.md` › Row type label).
 - List pagination options don't match the standard set, or a chooser has a search box over fewer than 5 choices (`lists.md` › Pagination).
 - Inconsistent wording for the same role or concept across the same page or between pages (`content.md` › Voice).
+- Sidebar badge count not updated after a mutation on the current page — stays stale until route change (`navigation.md` › Badges and counts).
+- Undo action fails silently with no error toast (`feedback.md` › Toasts).

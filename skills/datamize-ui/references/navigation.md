@@ -22,6 +22,7 @@ Status: decided (2026-12-21). Supplements `layout.md` (which defines the app she
 - Counts are live: fetch on mount and on route change, or subscribe. Never show a stale count.
 - When the sidebar is collapsed to icons only, show the count as a small dot or mini-badge on the icon.
 - Zero means no badge — do not show "0".
+- **After a mutation on the current page** (approve, delete, create), update the count in the sidebar immediately — do not wait for a route change or a full refetch. A count that stays at "5" after the user just approved one of the five feels broken.
 
 ## Breadcrumbs
 

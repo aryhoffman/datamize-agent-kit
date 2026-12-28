@@ -1,5 +1,9 @@
 # datamize-ship changelog
 
+## 2026-12-28
+
+- A feature build is tracked in the work folder (`features.json`, `progress.md`), one part at a time, and can be picked up in a new chat. Only the main session marks a part as passed, after QA and any security review; the write guard stops the agents from editing those files. Commits happen only if the user agreed, after a pass, on a branch.
+
 ## 2026-12-25
 
 - Clean up now sorts files into private (deleted) and needed by the user or the app's owner (kept, and listed in the report with the reason). The builder and both reviewers delete their own scratch files too.

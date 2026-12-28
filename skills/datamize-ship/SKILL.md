@@ -28,7 +28,7 @@ bug:     report → reproduce, FIX.md ──────────────
 
 ## 0. Set up
 
-- Pick a short name. All files go in the app's `docs/features/<name>/`, or `docs/fixes/<name>/` for a fix. This is "the work folder" below. If the folder exists, ask whether this continues that work.
+- Pick a short name. All files go in the app's `docs/features/<name>/`, or `docs/fixes/<name>/` for a fix. This is "the work folder" below. If the folder exists, ask whether this continues that work. If it has a `features.json`, read it and `progress.md`: the spec is already approved, so continue with the first feature that hasn't passed.
 - Note the current commit (`git rev-parse HEAD`). The security reviewer compares with it.
 - Look for `proposed` in the app's other `docs/features/*/LESSONS.md` and `docs/fixes/*/LESSONS.md`. If any are waiting, tell the user in one line.
 - Check that the app's `AGENTS.md` (or `CLAUDE.md`) says how to start the app, its local address and the test logins. If not, find out now, not after the build.
@@ -47,6 +47,20 @@ Run `datamize-agent-kit:architect`. Give it the user's requirements word for wor
 Show the user, in plain language: what will be built, the screens, the tables, what is left out, and each open question with its recommended answer. Link both files.
 
 **Then stop. Don't start the builder until the user says yes.** If they ask for changes, send them to the architect and come back here. Approval of the spec is not approval to commit, deploy or touch a remote database.
+
+In the same message, ask one more thing: commit each feature on a branch once it passes, or leave everything uncommitted?
+
+### Track progress (features only)
+
+Once approved, write `features.json` and `progress.md` in the work folder, from `${CLAUDE_SKILL_DIR}/templates/`. List the parts of the spec that can each be built and tested alone, in build order, each with its flows and `"passes": false`. Every flow belongs to one. A small spec is one entry.
+
+Then do steps 3 and 4 for one feature at a time:
+
+- Tell the builder, QA and the security reviewer which feature it is.
+- **Only you set `"passes": true`**, and only after QA passes and, where step 4 calls for it, the security review. Never on the builder's word.
+- Add a row to `progress.md`.
+- If the user agreed to commits, commit that feature now, on a branch that isn't the default one. Commit nothing that hasn't passed.
+- Go on to the next one. If a feature still fails after its 3 fix rounds, stop and ask the user. Don't skip past it.
 
 ## The fix route
 
@@ -78,7 +92,7 @@ Don't tell either one what the builder said about quality. Read the reports your
 | Result | Do |
 | --- | --- |
 | PASS | Go to step 5. |
-| FAIL | Run the builder with the paths of the failed reports, then QA again, and the security review if it failed or the fix touches the list above. That is one fix round. **At most 3**, without asking the user in between. |
+| FAIL | Run the builder with the paths of the failed reports, then QA again, and the security review if it failed or the fix touches the list above. That is one fix round. **At most 3** per feature, without asking the user in between. |
 | BLOCKED | Fix the setup if you can do it safely (start the app or the local database), then run it again. This isn't a fix round. Otherwise ask the user. Never point the app at another database to get past it. |
 
 - If the builder disputes a failure, check the evidence yourself. If the spec is unclear, ask the user.
@@ -86,7 +100,7 @@ Don't tell either one what the builder said about quality. Read the reports your
 
 ## 5. Report
 
-Lead with the result: passed, or not finished after 3 rounds. Then what was built, how many fix rounds it took, Medium and Low security findings, and what wasn't tested. If it isn't finished, say what still fails, what was tried and what you recommend. Ask before committing.
+Lead with the result: passed, or not finished after 3 rounds. Then what was built, how many fix rounds it took, Medium and Low security findings, and what wasn't tested. If it isn't finished, say what still fails, what was tried and what you recommend. Ask before committing, unless the user already agreed to a commit per feature.
 
 Put everything the user needs in the reply itself, not only in the report files: most are deleted next.
 
@@ -94,7 +108,7 @@ Put everything the user needs in the reply itself, not only in the report files:
 
 | | Files | Do |
 | --- | --- | --- |
-| **Private** | `preflight-before.txt`, `screenshots/`, a report with nothing left open, a `FIX.md` whose bug is fixed, scratch scripts, logs and images, anywhere in the app | Delete, by name |
+| **Private** | `features.json` and `progress.md` once every feature has passed, `preflight-before.txt`, `screenshots/`, a report with nothing left open, a `FIX.md` whose bug is fixed, scratch scripts, logs and images, anywhere in the app | Delete, by name |
 | **Needed** | A feature's `SPEC.md` and `SCHEMA.md`; a report with a problem or decision still open, and the screenshots it needs; notes on steps a person must still do, such as a change to the live database; `LESSONS.md` until it is answered | Keep, and tell the user |
 
 If you aren't sure, keep it and say so. Keep everything while the work isn't finished. Stop any app or server this work started. **Delete the work folder itself** (`docs/fixes/<name>/` or `docs/features/<name>/`) once it is empty. Also delete any folder that an agent you ran created outside the work folder (such as a `ui-audit-*` folder at the repo root) — those are yours to clean up, not the user's.

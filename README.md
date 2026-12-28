@@ -34,7 +34,7 @@ Give Claude the requirements, or say what is wrong, and ask it to use `datamize-
 | `qa-tester` | Uses the app in a browser at desktop and phone size, and runs the preflight | `QA_REPORT.md` |
 | `security-reviewer` | Checks who can see or change what, on the local database. Runs only when a change touches data access, sign-in or server code | `SECURITY_REPORT.md` |
 
-You approve the spec before a feature is built. A bug skips the architect: Claude reproduces it, writes `FIX.md`, and asks you only if the right behaviour isn't clear. If a check fails, the builder and the checks run again, up to 3 times, before you hear about it. The files go in the app's `docs/features/<name>/` or `docs/fixes/<name>/`.
+You approve the spec before a feature is built. A feature is then built and checked one part at a time, tracked in `features.json` and `progress.md`, so a new chat can pick it up. A bug skips the architect: Claude reproduces it, writes `FIX.md`, and asks you only if the right behaviour isn't clear. If a check fails, the builder and the checks run again, up to 3 times, before you hear about it. The files go in the app's `docs/features/<name>/` or `docs/fixes/<name>/`.
 
 Afterwards Claude proposes rule changes for what went wrong, in `LESSONS.md` in the same folder, and you decide which to keep. The kit's record of them is `docs/lessons.md`. At the end the agents delete their own temporary files. They keep what you or the app's owner still need, such as `SPEC.md`, `SCHEMA.md` or a report with an open problem, and tell you which and why.
 

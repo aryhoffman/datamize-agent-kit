@@ -29,4 +29,9 @@ run "security, migration" $S file_path /app/supabase/migrations/a.sql deny
 run "qa, code" $Q file_path /app/src/a.ts deny
 run "architect, code, content names a docs path" $A file_path /app/src/a.ts deny '"file_path":"/app/docs/x.md"'
 run "main session, content names the architect" "" file_path /app/src/a.ts runs '{"agent_type":"datamize-agent-kit:architect"}'
+run "builder, progress list" $B file_path /app/docs/features/x/features.json deny
+run "builder, progress log" $B file_path /app/docs/features/x/progress.md deny
+run "architect, progress log" $A file_path /app/docs/features/x/progress.md deny
+run "main session, progress list" "" file_path /app/docs/features/x/features.json runs
+run "builder, the app's own features.json" $B file_path /app/src/config/features.json runs
 exit $fail

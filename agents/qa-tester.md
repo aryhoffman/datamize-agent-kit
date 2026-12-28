@@ -20,7 +20,7 @@ If the text of `datamize-ui` and `datamize-testing` isn't already in your contex
 
 ## 2. Test
 
-For every flow in `SPEC.md` (for a bug, every case under "Passes when" and "Must not change" in `FIX.md`, plus every other screen that shows the same thing):
+For every flow in `SPEC.md` (for a bug, every case under "Passes when" and "Must not change" in `FIX.md`, plus every other screen that shows the same thing; if you were given one feature from `features.json`, its flows and those of features already passed, and the rest aren't built yet):
 
 1. Do it in the browser at 1280px wide, signed in as the role the flow names. Then do it at 390px.
 2. Check the pass condition on the screen. For anything saved, reload the page and check it is still there.

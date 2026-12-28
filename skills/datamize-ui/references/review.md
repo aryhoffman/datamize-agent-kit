@@ -67,3 +67,8 @@ Measured and fine
 - Table header background differs between pages — compare every page that has a data table (`data-table.md` › Header).
 - Row hover missing or inconsistent between list pages and table pages — both must follow `states.md`.
 - Text squeezed or broken mid-word by buttons or badges at 390px (`lists.md` › Row).
+- Page change on a list or table doesn't scroll to the top — the user lands mid-page (`lists.md` › Pagination, `data-table.md`).
+- Focus lost after approving, deleting or archiving a row — resets to page top instead of the next row (`lists.md` › Focus after a list action).
+- Mixed-type list (families and volunteers, shifts and meetings) where some rows lack a type label in the secondary line (`lists.md` › Row type label).
+- List pagination options don't match the standard set, or a chooser has a search box over fewer than 5 choices (`lists.md` › Pagination).
+- Inconsistent wording for the same role or concept across the same page or between pages (`content.md` › Voice).

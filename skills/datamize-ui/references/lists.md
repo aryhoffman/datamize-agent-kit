@@ -29,7 +29,20 @@ Every list row has the same three parts:
 - **Mobile squeeze:** when a row has text and buttons or badges sharing the same line, the text must not be squeezed or broken mid-word by the sibling elements. At narrow widths, buttons wrap below the text rather than compressing it.
 - **Hover on list rows:** every list row that opens something has a hover state matching `states.md` (lighter brand tint, `accent` at 60%), the same as data-table rows. A list page must not feel dead compared to a table page.
 - **Search on long lists:** a list page with more than roughly 10 rows gets a search input, right-aligned in the page heading row (same as data tables). Without it, users scroll the full list to find a name.
+
+## Pagination
+
 - **Pagination sits outside the card**, below it, consistent with data tables. Never inside the card with the rows.
+- **Options:** 10 and 25 rows per page. No search on the chooser — there are only two choices. Data tables use their own set (25, 50, 100, 250 — `controls/data-table.md`).
+- **Page change scrolls to top** of the list (the page heading row), so the user starts reading the new page from the top.
+
+## Focus after a list action
+
+- After an action removes or changes a row (approve, delete, archive), move focus to the next row in the list, or to the previous row if the last row was removed. Never let focus reset to the top of the page.
+
+## Row type label
+
+- When a list mixes more than one kind of item (families and volunteers, shifts and meetings), every row's secondary line starts with its type: "Volunteer · applied 3 days ago", "Family · applied Nov 12". Without the label, the user cannot tell what a row is at a glance.
 
 ## Dates
 

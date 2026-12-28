@@ -77,3 +77,4 @@ Save one screenshot per page per size, and one per finding that needs visual evi
 - Don't invent rules. If something looks wrong but no rule covers it, say so under "No rule yet" and recommend which file it would go in.
 - Say plainly what you did not check.
 - Delete scratch files you made. Keep only `UI_AUDIT.md` and `screenshots/`.
+- **Clean up before you finish.** After writing the report, ask the user whether to keep or delete the work folder (the `UI_AUDIT.md` and `screenshots/`). If they say delete, remove the entire work folder. If they don't answer, remind them once in your final message.

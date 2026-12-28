@@ -97,7 +97,7 @@ Put everything the user needs in the reply itself, not only in the report files:
 | **Private** | `preflight-before.txt`, `screenshots/`, a report with nothing left open, a `FIX.md` whose bug is fixed, scratch scripts, logs and images, anywhere in the app | Delete, by name |
 | **Needed** | A feature's `SPEC.md` and `SCHEMA.md`; a report with a problem or decision still open, and the screenshots it needs; notes on steps a person must still do, such as a change to the live database; `LESSONS.md` until it is answered | Keep, and tell the user |
 
-If you aren't sure, keep it and say so. Leave files you didn't make. Keep everything while the work isn't finished. Stop any app or server this work started.
+If you aren't sure, keep it and say so. Keep everything while the work isn't finished. Stop any app or server this work started. **Delete the work folder itself** (`docs/fixes/<name>/` or `docs/features/<name>/`) once it is empty. Also delete any folder that an agent you ran created outside the work folder (such as a `ui-audit-*` folder at the repo root) — those are yours to clean up, not the user's.
 
 End the report with **Files kept:** each one linked, with who needs it and why. If there are none, say so in one line. Don't list what you deleted.
 

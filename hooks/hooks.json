@@ -1,5 +1,5 @@
 {
-  "description": "Datamize kit: a reminder, a guard against Supabase commands that could wipe or change a remote database, and write limits for the kit's agents",
+  "description": "Datamize kit: a reminder; guards against destructive commands, secret files and Supabase commands that could wipe or change a remote database; lint after each edit; typecheck and temporary-file check on stop; write limits for the kit's agents",
   "hooks": {
     "SessionStart": [
       {
@@ -12,6 +12,16 @@
       }
     ],
     "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Edit|Write|NotebookEdit|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-destructive.sh\"",
+            "timeout": 10
+          }
+        ]
+      },
       {
         "matcher": "Bash",
         "hooks": [
@@ -29,6 +39,29 @@
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-agent-writes.sh\"",
             "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/lint-edited-file.sh\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/check-on-stop.sh\"",
+            "timeout": 180
           }
         ]
       }

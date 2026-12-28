@@ -1,5 +1,6 @@
 # datamize-testing changelog
 
+- 2026-12-28: New hooks: `guard-destructive.sh` blocks `rm -rf`, force pushes, `DROP TABLE` through a database tool and secret files; ESLint runs on each edited file; and when the agent stops, changed TypeScript is typechecked and leftover temporary files are reported.
 - 2026-12-28: `SKILL.md` sets the commit message format (`type(scope): summary`) and how to fill in a pull request. New templates for pull requests and `docs/DESIGN_DECISIONS.md`, and a Brand section in the `AGENTS.md` template.
 - 2026-12-24: Preflight: `PREFLIGHT_SUPABASE` names the CLI to use, and `SUPABASE_STACK` is documented for a stack started on another git branch.
 - 2026-12-24: In an existing app, the accessibility test can have its own `test:a11y` script until older screens pass.

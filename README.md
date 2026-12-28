@@ -15,7 +15,13 @@ database, security and architecture rules consistent across projects.
 | `datamize-testing` | Definition of done and `preflight.sh` (app checks, database tests, advisors, up-to-date database types, UI audit, browser tests) |
 | `datamize-ship` | Building a feature (spec, approval, build) or fixing a bug (reproduce, fix), then browser testing, security review and fix rounds |
 
-Each skill has a `SKILL.md` (the rules, applied without being asked) and a `references/` folder with the detail. Hooks: a guard that blocks or asks before dangerous Supabase commands, write limits for the agents below, and a reminder to run the preflight.
+Each skill has a `SKILL.md` (the rules, applied without being asked) and a `references/` folder with the detail. Hooks:
+
+- a guard that blocks or asks before dangerous Supabase commands
+- a guard that blocks forced recursive deletes, force pushes, `DROP TABLE` through a database tool, and secret files (`.env.example` and `.env.local` stay readable). It reads the command's text, so it stops mistakes, not a determined attempt
+- ESLint on each edited file, and on stop a typecheck of changed TypeScript and a check for leftover temporary files
+- write limits for the agents below
+- a reminder to run the preflight
 
 ## Building a feature or fixing a bug
 
@@ -119,7 +125,7 @@ Don't also add the kit as a user-level marketplace or copy its skills into `~/.c
 
 1. Edit files in `<kit>`. They load at the next chat, or now with `/reload-plugins`. No reinstall and no version bump.
 2. Test it:
-   - Hook changes: `bash hooks/test-guard-supabase.sh` and `bash hooks/test-guard-agent-writes.sh` (every line must say `ok`).
+   - Hook changes: `for t in hooks/test-*.sh; do bash "$t"; done` (every line must say `ok`).
    - Preflight changes: run `bash <kit>/skills/datamize-testing/scripts/preflight.sh` from an app's root folder.
    - SQL in `skills/datamize-db/assets/`: copy it into an app's `supabase/` folder and run `supabase test db` against the local stack.
    - Skill wording: run the prompts in the skill's `tests/` folder, where it has one.

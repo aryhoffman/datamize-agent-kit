@@ -13,7 +13,7 @@ Status: decided 2026-12-14.
 - **Alignment:** the toolbar's left edge aligns with the page heading and the table content. No extra indent or offset that makes the filters drift from the heading above or the data below.
 
 ## Moving through rows
-- **Pages**, always: `Previous` / `Page 2 of 8` / `Next`, and a "Rows per page" setting pill (25, 50, 100, 250).
+- **Pages**, always: `Previous` / `Page 2 of 8` / `Next`, and a "Rows per page" setting pill (10, 25, 50, 100), default 10.
 - **Page change scrolls to top** of the table (the toolbar row), so the user reads the new page from the top.
 - No infinite scroll or "load more", unless the product owner approves it for a specific table.
 - If infinite scroll is approved for a table, it must also have: the count always visible (`Showing 100 of 14,680`), the loaded rows and scroll position kept when the user comes back from an item's page, and a `Back to top` button after scrolling.

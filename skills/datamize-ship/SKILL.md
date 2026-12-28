@@ -18,11 +18,11 @@ bug:     report → reproduce, FIX.md ──────────────
 
 ## Which route
 
-| The user… | Route |
-| --- | --- |
-| asks for something the app can't do yet | **Feature:** steps 0 to 6. Never decide by yourself that it is too small. If it looks like minutes of work, ask one question, "Run the full workflow, or build it directly?", and wait. Don't write code before the answer |
-| says something is broken, wrong, missing or shows the wrong thing | **Fix:** step 0, then "The fix route" in place of steps 1 and 2, then steps 3 to 6 |
-| wants different wording, spacing or styling, with nothing broken | Neither. Do it directly with the other Datamize skills and the preflight |
+| The user…                                                         | Route                                                                                                                                                                                                                      |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| asks for something the app can't do yet                           | **Feature:** steps 0 to 6. Never decide by yourself that it is too small. If it looks like minutes of work, ask one question, "Run the full workflow, or build it directly?", and wait. Don't write code before the answer |
+| says something is broken, wrong, missing or shows the wrong thing | **Fix:** step 0, then "The fix route" in place of steps 1 and 2, then steps 3 to 6                                                                                                                                         |
+| wants different wording, spacing or styling, with nothing broken  | Neither. Do it directly with the other Datamize skills and the preflight                                                                                                                                                   |
 
 **It replaces other process skills.** For this work, don't also run brainstorming, plan-writing, debugging or subagent-development skills (for example from Superpowers), even if another instruction says they come first: the steps below do that job. If one has already loaded, drop it and carry on here.
 
@@ -59,7 +59,7 @@ Then do steps 3 and 4 for one feature at a time:
 - Tell the builder, QA and the security reviewer which feature it is.
 - **Only you set `"passes": true`**, and only after QA passes and, where step 4 calls for it, the security review. Never on the builder's word.
 - Add a row to `progress.md`.
-- If the user agreed to commits, commit that feature now, on a branch that isn't the default one. Commit nothing that hasn't passed.
+- If the user agreed to commits, commit that feature now, on a branch that isn't the default one, wording the message per `datamize-commit-pr`. Commit nothing that hasn't passed.
 - Go on to the next one. If a feature still fails after its 3 fix rounds, stop and ask the user. Don't skip past it.
 
 ## The fix route

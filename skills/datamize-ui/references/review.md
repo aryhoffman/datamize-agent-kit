@@ -66,7 +66,7 @@ Measured and fine
 - Wording: "Submit" / "OK", different words for the same thing, ambiguous dates.
 - Table header background differs between pages — compare every page that has a data table (`data-table.md` › Header).
 - Row hover missing or inconsistent between list pages and table pages — both must follow `states.md`.
-- Text squeezed or broken mid-word by buttons or badges at 390px (`lists.md` › Row).
+- Text squeezed or broken mid-word by buttons or badges at 390px (`lists.md` › Row). Also check at desktop width when a badge or button shares the line — `break-word` on the wrong container breaks the name at the badge edge.
 - Page change on a list or table doesn't scroll to the top — the user lands mid-page (`lists.md` › Pagination, `data-table.md`).
 - Focus lost after approving, deleting or archiving a row — resets to page top instead of the next row (`lists.md` › Focus after a list action).
 - Mixed-type list (families and volunteers, shifts and meetings) where some rows lack a type label in the secondary line (`lists.md` › Row type label).

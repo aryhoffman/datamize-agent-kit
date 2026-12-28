@@ -1,0 +1,14 @@
+# <APP_NAME>: design decisions
+
+The record of product and design decisions for this app. A decision here wins over a Datamize kit rule. Newest first. When a decision replaces an older one, say so in both.
+
+Write one when the app departs from a kit rule, or when someone could reasonably undo the choice without knowing why it was made.
+
+## <Decision in a few words>
+
+<YYYY-MM-DD>. Approved by <name or role>. Status: in force | replaced by "<title>".
+
+- **Decision:** <what the app does>
+- **Why:** <the reason, and what was rejected>
+- **Kit rule it departs from:** <skill › file › section, or "none">
+- **Where it lives:** <files, migrations or screens>

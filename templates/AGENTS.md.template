@@ -9,6 +9,16 @@ This app follows the Datamize agent kit (`datamize-agent-kit`): `datamize-db`, `
 - Validation library: <library used for input schemas>
 - Database: Supabase. Production project ref is in `supabase/production-project-ref`; staging ref: `<STAGING_REF>`.
 
+## Brand
+
+Only what sets this app apart. Layout, sizes and behaviour come from `datamize-ui`, and so does wording unless noted here.
+
+- Product name, written exactly: <Name>
+- Colours: <primary, accent>; the values live in `<theme file>`
+- Fonts: <headings, body>
+- Logo: <file paths: full and icon-only>
+- Tone and terms: <e.g. "member", not "customer">
+
 ## Permission helpers
 
 The app's own helpers in the `private` schema, used by policies and RPCs:
@@ -25,6 +35,10 @@ The app's own helpers in the `private` schema, used by policies and RPCs:
 - Database types: `<npm run gen:types>` after every migration; commit the result.
 - Build: `<npm run build>`
 - Before reporting work as done: run the kit's `preflight.sh` from this folder and report its summary.
+
+## Commits and pull requests
+
+Commit messages are `type(scope): summary`, with `feat`, `fix`, `docs`, `refactor`, `test` or `chore` as the type, for example `fix(auth): keep the session after a reload`. Details: `datamize-testing`.
 
 ## New features and bugs
 

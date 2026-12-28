@@ -1,6 +1,6 @@
 ---
 name: datamize-testing
-description: Defines the Datamize definition of done and verification workflow across typechecking, linting, database checks, unit/integration/E2E tests, and production builds. Use before completing a feature, opening a PR, or releasing.
+description: Defines the Datamize definition of done and verification workflow across typechecking, linting, database checks, unit/integration/E2E tests, and production builds. Use before completing a feature, writing a commit message, opening a PR, or releasing.
 ---
 
 # Datamize Testing & Definition of Done
@@ -11,6 +11,14 @@ description: Defines the Datamize definition of done and verification workflow a
 3. **Fix root causes, not symptoms:** Do not suppress TypeScript or lint errors (`@ts-ignore`, `any`, `eslint-disable`) to force a pass without explicit justification.
 4. **Report exact verification results:** State what commands ran, what passed/failed, and any untested edge cases or follow-ups.
 5. **Use the screen before you call it done.** Tests passing isn't enough for a UI change: open the app in a browser yourself, do what the user will do at 1280px and 390px, and check the console and network for errors. Never leave this to the user. If you couldn't, say so. A feature built with `datamize-ship` gets this from its QA agent.
+
+## Commits and pull requests
+
+This says how to word them, not when: commit or open a PR only when the user asks.
+
+- **Commit message:** `type(scope): summary`. Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`. The scope is the part of the app (`map`, `auth`, `db`); leave it out when the change has no single one. The summary says what changes, starts lowercase, has no full stop, and the whole line is at most 72 characters.
+- One commit, one change. When the reason isn't obvious from the summary, add it in the body after a blank line. Leave merge commits as git writes them.
+- **Pull request:** title in the same format. Fill in the app's `.github/pull_request_template.md`, or the kit's `templates/pull_request_template.md` if it has none. Tick only checks that ran and passed.
 
 ## Browser tests
 

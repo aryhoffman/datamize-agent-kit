@@ -63,6 +63,8 @@ and:
 - an `AGENTS.md` from `templates/AGENTS.md.template`, and a `CLAUDE.md` containing the line `@AGENTS.md`. Claude Code reads `AGENTS.md` alone only while the app has no `CLAUDE.md` or `CLAUDE.local.md`; this line keeps it loaded either way
 - Playwright for the QA agent: run `claude mcp add --transport stdio playwright --scope project -- npx @playwright/mcp@latest` in the app's folder and commit `.mcp.json`
 - browser tests: `skills/datamize-testing/SKILL.md`, "Browser tests"
+- `docs/DESIGN_DECISIONS.md`, from `templates/DESIGN_DECISIONS.md.template`: the app's decisions and its exceptions to the kit
+- `.github/pull_request_template.md`, from `templates/pull_request_template.md`
 
 
 ### 2. Once per person, per machine

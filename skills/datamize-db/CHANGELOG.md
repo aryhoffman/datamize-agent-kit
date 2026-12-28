@@ -1,5 +1,9 @@
 # datamize-db changelog
 
+## 2026-12-28
+
+- Contents lists added to the reference files over 100 lines (`functions-and-rpc.md`, `safe-migrations.md`).
+
 ## 2026-12-24
 
 - Rule 12 relaxed: conflicts are shown as warnings and left to people. No row locks, exclusion constraints, version columns or blocking triggers unless the spec asks for them. Repeat calls are still harmless, and access rules are unchanged.

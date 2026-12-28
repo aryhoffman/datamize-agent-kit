@@ -7,6 +7,7 @@ description: Guides Datamize Supabase workflows including declarative schema cha
 
 ## Workflow
 1. **Isolate environments:** Never run destructive commands or unreviewed schema pushes directly against production. Validate changes on local/staging first.
+   - What differs between local, staging and production, and what each advisor finds: `${CLAUDE_SKILL_DIR}/references/environments-and-advisors.md`.
    - Each app names its production project once, in `supabase/production-project-ref` (one line: the project ref, committed). The kit's guard hook then blocks `supabase db reset` on a remote database and `supabase link` without `--project-ref`, and asks before any remote write (`db push`, `migration repair`, `functions deploy`, `secrets set`, `config push`, and `migration up|down`, `db query` or `seed buckets` with a remote flag) to production or to an unknown target. It knows both the CLI v3 `--remote` flag and the older `--linked`, `--db-url` and `--project-ref`.
    - If the guard asks, say which project the command targets and why, and wait for the user's answer.
 2. **Follow declarative & migration discipline:**

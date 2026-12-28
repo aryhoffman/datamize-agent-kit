@@ -1,5 +1,9 @@
 Changes to the datamize-ui skill.
 
+## 2026-12-28
+
+- Contents lists added to the reference files over 100 lines (buttons, date and time, forms, select, Tailwind/shadcn).
+
 ## 2026-12-25
 
 - Lists: a card has a visible border matching the rest of the app; use the existing constant.

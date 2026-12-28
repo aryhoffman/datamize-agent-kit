@@ -2,6 +2,13 @@
 
 How to change a table that already holds real data without breaking the running app or losing rows. A table or column that has never reached production can be changed in place; these rules are for everything that has.
 
+## Contents
+
+- Why
+- Rules
+- Recipes
+- Before finishing
+
 ## Why
 
 While a release goes out, the **old** app code and the **new** schema run together (and on a rollback, the new code may meet the old schema). Each migration must work with the app version that is live when it runs. Big tables add a second risk: a statement that locks the table stops every read or write until it finishes.

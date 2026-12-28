@@ -2,6 +2,15 @@
 
 Examples use a neutral app: users belong to organisations (`org_id`), tasks belong to an organisation, and `private.can_edit_org(org_id)` is that app's helper. Use your app's own tables and helpers.
 
+## Contents
+
+- When to use an RPC
+- How to write one
+- Safe checks and writes
+- Error codes
+- Triggers
+- Before finishing
+
 ## When to use an RPC
 
 Use a database function called with `supabase.rpc(...)` when:

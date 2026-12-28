@@ -4,6 +4,24 @@ Use this file only when the app is styled with Tailwind CSS and uses shadcn/ui c
 
 Tailwind's spacing unit is 4px (`h-9` = 36px, `p-6` = 24px). Theme tokens are CSS variables in the theme file, mapped in the Tailwind theme, so `primary` is `bg-primary` / `text-primary` / `border-primary`, and "`primary` at 30%" is `border-primary/30`.
 
+## Contents
+
+- Type and spacing (`tokens.md`)
+- States (`states.md`)
+- Foundations (`foundations.md`)
+- Buttons (`buttons.md`)
+- Layout, lists, navigation, overlays
+- Forms (`controls/forms.md`)
+- Date and time (`controls/date-time.md`)
+- Select, pickers and chips (`controls/select.md`)
+- Tables (`controls/data-table.md`)
+- Charts (`controls/charts.md`)
+- Rich text (`controls/rich-text.md`)
+- Drag and drop (`controls/drag-and-drop.md`)
+- File upload (`controls/file-upload.md`)
+- Printing (`controls/printing.md`)
+- Other
+
 ## Type and spacing (`tokens.md`)
 
 | Rule | Classes |

@@ -3,6 +3,16 @@
 Status: decided 2026-12-11. One dropdown style for everything, search box included (2026-12-24).
 List rows use tick marks, not checkboxes (see §2, List).
 
+## Contents
+
+- 1. Which control
+- 2. List picker (one or many)
+- 3. Searchable picker (pick or create)
+- 3a. Add-to-list picker
+- 4. Chips (`ChoiceChips`)
+- 5. Quality bar for all of the above
+- 6. Wording
+
 ## 1. Which control
 
 Terms:

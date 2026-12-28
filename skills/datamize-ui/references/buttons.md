@@ -2,6 +2,18 @@
 
 Status: decided 2026-12-14, extended 2026-12-15/16. Applies to every app. Hover, pressed, focus and disabled looks are in `states.md`; where a form's buttons go and when Submit is enabled are in `controls/forms.md`.
 
+## Contents
+
+- Always use the app's Button component
+- Size
+- Variants
+- Dark surfaces (dark brand cards, hero bands)
+- Icon buttons
+- Loading
+- Button order in footers
+- Confirm before delete
+- Checklist
+
 ## Always use the app's Button component
 
 - Every button is the app's one shared Button component, never a raw button element outside the UI-components folder. A link that looks like a button renders through the same component.

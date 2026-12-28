@@ -2,6 +2,17 @@
 
 Status: decided (2026-12-21). Use the browser's native date and time inputs inside the app's labelled field; no calendar pop-up component.
 
+## Contents
+
+- Which control
+- Layout
+- Behaviour
+- Contextual information
+- Validation
+- Accessibility
+- When to use a custom calendar component
+- Calendar grid views (week / day / month)
+
 ## Which control
 
 | Need | Use |

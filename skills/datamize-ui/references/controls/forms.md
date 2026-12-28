@@ -2,6 +2,25 @@
 
 Status: decided 2026-12-15.
 
+## Contents
+
+- Which control to use
+- Field height
+- Labels
+- Required and optional markers
+- Spacing
+- Sections and fieldsets
+- Errors
+- Disabled fields
+- Form actions (buttons)
+- Responsive layout
+- Toasts and success feedback
+- Dialogs and modals containing forms
+- Chip height in forms
+- Form section consistency
+- Submit button label
+- Long person/item lists in forms
+
 ## Which control to use
 
 See `select.md` for dropdowns and list pickers in forms. This file covers layout, labels, errors and spacing — not which picker goes where.

@@ -15,10 +15,11 @@ Status: decided 2026-12-14. For lists of things that are not a data table (those
 
 ## Row
 
-Every list row has the same three parts:
-1. **Primary line**, semibold: the name or title. When there is a time, it goes at the start of this line: `Thu 4:00 PM · Team meeting`.
-2. **Secondary line**, muted: where, what kind, or since when.
-3. **Badge**, optional, right-aligned and vertically centred on the row.
+Every list row has up to four parts, top to bottom:
+1. **Primary line**, semibold: the name or title, followed by the type label when types are mixed (see Row type label), followed by a **status badge** when the record has a status. The badge uses the Badge component (rounded, tinted — see Links and badges), never plain text. When there is a time, it goes at the start: `Thu 4:00 PM · Team meeting`.
+2. **Description line**, optional, regular weight: a note, reason or summary when the record has one. Omit it when there is nothing to show — don't leave an empty line.
+3. **Date line**, muted: when the record was created or last changed (`applied Nov 26, 2018`). Keep it on its own line — don't concatenate it with the type label.
+4. **Badge**, optional, right-aligned and vertically centred on the row — for a category or attention indicator that is separate from the status on the primary line.
 
 - Do not put the time in its own column; it makes narrow screens wrap.
 - Times never wrap (no line break inside a time), and write ranges as `6:00–6:45 PM`.
@@ -43,7 +44,7 @@ Every list row has the same three parts:
 
 ## Row type label
 
-- When a list mixes more than one kind of item (families and volunteers, shifts and meetings), every row's secondary line starts with its type: "Volunteer · applied 3 days ago", "Family · applied Nov 12". Without the label, the user cannot tell what a row is at a glance.
+- When a list mixes more than one kind of item (families and volunteers, shifts and meetings), the type label sits on the primary line after the name: `Malka Berliner  Volunteer  New`. It is regular weight, muted, visually distinct from the semibold name. Without the label, the user cannot tell what a row is at a glance.
 
 ## Dates
 

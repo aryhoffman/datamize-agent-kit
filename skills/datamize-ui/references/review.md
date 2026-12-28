@@ -69,7 +69,10 @@ Measured and fine
 - Text squeezed or broken mid-word by buttons or badges at 390px (`lists.md` › Row). Also check at desktop width when a badge or button shares the line — `break-word` on the wrong container breaks the name at the badge edge.
 - Page change on a list or table doesn't scroll to the top — the user lands mid-page (`lists.md` › Pagination, `data-table.md`).
 - Focus lost after approving, deleting or archiving a row — resets to page top instead of the next row (`lists.md` › Focus after a list action).
-- Mixed-type list (families and volunteers, shifts and meetings) where some rows lack a type label in the secondary line (`lists.md` › Row type label).
+- Mixed-type list (families and volunteers, shifts and meetings) where some rows lack a type label on the primary line (`lists.md` › Row type label).
+- Status shown as plain text instead of a Badge component (`lists.md` › Row).
+- Description or note available on the record but not shown in the row (`lists.md` › Row).
+- Date concatenated with the type label on one line instead of its own line (`lists.md` › Row).
 - List pagination options don't match the standard set, or a chooser has a search box over fewer than 5 choices (`lists.md` › Pagination).
 - Inconsistent wording for the same role or concept across the same page or between pages (`content.md` › Voice).
 - Sidebar badge count not updated after a mutation on the current page — stays stale until route change (`navigation.md` › Badges and counts).

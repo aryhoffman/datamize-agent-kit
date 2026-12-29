@@ -1,5 +1,9 @@
 # datamize-db changelog
 
+## 2026-12-29
+
+- `assets/foundation.sql`: revoke `anon` from the public-schema default privileges (tables, functions, sequences) and from all existing public objects, so new objects grant `anon` nothing by default. Closes the Supabase baseline footgun where each new table/function silently granted `anon`. A matching line added to `rls-patterns.md`.
+
 ## 2026-12-28
 
 - Contents lists added to the reference files over 100 lines (`functions-and-rpc.md`, `safe-migrations.md`).

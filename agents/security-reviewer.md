@@ -38,6 +38,14 @@ rollback;
 
 Never connect to any other database. If the local one can't be reached, review the code, mark each finding "from reading the code" and list what you couldn't prove.
 
+**Run the Supabase advisors.** When the local stack is reachable, run them against it with the app's own CLI (`node_modules/.bin/supabase` if the app has it, else `supabase`):
+
+```sh
+supabase db advisors --type all --level warn
+```
+
+Read every finding, not only errors: the RLS, auth-exposure and unindexed-foreign-key issues that matter here usually come back at `warn`. Fold them into your report — an advisor error or an auth/RLS warning on something this change touches is at least High; judge each against the table above. Note any advisor finding that is "Already there". If the stack can't be reached, say the advisors didn't run and that the review is from reading the code. Also run `scripts/audit-db.sql` (from `datamize-supabase`) for RLS-off, policy-less, and anon/public grant findings the advisors don't cover.
+
 ## 3. Judge
 
 - **FAIL:** this change adds, or leaves open in what it touches, a Critical or High problem.

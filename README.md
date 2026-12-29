@@ -13,6 +13,7 @@ database, security and architecture rules consistent across projects.
 | `datamize-app-architecture` | Data layer, server vs browser, one action one call, screen states, logging |
 | `datamize-ui` | Layout, controls, buttons, forms, tables, states, tokens, wording, accessibility. Stack mappings in `references/stacks/` |
 | `datamize-testing` | Definition of done and `preflight.sh` (app checks, database tests, advisors, up-to-date database types, UI audit, browser tests) |
+| `datamize-commit-pr` | House format for git commit messages and pull request descriptions: conventional-commits style, the branch-diff step, filling in `templates/pull_request_template.md` |
 | `datamize-ship` | Building a feature (spec, approval, build) or fixing a bug (reproduce, fix), then browser testing, security review and fix rounds |
 
 Each skill has a `SKILL.md` (the rules, applied without being asked) and a `references/` folder with the detail. Hooks:

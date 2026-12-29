@@ -14,11 +14,7 @@ description: Defines the Datamize definition of done and verification workflow a
 
 ## Commits and pull requests
 
-This says how to word them, not when: commit or open a PR only when the user asks.
-
-- **Commit message:** `type(scope): summary`. Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`. The scope is the part of the app (`map`, `auth`, `db`); leave it out when the change has no single one. The summary says what changes, starts lowercase, has no full stop, and the whole line is at most 72 characters.
-- One commit, one change. When the reason isn't obvious from the summary, add it in the body after a blank line. Leave merge commits as git writes them.
-- **Pull request:** title in the same format. Fill in the app's `.github/pull_request_template.md`, or the kit's `templates/pull_request_template.md` if it has none. Tick only checks that ran and passed.
+Commit or open a PR only when the user asks. For **how** to word the commit message or PR description — the `type(scope): summary` format, the branch-diff step and the PR template — use the `datamize-commit-pr` skill.
 
 ## Browser tests
 

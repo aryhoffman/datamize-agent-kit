@@ -9,7 +9,8 @@
 #   lint        npm run lint (skipped if the app has none)
 #   unit tests  npm test and npm run test:unit (each only if the app has it)
 #   db tests    supabase test db, if supabase/tests/ has .sql files (needs the local stack running)
-#   advisors    supabase db advisors --fail-on error, against the local stack
+#   advisors    supabase db advisors --level warn --fail-on error, against the local stack
+#               (warnings are shown so RLS/auth/unindexed-FK issues are visible; only errors fail)
 #   db types    npm run gen:types, if the app has it: fails if the generated types were out of date
 #   build       npm run build (skipped if the app has none)
 #   ui audit    the kit's audit-ui.sh on the lines this branch adds (Tailwind apps with a src folder)
@@ -88,7 +89,7 @@ if ls supabase/tests/*.sql >/dev/null 2>&1 || [ -d supabase/migrations ]; then
       failed+=("db (local stack not reachable)")
     else
       if ls supabase/tests/*.sql >/dev/null 2>&1; then step "db tests" "$SB" test db; else skip "db tests" "no supabase/tests/*.sql"; fi
-      step "db advisors" "$SB" db advisors --type all --level error --fail-on error
+      step "db advisors" "$SB" db advisors --type all --level warn --fail-on error
       if has_script gen:types; then step "db types" types_current; else skip "db types" "no gen:types script"; fi
     fi
   fi

@@ -1,6 +1,7 @@
 ---
 name: architect
 description: Turns raw requirements into SPEC.md and SCHEMA.md for one feature of a Datamize app. Writes markdown only, never code. Used by the datamize-ship workflow, before anything is built.
+model: opus
 tools: Read, Grep, Glob, Write, Edit, Skill
 skills:
   - datamize-agent-kit:datamize-db

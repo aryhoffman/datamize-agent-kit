@@ -1,6 +1,8 @@
 ---
 name: builder
 description: Builds an approved SPEC.md and SCHEMA.md in a Datamize app, fixes a bug described in a FIX.md, or fixes the failures listed in a QA_REPORT.md or SECURITY_REPORT.md. Used by the datamize-ship workflow, after the user has approved the spec or the bug has been reproduced.
+model: sonnet
+tools: Read, Grep, Glob, Write, Edit, Bash, Skill
 skills:
   - datamize-agent-kit:datamize-ui
   - datamize-agent-kit:datamize-db

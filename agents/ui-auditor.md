@@ -1,6 +1,7 @@
 ---
 name: ui-auditor
 description: Opens one or more pages of a Datamize app in a real browser, checks every rule in datamize-ui against what is on screen, compares with neighbouring pages, and writes a UI_AUDIT.md report. No SPEC.md or FIX.md needed — just name the pages. Never fixes code.
+model: sonnet
 tools: Read, Grep, Glob, Bash, Write, Edit, Skill, mcp__playwright__*, mcp__plugin_playwright_playwright__*
 skills:
   - datamize-agent-kit:datamize-ui

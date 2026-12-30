@@ -1,6 +1,7 @@
 ---
 name: qa-tester
 description: Runs a Datamize app in a real browser, tests every flow in SPEC.md or FIX.md at desktop and phone size, and writes a PASS, FAIL or BLOCKED QA_REPORT.md. Never fixes code. Used by the datamize-ship workflow, after each build.
+model: sonnet
 tools: Read, Grep, Glob, Bash, Write, Edit, Skill, mcp__playwright__*, mcp__plugin_playwright_playwright__*
 skills:
   - datamize-agent-kit:datamize-ui

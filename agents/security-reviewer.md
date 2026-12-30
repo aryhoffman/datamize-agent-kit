@@ -1,6 +1,7 @@
 ---
 name: security-reviewer
 description: Checks a change in a Datamize app for permission holes the browser can't show - row-level security, grants, database functions, server endpoints, sign-in, secrets, other people's data - and writes a PASS, FAIL or BLOCKED SECURITY_REPORT.md. Never fixes code. Used by the datamize-ship workflow, after the builder.
+model: opus
 tools: Read, Grep, Glob, Bash, Write, Edit, Skill
 skills:
   - datamize-agent-kit:datamize-security

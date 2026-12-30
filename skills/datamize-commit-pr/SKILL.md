@@ -48,7 +48,7 @@ Message: `refactor(export): split buildCsv into smaller steps`
 
 - **Title** — the same `type(scope): summary` format as a commit.
 - **Body** — fill in the app's own `.github/pull_request_template.md`. If the app has none, use the kit's `templates/pull_request_template.md` (sections: Summary, Checks, Database and access, Notes).
-  - Write the Summary's "what changed" and "why" from the branch diff you read above.
+  - Write the Summary from the branch diff you read above: open with a one-line lead saying *why* the branch exists, then give **what changed as a short list of `-` bullet points** — one terse bullet per change (a noun phrase, not a full sentence), never a prose paragraph. Keep it tight: fold trivial related tweaks into one bullet rather than listing every commit.
   - In Checks, tick only what actually ran and passed; for anything that didn't run, say why rather than leaving it blank or ticked.
   - Fill in Database and access honestly — if a migration, policy, function or permission changed, list the steps a person must run on the live database.
 

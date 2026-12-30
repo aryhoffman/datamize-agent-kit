@@ -7,7 +7,7 @@ Examples use a neutral app: users belong to organisations (`org_id`), and `priva
 ## Every table in an exposed schema
 
 - `alter table ... enable row level security` in the same change that creates the table. No table ships without it.
-- Revoke what the table must not allow: `revoke all on <table> from anon;` and grant `authenticated` only the operations it has policies for.
+- Revoke what the table must not allow: `revoke all on <table> from anon;` and grant `authenticated` only the operations it has policies for. `assets/foundation.sql` already revokes `anon` from the public-schema default privileges and all existing public objects, so new objects grant `anon` nothing by default; grant `anon` only what a pre-sign-in flow genuinely needs, per object.
 - Write **one policy per operation** (`select`, `insert`, `update`, `delete`). Never `for all`. Name them `<table>_<operation>` (e.g. `notes_delete`).
 - Every policy names its role: `to authenticated` (or `to anon` for the rare public read). A policy with no `to` clause also runs for `anon` requests and costs time on every one.
 - `update` policies have both `using` (which rows can be changed) and `with check` (what they may become).

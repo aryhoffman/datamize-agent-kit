@@ -84,3 +84,15 @@ begin
 end;
 $$;
 revoke execute on function private.log_status_change() from public, anon, authenticated;
+
+-- 5. Close the anon footgun at the source. The Supabase baseline's default privileges
+-- grant `anon` ALL on new tables/sequences and EXECUTE on new functions in public, so each
+-- new object silently hands `anon` access (masked by RLS) unless a per-object revoke is
+-- remembered. Revoke those defaults and strip existing public objects, so new objects grant
+-- `anon` nothing. Grant `anon` only what a pre-sign-in flow genuinely needs, per object.
+alter default privileges for role postgres in schema public revoke all on tables from anon;
+alter default privileges for role postgres in schema public revoke all on sequences from anon;
+alter default privileges for role postgres in schema public revoke execute on functions from anon;
+revoke all on all tables in schema public from anon;
+revoke all on all sequences in schema public from anon;
+revoke execute on all functions in schema public from anon;

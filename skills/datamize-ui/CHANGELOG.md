@@ -2,6 +2,7 @@ Changes to the datamize-ui skill.
 
 ## 2026-12-31
 
+- Forms (Errors): reserve the error line below each field whether or not an error shows, so revealing a blur message never shifts the fields below (a mid-click layout shift was swallowing the first click on a chip). Two lines reserved on phone. Border and message must always agree, driven by one value.
 - Overlays: a confirm/action dialog stays open when its action fails (error shown inline, `role="alert"`), and closes only on success — never close-and-toast. Keeps typed input and lets the person retry.
 - Buttons: recorded decisions about a person (approve/decline an application) always confirm, even though restorable with Undo — an explicit exception to the restorable-no-dialog rule. Confirm uses a question title, `outline` "Cancel", and a verb primary (`destructive` decline / `default` approve); never Yes/No/OK.
 

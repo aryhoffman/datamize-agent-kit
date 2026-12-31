@@ -1,6 +1,6 @@
 # Forms
 
-Status: decided 2026-12-15.
+Status: decided 2026-12-15, extended 2026-12-31 (reserve space for blur errors).
 
 ## Contents
 
@@ -65,6 +65,8 @@ See `select.md` for dropdowns and list pickers in forms. This file covers layout
 - Inline errors appear directly below the field, in 14px `destructive` text.
 - The field gets `aria-invalid="true"` and a `destructive` border plus a faint ring in `destructive` at 20%.
 - Show errors on blur or on submit — not while the user is still typing.
+- **Reserve the error's space.** Keep the line below each field present whether or not an error shows (render the error container always, or give it a `min-height`), so revealing a message on blur never shifts the fields below it. Without this the first click after a blur can land on the wrong control, because the page moves under the pointer. On a narrow (phone) layout reserve two lines where a message can wrap. Where this reserved space pushes fields past the 20px between-fields spacing, that is an accepted trade — a stable click target wins.
+- Border and message always agree: never a message with a neutral border, never a `destructive` border with no message. Collapse submit-time and blur-time into one value that drives `aria-invalid`, the `data-invalid` border and the message together.
 - An error summary at the top of the form (or the current step) lists all errors with links to each field. The summary gets `role="alert"` so screen readers announce it.
 - Error text is a short sentence: "First name is required." not "Error: this field is required."
 

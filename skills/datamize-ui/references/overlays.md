@@ -1,6 +1,6 @@
 # Overlays: dialog, sheet, popover, tooltip, menu
 
-Status: decided (2026-12-21). Already decided: dialog panel clipping, spacing, and button variants inside form dialogs (`controls/forms.md`); delete confirms (`buttons.md`); pickers and dropdown panels (`controls/select.md`). This file chooses the overlay and sets the shared behaviour.
+Status: decided (2026-12-21), extended 2026-12-31. Already decided: dialog panel clipping, spacing, and button variants inside form dialogs (`controls/forms.md`); delete confirms (`buttons.md`); pickers and dropdown panels (`controls/select.md`). This file chooses the overlay and sets the shared behaviour.
 
 ## Which overlay
 
@@ -29,6 +29,7 @@ Status: decided (2026-12-21). Already decided: dialog panel clipping, spacing, a
 
 - Titles are verbs for actions ("Delete event?", "Edit customer") and plain names for information.
 - A dialog with unsaved changes asks before closing ("Discard changes?").
+- **When the action fails, the dialog stays open** and shows the error inline at the top of the body (`role="alert"`); it closes only when the action succeeds. This lets the person read the reason and retry without reopening, and never loses typed input. Do not close the dialog and report the failure only as a toast. The button returns from its "…ing" state so it can be pressed again.
 - The primary button names the action ("Delete event", "Save"), never "OK" or "Yes".
 - **Mixed footers** — when a dialog or sheet has both destructive actions (Cancel event, Delete) and standard form actions (Cancel, Save), keep them visually separated: destructive buttons on the far left, then a gap that pushes the two groups apart, then Cancel and the primary action on the right. Cancel always means "close without saving" (same as X and Escape), distinct from any destructive action that affects the underlying record.
 

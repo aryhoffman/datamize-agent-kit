@@ -1,5 +1,9 @@
 Changes to the datamize-ui skill.
 
+## 2026-12-31
+
+- Buttons: recorded decisions about a person (approve/decline an application) always confirm, even though restorable with Undo — an explicit exception to the restorable-no-dialog rule. Confirm uses a question title, `outline` "Cancel", and a verb primary (`destructive` decline / `default` approve); never Yes/No/OK.
+
 ## 2026-12-28
 
 - Contents lists added to the reference files over 100 lines (buttons, date and time, forms, select, Tailwind/shadcn).

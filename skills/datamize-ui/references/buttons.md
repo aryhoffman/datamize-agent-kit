@@ -1,6 +1,6 @@
 # Buttons
 
-Status: decided 2026-12-14, extended 2026-12-15/16. Applies to every app. Hover, pressed, focus and disabled looks are in `states.md`; where a form's buttons go and when Submit is enabled are in `controls/forms.md`.
+Status: decided 2026-12-14, extended 2026-12-15/16, 2026-12-31. Applies to every app. Hover, pressed, focus and disabled looks are in `states.md`; where a form's buttons go and when Submit is enabled are in `controls/forms.md`.
 
 ## Contents
 
@@ -120,6 +120,7 @@ One spinner per app, from the app's icon set. Every loading state uses it.
   - Buttons: `outline` "Cancel" (gets focus first), solid `destructive` "Delete" — the verb, never "OK" or "Yes".
 - **How to tell:** an action is restorable only if the database can fully undo it and nobody was notified (no email, message or push). Otherwise it is permanent. Reject, decline, close and remove-role follow this test case by case.
 - **Restorable delete** (archive, deactivate, soft delete, remove from a list, remove a role): no dialog. Do it at once and show a toast with an "Undo" action for about 5 seconds.
+- **Recorded decisions about a person** — approving or declining an application, and similar consequential status calls that go on file as a judgment — are the exception to the restorable rule above: always open a confirm dialog even though Undo follows, because a stray click records a decision about a real person. Title is the question ("Decline Dana’s application?"); secondary is `outline` "Cancel"; primary is the verb — `destructive` for "Decline"/"Reject", `default` for "Approve" — never "Yes", "No" or "OK". Still show the "Undo" toast on success.
 - Bulk deletes are always confirmed and the title states the count: "Delete 12 records?".
 
 ## Checklist
@@ -130,3 +131,4 @@ One spinner per app, from the app's icon set. Every loading state uses it.
 - [ ] Every async button disables, spins, says "…ing" and keeps its width
 - [ ] Footers: Cancel left (outline), action right
 - [ ] Permanent delete confirmed; restorable delete has Undo
+- [ ] Recorded person-decisions (approve/decline) confirm with a verb + "Cancel", even with Undo

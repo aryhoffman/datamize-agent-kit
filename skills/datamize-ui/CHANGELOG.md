@@ -2,6 +2,10 @@ Changes to the datamize-ui skill.
 
 ## 2027-01-02
 
+- Overlays: unsaved input in a form overlay (dialog or sheet) is confirmed before it is lost — backdrop-click and `Escape` show "What you entered has not been saved." with **Keep editing** / destructive **Discard**; X, Cancel and a successful save close directly.
+- Overlays: an `AlertDialog` that holds an editable field counts as a form overlay and follows the unsaved-input rule (a plain no-input confirm may still close on the backdrop).
+- Overlays: the corner Close X is always shown, even when the body or footer already has a Close/Cancel button — on a phone the X is the expected way out.
+- Overlays (tailwind-shadcn): replace stock shadcn's `bg-black/10` + blur backdrop with `bg-black/50`, no blur; implement the discard guard once on the shared `Dialog`/`Sheet` wrapper via a `dirty` boolean + `onDiscard`, not per form.
 - Forms: new "Create and edit forms match" — an entity's create and edit forms must enforce the same required fields and save-gating; a gate present on one and missing on the other is a bug (the edit form looks fine while accepting input create rejects). Prefer a shared form/validation so rules can't drift.
 - Review step 5: when a screen edits an entity another screen creates, diff their validation by reading both — this class is invisible on screen. (Companion rule added to `datamize-app-architecture` rule 8.)
 

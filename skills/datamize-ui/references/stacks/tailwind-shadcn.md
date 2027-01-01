@@ -92,7 +92,11 @@ Category chips: map `--category-<name>` and `--category-<name>-foreground` in th
 | Right sheet 448 / 576px | `w-full sm:max-w-md` / `sm:max-w-xl` |
 | Bottom sheet top corners | `rounded-t-xl` |
 | Popover max 320px | `w-80` |
+| Dim background (not stock `bg-black/10` + blur) | overlay `bg-black/50`, no `backdrop-blur-*` |
+| Keep the corner Close X | don't hide it with `[&>button]:hidden`; pass `showCloseButton` where shadcn gates it |
 | Accessible components | shadcn on Radix or Base UI |
+
+Stock shadcn ships a faint `bg-black/10` overlay, sometimes with `backdrop-blur-sm`; replace it with `bg-black/50` and no blur (`overlays.md`). Discard guard: give the shared `Dialog` / `Sheet` wrapper a `dirty` boolean and an `onDiscard` callback, and on an implicit close (backdrop or `Escape`) show the confirm instead of closing when `dirty` is set. Wire each form's "has the user changed anything" into `dirty` — don't re-implement the guard per form.
 
 ## Forms (`controls/forms.md`)
 

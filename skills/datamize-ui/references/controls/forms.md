@@ -19,6 +19,7 @@ Status: decided 2026-12-15, extended 2026-12-31 (reserve space for blur errors),
 - Chip height in forms
 - Form section consistency
 - Submit button label
+- Create and edit forms match
 - Long person/item lists in forms
 
 ## Which control to use
@@ -129,6 +130,12 @@ When a row pairs controls of different heights — a text input next to choice c
 
 - The submit button text should describe the action ("Save", "Create event"), not describe what's missing ("Fill in where and when"). Keep the button enabled even when the form is invalid — on a submit attempt it reveals every error and focuses the first invalid control (see "Errors"); disable it only while saving. Don't change the label to explain why.
 - When the button shows contextual info (date, time), keep the action word first: "Save · Wed, Dec 16 10:00 – 11:00".
+
+## Create and edit forms match
+
+- When one screen **creates** an entity and another **edits** it, both enforce the **same required fields and the same save-gating**. A field that blocks the create form from saving must block the edit form too, with the same border, message and focus behaviour. A difference is a bug unless it is written down in `docs/DESIGN_DECISIONS.md`.
+- **Don't hand-roll a second form.** Create and edit share one form component, or at least one shared validation function (e.g. a single `isReady(values)` both call), so the rules can't drift. See `datamize-app-architecture` ("Create and edit share one form and its validation").
+- This gap is **invisible on a screen** — a missing validation shows nothing, and the edit form looks fine while it quietly accepts input the create form rejects. You find it by reading both forms and diffing their required-field checks, not by looking at either one. When building, auditing or reviewing an entity's forms, list the create and edit forms side by side and compare their gates.
 
 ## Long person/item lists in forms
 

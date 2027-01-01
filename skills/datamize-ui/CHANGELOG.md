@@ -1,5 +1,10 @@
 Changes to the datamize-ui skill.
 
+## 2027-01-02
+
+- Forms: new "Create and edit forms match" — an entity's create and edit forms must enforce the same required fields and save-gating; a gate present on one and missing on the other is a bug (the edit form looks fine while accepting input create rejects). Prefer a shared form/validation so rules can't drift.
+- Review step 5: when a screen edits an entity another screen creates, diff their validation by reading both — this class is invisible on screen. (Companion rule added to `datamize-app-architecture` rule 8.)
+
 ## 2027-01-01
 
 - Forms (Errors): the submit button stays enabled when the form is invalid (disabled only while saving). A submit attempt — click or Enter — reveals every error at once and moves focus to the first invalid control, not the summary. Replaces the old "disable the button until the form is valid" rule (a disabled submit is an anti-pattern: the one obvious action explains nothing).

@@ -16,5 +16,6 @@ These rules hold in any framework. Follow the framework's own conventions for ho
 5. **Errors are caught where the user can act on them.** A failed load shows an error state with a retry; a failed save keeps what the user typed and says what went wrong. Nothing fails silently.
 6. **Logs help find the problem without exposing anyone.** Log the screen or endpoint, the action and the record id; never secrets, tokens or personal data.
 7. **Types follow the database.** Use the TypeScript types generated from the database (or the language's equivalent) for every query and RPC, and regenerate them after every schema change with the app's `gen:types` script.
+8. **Create and edit share one form and its validation.** When one screen creates an entity and another edits it, they use the same form component, or at least the same validation function, so a required field or save-gate can't be enforced in one and forgotten in the other. Duplicated forms drift, and a rule present on create but missing on edit is invisible on screen — the edit form looks fine while accepting input the create form rejects. See `datamize-ui` (`controls/forms.md`, "Create and edit forms match").
 
 Detail: `references/boundaries-and-states.md`.

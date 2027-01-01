@@ -1,5 +1,11 @@
 Changes to the datamize-ui skill.
 
+## 2027-01-01
+
+- Forms (Errors): the submit button stays enabled when the form is invalid (disabled only while saving). A submit attempt — click or Enter — reveals every error at once and moves focus to the first invalid control, not the summary. Replaces the old "disable the button until the form is valid" rule (a disabled submit is an anti-pattern: the one obvious action explains nothing).
+- Forms (Errors): groups with no single input (chip/radio groups, checkbox sets, a time grid or day-tile picker) show the same border + ring + reserved message line, count as touched on a submit attempt, and link to their message with `aria-describedby`. The ring around a group must take no layout space, so revealing it never moves the chips.
+- Forms (Errors): a control taller than the viewport (e.g. a long exact-times grid) puts its error message above the control, so focusing its first cell doesn't scroll the message off screen.
+
 ## 2026-12-31
 
 - Forms (Errors): reserve the error line below each field whether or not an error shows, so revealing a blur message never shifts the fields below (a mid-click layout shift was swallowing the first click on a chip). Two lines reserved on phone. Border and message must always agree, driven by one value.

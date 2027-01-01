@@ -1,6 +1,6 @@
 # Forms
 
-Status: decided 2026-12-15, extended 2026-12-31 (reserve space for blur errors).
+Status: decided 2026-12-15, extended 2026-12-31 (reserve space for blur errors), 2027-01-01 (enabled submit reveals every error and focuses the first).
 
 ## Contents
 
@@ -68,6 +68,9 @@ See `select.md` for dropdowns and list pickers in forms. This file covers layout
 - **Reserve the error's space.** Keep the line below each field present whether or not an error shows (render the error container always, or give it a `min-height`), so revealing a message on blur never shifts the fields below it. Without this the first click after a blur can land on the wrong control, because the page moves under the pointer. On a narrow (phone) layout reserve two lines where a message can wrap. Where this reserved space pushes fields past the 20px between-fields spacing, that is an accepted trade — a stable click target wins.
 - Border and message always agree: never a message with a neutral border, never a `destructive` border with no message. Collapse submit-time and blur-time into one value that drives `aria-invalid`, the `data-invalid` border and the message together.
 - An error summary at the top of the form (or the current step) lists all errors with links to each field. The summary gets `role="alert"` so screen readers announce it.
+- **Keep the submit button enabled; reveal everything on a submit attempt.** Never disable the submit button because the form is invalid — disable it only while the save is in flight (see "Form actions" and "Submit button label"). When the user attempts to submit — clicking the button, or pressing Enter in a text field — mark every required field touched so all errors reveal at once, then move focus to the first invalid control in DOM order (the control itself, not the error summary). A submit button disabled for being invalid is an anti-pattern (NNg, GOV.UK Design System): the user's one obvious action explains nothing, forcing them to tab through the form to discover what is required.
+- **Groups with no single input** (chip groups, radio groups, checkbox sets, a time grid or day-tile picker) show errors the same way as a field: the `destructive` border plus faint ring, the reserved message line, and the group counts as touched on a submit attempt. Link the group to its message with `aria-describedby`, and label it per "Labels". The ring around a group must take **no layout space** (use an inset/box-shadow ring, not a border that adds width), so revealing it never moves the chips or the fields below.
+- **A control taller than the viewport** (such as a long exact-times grid) puts its error message *above* the control, not below — otherwise focusing the control's first cell scrolls the message off screen. This is the one exception to "errors appear directly below the field".
 - Error text is a short sentence: "First name is required." not "Error: this field is required."
 
 ## Disabled fields
@@ -124,7 +127,7 @@ When a row pairs controls of different heights — a text input next to choice c
 
 ## Submit button label
 
-- The submit button text should describe the action ("Save", "Create event"), not describe what's missing ("Fill in where and when"). Disable the button until the form is valid; don't change the label to explain why.
+- The submit button text should describe the action ("Save", "Create event"), not describe what's missing ("Fill in where and when"). Keep the button enabled even when the form is invalid — on a submit attempt it reveals every error and focuses the first invalid control (see "Errors"); disable it only while saving. Don't change the label to explain why.
 - When the button shows contextual info (date, time), keep the action word first: "Save · Wed, Dec 16 10:00 – 11:00".
 
 ## Long person/item lists in forms
